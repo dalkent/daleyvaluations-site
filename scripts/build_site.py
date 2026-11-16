@@ -177,16 +177,18 @@ def check_methodology_version(source_text):
 
 SUBSTACK_URL = "https://daleyvaluations.substack.com"
 
-_CLASS = {"Strong Buy": "sb", "Buy": "b", "Fair Value": "fv", "Sell": "s", "Strong Sell": "ss", "N/A": "na"}
+_CLASS = {"Strong Buy": "sb", "Buy": "b", "Fair Value": "fv", "Sell": "s", "Strong Sell": "ss", "N/A": "na",
+          "Under offer": "uo"}
 
 
 def is_single_source(method):
     return _signals.is_single_source(method)
 
 
-def signal_for(vr, method=None):
-    """(label, css_class) for the published signal. Rule lives in signals.py."""
-    label = _signals.signal(vr, method)
+def signal_for(vr, method=None, ticker=None):
+    """(label, css_class) for the published signal. Rule lives in signals.py;
+    ticker enables the under-offer flag (2026-11-16)."""
+    label = _signals.signal(vr, method, ticker)
     return label, _CLASS[label]
 
 
@@ -502,7 +504,7 @@ def sanity_check(records):
 def shape_for_tracker(records, held_tickers):
     out = []
     for r in records:
-        signal_label, signal_class = signal_for(r["value_ratio"], r.get("model_method"))
+        signal_label, signal_class = signal_for(r["value_ratio"], r.get("model_method"), r.get("yahoo_ticker") or r["ticker"])
         marker, marker_note = source_marker(r.get("model_method"))
         currency = r.get("currency", "")
         is_held = r["ticker"].upper() in held_tickers or r["yahoo_ticker"].upper() in held_tickers
@@ -591,7 +593,7 @@ def render_tracker(public_records, held_tickers, refreshed_at, cache_bust="", ch
     held_count = sum(1 for r in rows if r["is_held"])
 
     # Top 5 / Bottom 5 by DVR (only rows with a real ratio)
-    rated = [r for r in rows if r.get("value_ratio_raw")]
+    rated = [r for r in rows if r.get("value_ratio_raw") and r["signal_label"] != "Under offer"]
     rated_sorted = sorted(rated, key=lambda r: r["value_ratio_raw"], reverse=True)
     top_cheap = rated_sorted[:5]
     top_expensive = list(reversed(rated_sorted[-5:]))
@@ -655,10 +657,16 @@ def component_slots(method, sector=""):
     g2 = _pct(MODEL["TERMINAL_GROWTH"])
     pe = _num(MODEL["PE_MULTIPLE"])
     unused = lambda k: _slot(k, None, "Not used", "Not part of this method.")
+    if "+DCFfallback" in m or m.startswith("fallback"):
+        dcf_note = (f"Fallback: trailing earnings × a sector cash conversion ratio, because the cash flow average "
+                    f"could not be used (a negative year, or nothing left after leases). Grown {_pct(MODEL['GROWTH_5Y'])} a year for five years then {g2} for ever, "
+                    f"discounted at WACC.")
+    else:
+        dcf_note = (f"Free cash flow to shareholders (3-year average; UK companies also deduct lease repayments due "
+                    f"within a year), grown {_pct(MODEL['GROWTH_5Y'])} a year for five years then {g2} for ever, "
+                    f"discounted at WACC.")
     nonfin = [
-        _slot("val_dcf", "dcf", "DCF",
-              f"Free cash flow to shareholders (3-year average), grown {_pct(MODEL['GROWTH_5Y'])} a year for five years "
-              f"then {g2} for ever, discounted at WACC."),
+        _slot("val_dcf", "dcf", "DCF", dcf_note),
         _slot("val_ddm", "ddm", "DDM", f"Dividend × (1 + {g2}) ÷ (WACC − {g2})."),
         _slot("val_epv", "epv", "EPV",
               f"Earnings per share × {pe}. Dropped if trailing earnings are zero or negative, or if forward and "
@@ -682,7 +690,8 @@ def component_slots(method, sector=""):
         ]
     if m.startswith("Fin:DDM+EPV+RIM"):
         return [
-            unused("val_dcf"),
+            _slot("val_dcf", None, "Residual income",
+                  f"Book value × (1 + (ROE − Ke) ÷ (Ke − {g2})). Equal weight with the other two."),
             _slot("val_ddm", "ddm", "DDM", f"Dividend × (1 + {g2}) ÷ (Ke − {g2})."),
             _slot("val_epv", "ern", "Earnings", "Trailing earnings per share ÷ Ke."),
         ]
@@ -737,6 +746,8 @@ def method_plain(method):
         text = f"{name} archetype{src}, for {ARCHETYPE_TEXT.get(name, 'this business type')}"
         if "+DCFcap2x" in m:
             text += f". DCF capped at {MODEL['YIELD_DCF_CAP']}x the higher of DDM and EPV"
+        if "+DCFfallback" in m:
+            text += ". DCF from the earnings fallback"
         return text, weights
     if m.startswith("Fin:DDM+EPV+RIM"):
         return "Financial services blend, equal weight", ""
@@ -832,8 +843,12 @@ def caution_flags(r, site_signal):
     eps_ratio = float(m.group(1)) if m else None
     if str(r.get("model_method") or "").startswith(("CEV:", "CM:", "PE:")):
         eps_ratio = None   # earnings do not feed these targets
+    # FCF outlier year (2026-11-16): computed in valuation.py, read from the
+    # Investigate string, as the EPS flag is.
+    mf = re.search(r"FCF outlier year \(([0-9.]+)x\)", r.get("investigate_model") or "")
+    fcf_ratio = float(mf.group(1)) if mf else None
     reasons = _signals.investigate_reasons(site_signal, fwd, r.get("model_method"), _components(r),
-                                           r.get("value_ratio"), eps_ratio=eps_ratio)
+                                           r.get("value_ratio"), eps_ratio=eps_ratio, fcf_ratio=fcf_ratio)
     out = []
     for reason in reasons:
         if reason in ("1 model", "consensus target"):
@@ -851,6 +866,11 @@ def caution_flags(r, site_signal):
             out.append(("Earnings check borderline",
                         f"Forward earnings are {eps_ratio:.2f}x trailing, close to the {_num(edge)}x limit where "
                         f"the earnings model is dropped. A small change in forecasts could move the signal."))
+        elif reason.startswith("FCF outlier year"):
+            out.append(("Unusual cash flow year",
+                        f"One of the three cash flow years is {fcf_ratio:.2f}x the average of the other two, "
+                        f"outside the {_num(MODEL['FCF_OUTLIER_LOW'])}x to {_num(MODEL['FCF_OUTLIER_HIGH'])}x range. The DCF still uses the plain average, "
+                        f"so a one-off year moves it until it drops out of the window."))
     return out
 
 
@@ -901,7 +921,7 @@ def fmt_day(ts):
 
 
 def render_ticker(r, refreshed_at, is_held, cache_bust="", change_label="since the last refresh"):
-    signal_label, signal_class = signal_for(r["value_ratio"], r.get("model_method"))
+    signal_label, signal_class = signal_for(r["value_ratio"], r.get("model_method"), r.get("yahoo_ticker") or r["ticker"])
     marker, marker_note = source_marker(r.get("model_method"))
     currency = r.get("currency", "")
     method = r.get("model_method", "")
@@ -1032,6 +1052,33 @@ def render_methodology(methodology_source_path, refreshed_at, cache_bust="", pub
     )
 
 
+# ── Investor factsheet (2026-11-16) ─────────────────────────────────────────
+# The factsheet is edited by hand in Neil's Upload folder. Each build copies the
+# latest desktop and mobile files in, so the site always shows the last saved
+# version. Phones are sent to the mobile layout. Set FACTSHEET_DIR elsewhere
+# (e.g. on the Mac). If the folder is not found the existing copies are kept.
+FACTSHEET_DIR = Path(os.environ.get("FACTSHEET_DIR", "C:/Users/Neil/My Drive/Upload"))
+FACTSHEET_FILES = (("Dalkent13_Factsheet.html", "factsheet.html"),
+                   ("Dalkent13_Factsheet_mobile.html", "factsheet-mobile.html"))
+_FACTSHEET_HEAD = {
+    "factsheet.html": ('<link rel="canonical" href="https://daleyvaluations.com/factsheet">\n'
+                       '<script>if (window.innerWidth < 700) location.replace("factsheet-mobile.html");</script>\n'),
+    "factsheet-mobile.html": '<link rel="canonical" href="https://daleyvaluations.com/factsheet">\n',
+}
+
+
+def publish_factsheet():
+    for src_name, out_name in FACTSHEET_FILES:
+        src = FACTSHEET_DIR / src_name
+        if not src.exists():
+            print(f"  WARNING: {src} not found - keeping the existing {out_name}")
+            continue
+        html = src.read_text(encoding="utf-8")
+        html = html.replace("</head>", _FACTSHEET_HEAD[out_name] + "</head>", 1)
+        (REPO_ROOT / out_name).write_text(html, encoding="utf-8")
+        print(f"  Wrote {out_name} (from {src.name})")
+
+
 def render_sitemap(public_records):
     base = "https://daleyvaluations.com"
     today = datetime.now().strftime("%Y-%m-%d")
@@ -1040,6 +1087,7 @@ def render_sitemap(public_records):
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
         f"  <url><loc>{base}/</loc><lastmod>{today}</lastmod><priority>1.0</priority></url>",
         f"  <url><loc>{base}/methodology</loc><lastmod>{today}</lastmod><priority>0.8</priority></url>",
+        f"  <url><loc>{base}/factsheet</loc><lastmod>{today}</lastmod><priority>0.7</priority></url>",
     ]
     for r in public_records:
         slug = slug_for(r["ticker"])
@@ -1108,6 +1156,8 @@ def main():
         with open(REPO_ROOT / "methodology.html", "w", encoding="utf-8") as f:
             f.write(methodology_html)
         print(f"  Wrote methodology.html")
+
+    publish_factsheet()
 
     ticker_dir = REPO_ROOT / "ticker"
     ticker_dir.mkdir(exist_ok=True)

@@ -260,6 +260,7 @@ a:hover { text-decoration-thickness: 2px; color: var(--accent); }
 .s  { background: #dc3545; }
 .ss { background: #7a1518; }
 .na { background: #888; }
+.uo { background: #64748b; }   /* Under offer (2026-11-16) */
 
 /* Methodology page (and other prose pages) inherit these */
 .prose-wrap { max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }

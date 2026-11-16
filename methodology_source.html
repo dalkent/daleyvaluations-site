@@ -3,7 +3,7 @@
    Every model number below is read from valuation.py / signals.py at build time.
    The stamp on the next line must equal the vault doc's version: line, or the build stops.
    When the doc changes: update the prose here, then change the stamp. #}
-<article class="methodology" data-methodology-version="3.3">
+<article class="methodology" data-methodology-version="3.5">
 
 <h1>Methodology</h1>
 <p class="lede">The rules behind every signal on this site. The same rules run on all {{ count }} FTSE stocks, and every number is written down below.</p>
@@ -51,7 +51,8 @@
       {% endfor %}
       </tbody>
     </table>
-    Other sectors have no fallback, so no DCF. {{ M.SKIP_FALLBACK_DCF_SECTORS|sort|join(", ") }} never uses the fallback: mining earnings at a cycle low say nothing useful about long-run cash flow.</li>
+    Other sectors have no fallback, so no DCF. {{ M.SKIP_FALLBACK_DCF_SECTORS|sort|join(", ") }} never uses the fallback: mining earnings at a cycle low say nothing useful about long-run cash flow. The ticker page says when a DCF comes from this fallback.</li>
+  <li><strong>An unusual year.</strong> If one of the three years is below {{ num(M.FCF_OUTLIER_LOW) }}x or above {{ num(M.FCF_OUTLIER_HIGH) }}x the average of the other two, the ticker page shows an "Unusual cash flow year" tag. The average itself is not changed, so a one-off year (a cyber attack, a disposal, a windfall) still moves the DCF until it drops out of the window.</li>
 </ul>
 <p>The DCF is the most sensitive of the three. One percentage point on the discount rate can move it by 20 to 30%. Treat it as directional.</p>
 
@@ -75,7 +76,7 @@
   </tbody>
 </table>
 <p>A company can be assigned a different type from its sector default where its business warrants it. Weights are set in advance by business type because an equal-weight blend with outliers removed jumped about: in May 2026 one stock's target halved on a 4% move in a single input.</p>
-<p><strong>When a model is missing.</strong> If the DCF or EPV has no value, its weight moves to the other one. If the DDM is missing, the DCF and EPV share the whole blend. The DDM never picks up extra weight, so a dividend can never take over a valuation by default.</p>
+<p><strong>When a model is missing.</strong> If the DCF or EPV has no value, its weight moves to the other one. If the DDM is missing, the DCF and EPV share the whole blend. The DDM never picks up extra weight, so a dividend can never take over a valuation by default. Only if both the DCF and EPV are missing does the DDM carry the whole target, and the signal is then tagged "1 model".</p>
 <p><strong>Dividend-led companies.</strong> For the yield-anchor type only, the DCF is capped at {{ M.YIELD_DCF_CAP }}x the higher of the DDM and EPV, so that a long cash flow projection cannot outweigh the dividend that actually sets value for these businesses.</p>
 <p><strong>Everything else.</strong> Unclassified and international stocks use an equal-weight average, with each model held within {{ M.WINSOR_FACTOR }}x of the median of the three. Values are held, not removed, so the target moves smoothly as inputs move.</p>
 <p><strong>Last resort.</strong> If no model produces a value, the target is the analyst consensus and the signal is tagged "Consensus".</p>
@@ -99,7 +100,7 @@
 <p>HSBC and Standard Chartered carry an extra {{ em_premium }} on Ke for emerging-market risk.</p>
 <ul>
   <li><strong>Investment trusts and other closed-end vehicles:</strong> net asset value per share less a {{ pct(M.CEV_DISCOUNT) }} discount.</li>
-  <li><strong>Private equity and alternatives:</strong> book value times {{ num(M.PE_ALT_BOOK_MULTIPLE) }}.</li>
+  <li><strong>Private equity and alternatives:</strong> book value times {{ num(M.PE_ALT_BOOK_MULTIPLE) }}, or three-year average earnings divided by Ke where book value is missing.</li>
   <li><strong>Exchanges and capital markets:</strong> EBITDA times {{ num(M.CM_EV_EBITDA) }}, less net debt, per share.</li>
   <li><strong>Other financial services:</strong> an equal-weight average of the dividend model, earnings divided by Ke, and a residual income value.</li>
 </ul>
@@ -117,6 +118,7 @@
     <tr><td><span class="signal fv">Fair Value</span></td><td>{{ '%.2f'|format(M.FAIR) }} to {{ '%.2f'|format(M.BUY - 0.01) }}</td><td>Within about 10% either way</td></tr>
     <tr><td><span class="signal s">Sell</span></td><td>{{ '%.2f'|format(M.SELL) }} to {{ '%.2f'|format(M.FAIR - 0.01) }}</td><td>Target {{ pct(1 - M.FAIR, 0) }} to {{ pct(1 - M.SELL, 0) }} below the price</td></tr>
     <tr><td><span class="signal ss">Strong Sell</span></td><td>Below {{ '%.2f'|format(M.SELL) }}</td><td>Target more than {{ pct(1 - M.SELL, 0) }} below the price</td></tr>
+    <tr><td><span class="signal uo">Under offer</span></td><td>Not used</td><td>A firm or approved takeover offer is in place. The price now tracks the offer, not the business, so no valuation signal is given. The standalone value is still shown for reference if the deal fails.</td></tr>
   </tbody>
 </table>
 <p>A signal is a reason to look closer, not a decision. Three tags show where the evidence is thin:</p>
@@ -124,7 +126,7 @@
   <li><strong>1 model:</strong> the target rests on a single model, so nothing cross-checks it.</li>
   <li><strong>Consensus:</strong> no model produced a value and the target is the analyst consensus.</li>
   <li><strong>Caution</strong> (tracker table): the signal could flip on a small change. The earnings check is borderline, the forward view disagrees, or a Strong Buy depends on one model alone.</li>
-  <li><strong>Ticker pages</strong> list every check, including where removing one model alone would move a Strong Sell out of its band. For a Strong Sell this usually means a small dividend, which is the strict value lens at work rather than a fragile signal.</li>
+  <li><strong>Ticker pages</strong> list every check, including an unusual cash flow year and where removing one model alone would move a Strong Sell out of its band. For a Strong Sell this usually means a small dividend, which is the strict value lens at work rather than a fragile signal.</li>
 </ul>
 <p><strong>The forward view.</strong> Where the earnings check has dropped a stock's earnings model, the ticker page also shows what the same model gives if consensus earnings forecasts arrive. It is a recovery case, shown for context. It never changes the signal.</p>
 <p><strong>What the price assumes.</strong> For companies with a DCF, the ticker page shows the five-year cash flow growth that today's price implies, against the model's {{ pct(M.GROWTH_5Y) }}. A Strong Sell on a company priced for 30% a year growth tells you about the expectations, not necessarily that the business is poor.</p>
@@ -166,6 +168,8 @@
 <table class="changelog">
   <thead><tr><th>Date</th><th>Change</th></tr></thead>
   <tbody>
+    <tr><td>16 Nov 2026 (later)</td><td>Website audit against the methodology. Ticker pages now show the "Unusual cash flow year" tag, say when a DCF comes from the earnings fallback, mention the UK lease deduction, and show the residual income part for other financial services. No targets or signals changed.</td></tr>
+    <tr><td>16 Nov 2026</td><td>"Under offer" replaces the signal for stocks with a firm or approved takeover offer, starting with Tate &amp; Lyle (Ingredion, 595p). Cash flow averages with one year far out of line are now flagged for review. No targets changed.</td></tr>
     <tr><td>9 Nov 2026</td><td>"Earnings check borderline" tag added for stocks whose forward and trailing earnings sit within 10% of the earnings check limits. No targets or signals changed. Website rebuilt to match the methodology in full, including the financial models on ticker pages.</td></tr>
     <tr><td>6 Nov 2026</td><td>Quarterly review: UK risk-free rate 5.0% to 5.4%, US 4.6% to 4.9%, set to market. Median UK target fell 3.5%. Ten signals moved down one band; none moved up.</td></tr>
     <tr><td>3 Nov 2026</td><td>Financials rebuilt on one automatic blend of book value (banks), dividends and earnings, weighted by sub-sector, with buybacks excluded. It replaced the hand-set justified P/E tables. Lloyds moved from 0.81 (Sell) to 1.14 (Buy); Aviva from 0.46 (Strong Sell) to 0.99 (Fair Value); Prudential from 0.94 (Fair Value) to 0.61 (Strong Sell).</td></tr>
