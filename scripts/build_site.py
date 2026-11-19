@@ -240,6 +240,44 @@ def fmt_vr(v):
     return f"{v:.2f}"
 
 
+def _short_name(company):
+    """Company name without a trailing plc / PLC / Plc, for page titles."""
+    return re.sub(r"\s+(public limited company|plc)\.?$", "", (company or "").strip(), flags=re.I)
+
+
+def _title_target(r, currency):
+    """Target for titles: whole pence at 100p and above, else one decimal."""
+    t = fmt_target_smart(r.get("blended_target"), currency, r.get("live_price"))
+    m = re.fullmatch(r"([\d,]+)\.(\d)p", t)
+    if m and int(m.group(1).replace(",", "")) >= 100:
+        return f"{m.group(1)}p"
+    return t
+
+
+def ticker_page_title(r, signal_label, currency):
+    """Search-result title: numbers first, no dashes."""
+    name = f"{_short_name(r['company'])} ({r['ticker']})"
+    if signal_label == "Under offer":
+        return f"{name} valuation: under offer"
+    target = _title_target(r, currency)
+    if target == "—" or signal_label in (None, "", "N/A", "—"):
+        return f"{name} valuation and signal"
+    return f"{name} valuation: target {target}, {signal_label}"
+
+
+def ticker_page_description(r, signal_label, currency):
+    """Search-result snippet: target, value ratio, signal, then method and author."""
+    tail = "Systematic valuation from up to three models, updated weekly by Neil Daley, PhD, CFA."
+    if signal_label == "Under offer":
+        return f"{r['company']} is under a takeover offer, so the model signal is suspended. {tail}"
+    target = _title_target(r, currency)
+    vr = fmt_vr(r.get("value_ratio"))
+    if target == "—" or vr == "—" or signal_label in (None, "", "N/A", "—"):
+        return f"{r['company']} ({r['ticker']}). {tail}"
+    return (f"Target {target} against a price of {fmt_price(r.get('live_price'), currency)}, "
+            f"value ratio {vr} ({signal_label}). {tail}")
+
+
 def fmt_pct(v, decimals=2):
     if v is None: return "—"
     return f"{v * 100:.{decimals}f}%"
@@ -1007,8 +1045,8 @@ def render_ticker(r, refreshed_at, is_held, cache_bust="", change_label="since t
         data_refreshed_at=refreshed_at,
     )
     return env.get_template("_layout.html").render(
-        page_title=f"{r['ticker']} — {r['company']} valuation",
-        page_description=f"{r['company']} ({r['ticker']}). Systematic valuation, current signal {signal_label}, by Neil Daley, PhD, CFA.",
+        page_title=ticker_page_title(r, signal_label, currency),
+        page_description=ticker_page_description(r, signal_label, currency),
         canonical_path=f"/ticker/{slug_for(r['ticker'])}",
         active="", path_prefix="../", content=body, data_refreshed_at=refreshed_at, cache_bust=cache_bust,
         substack_url=SUBSTACK_URL,
