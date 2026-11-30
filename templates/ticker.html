@@ -9,6 +9,7 @@
     <p class="eyebrow">{{ sector }}</p>
     <h1 class="ticker-h1">{{ company }}</h1>
     <p class="ticker-sub">{{ ticker }} · last refreshed {{ data_refreshed_at }}</p>
+    {% if is_held %}<p class="held-note"><span class="held-dot" aria-hidden="true"></span>I hold {{ short_name or company }} in my live eToro portfolio. <a href="https://www.etoro.com/people/dalkent13" rel="noopener">Copy it on eToro</a></p>{% endif %}
 
     <div class="signal-display">
       <div class="signal-display-block">
@@ -79,13 +80,17 @@
     </table>
 
     <div class="ticker-ctas">
+      <a class="cta-block cta-primary" href="https://www.etoro.com/people/dalkent13" rel="noopener">
+        <span class="cta-eyebrow">{% if is_held %}I hold this stock{% else %}The live portfolio{% endif %}</span>
+        <span class="cta-line">Copy my live portfolio on eToro →</span>
+      </a>
+      <a class="cta-block" href="../factsheet.html">
+        <span class="cta-eyebrow">The track record</span>
+        <span class="cta-line">Returns, risk score and holdings →</span>
+      </a>
       <a class="cta-block" href="{{ substack_url }}" rel="noopener">
         <span class="cta-eyebrow">The deep dives</span>
         <span class="cta-line">Read this week's article on Substack →</span>
-      </a>
-      <a class="cta-block" href="https://www.etoro.com/people/dalkent13" rel="noopener">
-        <span class="cta-eyebrow">The live portfolio</span>
-        <span class="cta-line">Follow on eToro →</span>
       </a>
     </div>
 
