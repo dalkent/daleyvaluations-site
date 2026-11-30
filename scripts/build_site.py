@@ -1030,7 +1030,7 @@ def render_ticker(r, refreshed_at, is_held, cache_bust="", change_label="since t
         signal_change_html = ""
 
     body = env.get_template("ticker.html").render(
-        ticker=r["ticker"], company=r["company"], sector=r["sector"],
+        ticker=r["ticker"], company=r["company"], short_name=_short_name(r["company"]), sector=r["sector"],
         signal_label=signal_label, signal_class=signal_class,
         marker=marker, marker_note=marker_note,
         flags=caution_flags(r, signal_label),
