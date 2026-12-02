@@ -407,7 +407,9 @@ def join_records(data):
 # - III.L usually trades near or above NAV, so it would show a structural Sell.
 # Revisit when the closed-end method uses each trust's own average discount.
 # The methodology page states this exclusion.
-EXCLUDED_TICKERS = {"PSH.L", "III.L"}
+# 2026-12-02: HOC, ITV, GRG, OXIG, ROR held back from publication after the FTSE 250
+# watchlist expansion (single-model or outlier-FCF signals). Remove once reviewed.
+EXCLUDED_TICKERS = {"PSH.L", "III.L", "HOC.L", "ITV.L", "GRG.L", "OXIG.L", "ROR.L"}
 
 
 # Blend overrides were removed on 9 Nov 2026: the site only ever shows the
