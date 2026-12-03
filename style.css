@@ -750,3 +750,15 @@ a:hover { text-decoration-thickness: 2px; color: var(--accent); }
 @media (max-width: 720px) {
   .ticker-ctas { grid-template-columns: 1fr; }
 }
+
+/* Substack sign-up block (2026-12-03) */
+.subscribe-section {
+  background: var(--paper-card);
+  border-top: 1px solid rgba(15, 42, 29, 0.12);
+  padding: 2.5rem 0;
+}
+.subscribe-inner { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; align-items: center; }
+.subscribe-copy { flex: 1 1 320px; }
+.subscribe-copy h2 { margin: 0 0 0.5rem; }
+.subscribe-copy p { margin: 0; }
+.subscribe-embed { flex: 0 1 480px; width: 100%; max-width: 480px; height: 150px; border: 0; background: transparent; }

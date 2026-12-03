@@ -39,6 +39,16 @@
 {{ content | safe }}
 </main>
 
+<section class="subscribe-section" aria-labelledby="subscribe-heading">
+  <div class="wrap-wide subscribe-inner">
+    <div class="subscribe-copy">
+      <h2 id="subscribe-heading">Get the Friday tracker by email</h2>
+      <p>Every Friday: the full FTSE valuation table and the biggest signal changes. Most Tuesdays: a deep dive on one stock the models have flagged. Free on Substack.</p>
+    </div>
+    <iframe class="subscribe-embed" src="{{ substack_url or 'https://daleyvaluations.substack.com' }}/embed" title="Subscribe to Daley Valuations on Substack" width="480" height="150" frameborder="0" scrolling="no" loading="lazy"></iframe>
+  </div>
+</section>
+
 <footer class="site-footer">
   <div class="wrap-wide">
     <p><strong>Daley Valuations</strong> is an independent equity research site by Neil Daley, PhD, CFA. Twenty years in institutional finance, applied to public markets in plain English.</p>
