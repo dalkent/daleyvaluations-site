@@ -1124,6 +1124,43 @@ def render_contact(refreshed_at, cache_bust=""):
     )
 
 
+# ── Public signal log (2026-12-03) ───────────────────────────────────────────
+# Every non-preview build records the signals that went live (one snapshot per
+# day, the day's last build wins) for the signal track record. Kept next to the
+# master JSON in the eToro data folder, NOT in this repo, so it is never published.
+SIGNAL_LOG_FILE = Path(os.environ.get("SIGNAL_LOG_FILE", str(DEFAULT_DATA_FILE.parent / "public_signal_log.csv")))
+SIGNAL_LOG_COLS = ["date", "built_at", "ticker", "company", "sector", "signal", "dvr",
+                   "price", "target", "currency", "model_method"]
+
+
+def log_public_signals(records):
+    import csv
+    try:
+        today = datetime.now().strftime("%Y-%m-%d")
+        built = datetime.now().strftime("%Y-%m-%d %H:%M")
+        kept = []
+        if SIGNAL_LOG_FILE.exists():
+            with open(SIGNAL_LOG_FILE, encoding="utf-8", newline="") as f:
+                kept = [row for row in csv.DictReader(f) if row.get("date") != today]
+        new = []
+        for r in records:
+            label, _ = signal_for(r["value_ratio"], r.get("model_method"), r.get("yahoo_ticker") or r["ticker"])
+            new.append({"date": today, "built_at": built, "ticker": r["ticker"], "company": r["company"],
+                        "sector": r["sector"], "signal": label,
+                        "dvr": "" if r["value_ratio"] is None else round(r["value_ratio"], 4),
+                        "price": "" if r.get("live_price") is None else r["live_price"],
+                        "target": "" if r.get("blended_target") is None else r["blended_target"],
+                        "currency": r.get("currency", ""), "model_method": r.get("model_method") or ""})
+        tmp = SIGNAL_LOG_FILE.with_suffix(".tmp")
+        with open(tmp, "w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=SIGNAL_LOG_COLS)
+            w.writeheader(); w.writerows(kept); w.writerows(new)
+        tmp.replace(SIGNAL_LOG_FILE)
+        print(f"  Logged {len(new)} public signals for {today} -> {SIGNAL_LOG_FILE.name}")
+    except Exception as e:
+        print(f"  WARNING: signal log not written ({e}) - site build continues")
+
+
 # ── 404 page (2026-12-03) ────────────────────────────────────────────────────
 # Without a 404.html, Cloudflare Pages serves index.html with a 200 for any unknown
 # path (e.g. /ticker/ticker/x.html), giving broken styling and duplicate pages in
@@ -1236,6 +1273,9 @@ def main():
         for w in warnings: print(f"    - {w}")
     else:
         print(f"  Sanity check passed")
+
+    if not args.preview and not args.no_prices:
+        log_public_signals(public)
 
     cache_bust = str(int(datetime.now().timestamp()))
     refreshed_at = datetime.now().strftime("%Y-%m-%d %H:%M") + " (live)"
