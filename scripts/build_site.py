@@ -1094,6 +1094,36 @@ def render_methodology(methodology_source_path, refreshed_at, cache_bust="", pub
     )
 
 
+# ── Contact page (2026-12-03) ────────────────────────────────────────────────
+CONTACT_EMAIL = "neil@daleyvaluations.com"
+CONTACT_BODY = """<div class="prose-wrap">
+<h1>Contact</h1>
+<p>Questions about the models, the data, or something on the site that looks wrong? Email me at
+<a href="mailto:{email}">{email}</a>. I read everything and reply when I can.</p>
+<h2>What I can help with</h2>
+<p>How the DCF, DDM and earnings models work, why a stock carries the signal it does, and errors
+or gaps in the data. If you spot a number that looks off, tell me. That is how the models get better.</p>
+<h2>What I can't do</h2>
+<p>I can't give personal investment advice or tell you whether to buy or sell a stock. I am not
+authorised to give advice, and nothing on this site is a recommendation.</p>
+<h2>Elsewhere</h2>
+<p>For discussion, comment on the articles on <a href="{substack}">Substack</a>. To follow the
+portfolio these models run, see my <a href="https://www.etoro.com/people/dalkent13" rel="noopener">eToro profile</a>.
+I also post on <a href="https://x.com/Dalkent13" rel="noopener">X</a>.</p>
+</div>"""
+
+
+def render_contact(refreshed_at, cache_bust=""):
+    body = CONTACT_BODY.format(email=CONTACT_EMAIL, substack=SUBSTACK_URL)
+    return env.get_template("_layout.html").render(
+        page_title="Contact",
+        page_description="Contact Neil Daley at Daley Valuations about the valuation models, the data or the site.",
+        canonical_path="/contact", active="contact", path_prefix="",
+        content=body, data_refreshed_at=refreshed_at, cache_bust=cache_bust,
+        substack_url=SUBSTACK_URL,
+    )
+
+
 # ── Investor factsheet (2026-11-16) ─────────────────────────────────────────
 # The factsheet is edited by hand in Neil's Upload folder. Each build copies the
 # latest desktop and mobile files in, so the site always shows the last saved
@@ -1130,6 +1160,7 @@ def render_sitemap(public_records):
         f"  <url><loc>{base}/</loc><lastmod>{today}</lastmod><priority>1.0</priority></url>",
         f"  <url><loc>{base}/methodology</loc><lastmod>{today}</lastmod><priority>0.8</priority></url>",
         f"  <url><loc>{base}/factsheet</loc><lastmod>{today}</lastmod><priority>0.7</priority></url>",
+        f"  <url><loc>{base}/contact</loc><lastmod>{today}</lastmod><priority>0.5</priority></url>",
     ]
     for r in public_records:
         slug = slug_for(r["ticker"])
@@ -1198,6 +1229,9 @@ def main():
         with open(REPO_ROOT / "methodology.html", "w", encoding="utf-8") as f:
             f.write(methodology_html)
         print(f"  Wrote methodology.html")
+        with open(REPO_ROOT / "contact.html", "w", encoding="utf-8") as f:
+            f.write(render_contact(refreshed_at, cache_bust))
+        print(f"  Wrote contact.html")
 
     publish_factsheet()
 

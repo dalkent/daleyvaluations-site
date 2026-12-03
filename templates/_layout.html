@@ -30,7 +30,7 @@
       <a href="{{ substack_url or 'https://daleyvaluations.substack.com' }}" rel="noopener">Articles</a>
       <a href="https://x.com/Dalkent13" rel="noopener">X</a>
       <a href="https://www.etoro.com/people/dalkent13" rel="noopener">eToro</a>
-      <a href="mailto:neil@daleyvaluations.com">Contact</a>
+      <a href="{{ path_prefix }}contact.html" {% if active == 'contact' %}class="active"{% endif %}>Contact</a>
     </nav>
   </div>
 </header>
@@ -42,7 +42,7 @@
 <footer class="site-footer">
   <div class="wrap-wide">
     <p><strong>Daley Valuations</strong> is an independent equity research site by Neil Daley, PhD, CFA. Twenty years in institutional finance, applied to public markets in plain English.</p>
-    <p>Questions about the models or the data? Email <a href="mailto:neil@daleyvaluations.com">neil@daleyvaluations.com</a>. I can't give personal investment advice.</p>
+    <p>Questions about the models or the data? <a href="{{ path_prefix }}contact.html">Get in touch</a>. I can't give personal investment advice.</p>
     <p class="stamp">Data last refreshed: {{ data_refreshed_at }}. Site rebuilds weekly with the FTSE Valuation Tracker.</p>
     <p class="stamp small">Not financial advice. These are systematic valuations, not recommendations. Always do your own research.</p>
   </div>
