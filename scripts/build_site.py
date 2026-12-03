@@ -457,6 +457,39 @@ def stale_public_candidates(records):
             and is_stale(r)]
 
 
+def _normalise_lse_to_pence(prices, yf):
+    """Some London lines quote in USD, EUR or GBP rather than pence (e.g. IHG.L
+    switched to USD). Convert every .L price to pence so value ratios and the
+    Tracker are consistent. Added 2026-12-03."""
+    fx = {}
+    for t, val in list(prices.items()):
+        if not t.upper().endswith(".L"):
+            continue
+        try:
+            cur = yf.Ticker(t).fast_info.get("currency") or "GBp"
+        except Exception as e:  # noqa: BLE001
+            print(f"    {t}: currency check failed ({e}); assuming pence")
+            continue
+        if cur in ("GBp", "GBX"):
+            continue
+        if cur == "GBP":
+            prices[t] = round(val * 100, 4)
+        elif cur in ("USD", "EUR"):
+            pair = f"GBP{cur}=X"
+            if pair not in fx:
+                h = yf.Ticker(pair).history(period="5d")
+                fx[pair] = float(h["Close"].iloc[-1]) if not h.empty else None
+            if not fx[pair]:
+                print(f"    WARNING: {t} quoted in {cur} but no {pair} rate; price left as is")
+                continue
+            prices[t] = round(val / fx[pair] * 100, 4)
+        else:
+            print(f"    WARNING: {t} quoted in {cur}; price left as is")
+            continue
+        print(f"    {t}: quoted in {cur}, converted to {prices[t]:.1f}p")
+    return prices
+
+
 def fetch_live_prices(records, force_refresh=False):
     if not force_refresh and PRICE_CACHE_FILE.exists():
         try:
@@ -464,7 +497,7 @@ def fetch_live_prices(records, force_refresh=False):
                 cache = json.load(f)
             cached_at = datetime.fromisoformat(cache.get("cached_at", "1970-01-01"))
             age_hours = (datetime.now() - cached_at).total_seconds() / 3600
-            if age_hours < PRICE_CACHE_TTL_HOURS:
+            if age_hours < PRICE_CACHE_TTL_HOURS and cache.get("pence_normalised"):
                 print(f"  Using price cache (age: {age_hours:.1f} hours)")
                 return cache.get("prices", {})
         except Exception as e:
@@ -503,9 +536,12 @@ def fetch_live_prices(records, force_refresh=False):
             except Exception as e:
                 print(f"    {t}: retry failed: {e}")
 
+    prices = _normalise_lse_to_pence(prices, yf)
+
     try:
         with open(PRICE_CACHE_FILE, "w") as f:
-            json.dump({"cached_at": datetime.now().isoformat(), "prices": prices}, f, indent=2)
+            json.dump({"cached_at": datetime.now().isoformat(), "pence_normalised": True,
+                       "prices": prices}, f, indent=2)
     except Exception as e:
         print(f"  Cache write failed (non-fatal): {e}")
 
