@@ -409,7 +409,9 @@ def join_records(data):
 # The methodology page states this exclusion.
 # 2026-12-02: HOC, ITV, GRG, OXIG, ROR held back from publication after the FTSE 250
 # watchlist expansion (single-model or outlier-FCF signals). Remove once reviewed.
-EXCLUDED_TICKERS = {"PSH.L", "III.L", "HOC.L", "ITV.L", "GRG.L", "OXIG.L", "ROR.L"}
+# 2026-12-03: VTY held back. Target is a stale analyst consensus (253.8p) after the
+# 30 Nov 2026 equity raise warning took the price to ~53p. Remove once the raise is done.
+EXCLUDED_TICKERS = {"PSH.L", "III.L", "HOC.L", "ITV.L", "GRG.L", "OXIG.L", "ROR.L", "VTY.L"}
 
 
 # Blend overrides were removed on 9 Nov 2026: the site only ever shows the
