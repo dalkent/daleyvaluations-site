@@ -1124,6 +1124,30 @@ def render_contact(refreshed_at, cache_bust=""):
     )
 
 
+# ── 404 page (2026-12-03) ────────────────────────────────────────────────────
+# Without a 404.html, Cloudflare Pages serves index.html with a 200 for any unknown
+# path (e.g. /ticker/ticker/x.html), giving broken styling and duplicate pages in
+# Google. Links are absolute (path_prefix "/") because this page can be served
+# at any depth.
+NOT_FOUND_BODY = """<div class="prose-wrap">
+<h1>Page not found</h1>
+<p>That page doesn't exist, or it has moved. Stocks are added to and removed from the
+tracker as the models change, so an old link to a stock page can stop working.</p>
+<p><a href="/">Go to the FTSE Valuation Tracker</a> to see every stock the models cover,
+or read <a href="/methodology">how the models work</a>.</p>
+</div>"""
+
+
+def render_404(refreshed_at, cache_bust=""):
+    return env.get_template("_layout.html").render(
+        page_title="Page not found",
+        page_description="This page does not exist on Daley Valuations.",
+        canonical_path="/", active="", path_prefix="/", noindex=True,
+        content=NOT_FOUND_BODY, data_refreshed_at=refreshed_at, cache_bust=cache_bust,
+        substack_url=SUBSTACK_URL,
+    )
+
+
 # ── Investor factsheet (2026-11-16) ─────────────────────────────────────────
 # The factsheet is edited by hand in Neil's Upload folder. Each build copies the
 # latest desktop and mobile files in, so the site always shows the last saved
@@ -1232,6 +1256,9 @@ def main():
         with open(REPO_ROOT / "contact.html", "w", encoding="utf-8") as f:
             f.write(render_contact(refreshed_at, cache_bust))
         print(f"  Wrote contact.html")
+        with open(REPO_ROOT / "404.html", "w", encoding="utf-8") as f:
+            f.write(render_404(refreshed_at, cache_bust))
+        print(f"  Wrote 404.html")
 
     publish_factsheet()
 
