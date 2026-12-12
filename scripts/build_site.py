@@ -37,6 +37,13 @@ DEFAULT_PORTFOLIO_FILE = Path(
 )
 
 
+def _cloudstorage_my_drive():
+    """The Mac's Google Drive mount, ~/Library/CloudStorage/GoogleDrive-<account>/My Drive.
+    Found by glob so no account address is written into this public repo."""
+    found = sorted((Path.home() / "Library" / "CloudStorage").glob("GoogleDrive-*/My Drive"))
+    return found[0] if found else Path.home() / "Library" / "CloudStorage" / "GoogleDrive" / "My Drive"
+
+
 def _drive_dir():
     """Google Drive "My Drive" folder, as in eToro/scripts/paths.py.
     DRIVE_DIR wins; Windows is ~/My Drive; on the Mac the first that exists of
@@ -47,7 +54,7 @@ def _drive_dir():
     if sys.platform == "win32":
         return home / "My Drive"
     candidates = [
-        home / "Library" / "CloudStorage" / "GoogleDrive-ndaley1313@gmail.com" / "My Drive",
+        _cloudstorage_my_drive(),
         home / "Google Drive" / "My Drive",
         home / "Google Drive",
     ]
@@ -171,7 +178,7 @@ def _methodology_doc_path():
         "Valuation Methodology" / "Valuation Methodology.md"
     home = Path.home()
     for drive in (home / "My Drive",
-                  home / "Library" / "CloudStorage" / "GoogleDrive-ndaley1313@gmail.com" / "My Drive",
+                  _cloudstorage_my_drive(),
                   home / "Google Drive" / "My Drive"):
         if (drive / rel).exists():
             return drive / rel

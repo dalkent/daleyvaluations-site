@@ -40,7 +40,7 @@ If you've never used Git before, set your name and email globally first:
 
 ```
 git config --global user.name "Neil Daley"
-git config --global user.email "ndaley1313@gmail.com"
+git config --global user.email "you@example.com"
 ```
 
 Then initialise the repo, add the files, commit, and push:

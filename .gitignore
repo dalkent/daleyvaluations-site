@@ -21,6 +21,7 @@ private/
 # Temporary files
 *.tmp
 *.bak
+*.bak-*
 
 # Python
 __pycache__/

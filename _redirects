@@ -1,0 +1,14 @@
+# Cloudflare Pages: keep build scripts, templates, notes and build inputs off
+# the live site. Pages does not support 404 status rules in this file, so these
+# send the visitor to the 404 page instead. Redirects are followed even when a
+# file exists at the path.
+/scripts/*               /404  302
+/templates/*             /404  302
+/data/*                  /404  302
+/README.md               /404  302
+/DEPLOY.md               /404  302
+/REFRESH.md              /404  302
+/PLAN-STAGE-2.md         /404  302
+/ticker/README.md        /404  302
+/methodology_source.html /404  302
+/index_preview.html      /404  302
