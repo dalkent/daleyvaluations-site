@@ -437,11 +437,16 @@ def join_records(data):
 # - III.L usually trades near or above NAV, so it would show a structural Sell.
 # Revisit when the closed-end method uses each trust's own average discount.
 # The methodology page states this exclusion.
+EXCLUDED_TRUSTS = {"PSH.L": "Pershing Square", "III.L": "3i"}
 # 2026-12-02: HOC, ITV, GRG, OXIG, ROR held back from publication after the FTSE 250
 # watchlist expansion (single-model or outlier-FCF signals). Remove once reviewed.
 # 2026-12-03: VTY held back. Target is a stale analyst consensus (253.8p) after the
 # 30 Nov 2026 equity raise warning took the price to ~53p. Remove once the raise is done.
-EXCLUDED_TICKERS = {"PSH.L", "III.L", "HOC.L", "ITV.L", "GRG.L", "OXIG.L", "ROR.L", "VTY.L"}
+# 2026-12-12: kept apart from the two trusts so the methodology page can give
+# each group its own reason. Names are what the page shows.
+HELD_BACK = {"GRG.L": "Greggs", "HOC.L": "Hochschild", "ITV.L": "ITV",
+             "OXIG.L": "Oxford Instruments", "ROR.L": "Rotork", "VTY.L": "Vistry"}
+EXCLUDED_TICKERS = set(EXCLUDED_TRUSTS) | set(HELD_BACK)
 
 
 # Blend overrides were removed on 9 Nov 2026: the site only ever shows the
@@ -1003,8 +1008,13 @@ def caution_flags(r, site_signal):
     # Investigate string, as the EPS flag is.
     mf = re.search(r"FCF outlier year \(([0-9.]+)x\)", r.get("investigate_model") or "")
     fcf_ratio = float(mf.group(1)) if mf else None
+    # Forward target resting on one model (2026-11-23 in signals.py, shown on the
+    # site from 2026-12-12). The site holds only the stored components, so it uses
+    # forward_method_from(), as the dashboard and tracker do.
+    fwd_method = _signals.forward_method_from(_components(r), r.get("blended_target"), r.get("forward_target"))
     reasons = _signals.investigate_reasons(site_signal, fwd, r.get("model_method"), _components(r),
-                                           r.get("value_ratio"), eps_ratio=eps_ratio, fcf_ratio=fcf_ratio)
+                                           r.get("value_ratio"), eps_ratio=eps_ratio, fcf_ratio=fcf_ratio,
+                                           forward_method=fwd_method)
     out = []
     for reason in reasons:
         if reason in ("1 model", "consensus target"):
@@ -1012,6 +1022,9 @@ def caution_flags(r, site_signal):
         if reason.startswith("forward view"):
             out.append(("Forward view differs",
                         f"If consensus earnings arrive, the same model gives {fwd}."))
+        elif reason == "forward rests on 1 model":
+            out.append(("Forward view rests on one model",
+                        f"The {fwd} forward view comes from forecast earnings alone, so nothing cross-checks it."))
         elif reason.startswith("hinges on"):
             key = reason.split()[-1]
             name = _HINGE_NAME.get(key, "one model")
@@ -1032,12 +1045,15 @@ def caution_flags(r, site_signal):
 
 def table_flags(flags, site_signal):
     """Tracker-table subset (9 Nov 2026): only signals that could flip on a small
-    change. 'Rests on X' shows on the table only for a Strong Buy; for a Strong
+    change. 'Forward view rests on one model' shows only when that forward view
+    is a Strong Buy (2026-12-12). 'Rests on X' shows on the table only for a Strong Buy; for a Strong
     Sell it usually means a small dividend, i.e. the strict lens, not fragility.
     Ticker pages show every reason."""
     keep = []
     for tag, note in flags:
         if tag in ("Earnings check borderline", "Forward view differs"):
+            keep.append((tag, note))
+        elif tag == "Forward view rests on one model" and "Strong Buy" in note:
             keep.append((tag, note))
         elif tag.startswith("Rests on") and site_signal == "Strong Buy":
             keep.append((tag, note))
@@ -1188,6 +1204,8 @@ def methodology_context(public_count):
         "beta_floor": _num(floor[0][1]) if floor else "",
         "em_premium": _pct(max(M["BANK_EM_PREMIUM"].values())) if M["BANK_EM_PREMIUM"] else "",
         "excluded": sorted(EXCLUDED_TICKERS),
+        "excluded_trusts": [EXCLUDED_TRUSTS[t] for t in sorted(EXCLUDED_TRUSTS)],
+        "held_back": sorted(HELD_BACK.values()),
         "stale_days": STALE_DAYS,
     }
 
