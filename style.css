@@ -957,3 +957,16 @@ a:hover { text-decoration-thickness: 2px; color: var(--accent); }
   .tracker-table td, .tracker-table thead th { padding: 0.6rem 0.5rem; }
   .tracker-table td .one-model { margin: 0.25rem 0 0; }
 }
+.signal-notes { margin: 0.75rem 0 0; }
+.signal-notes .one-model-note { margin: 0 0 0.35rem; }
+.signal-notes .one-model { margin: 0 0.5rem 0 0; }
+@media (max-width: 700px) {
+  .tracker-table .signal { font-size: 0.72rem; padding: 0.2rem 0.45rem; white-space: nowrap; }
+  .tracker-table td:first-child, .tracker-table thead th:first-child { padding-left: 0.6rem; }
+  .tracker-table td:last-child, .tracker-table thead th:last-child { padding-right: 0.6rem; }
+}
+@media (max-width: 700px) {
+  .tracker-section .wrap-wide { padding: 0 0.75rem; }
+  .tracker-table td, .tracker-table thead th { padding: 0.55rem 0.4rem; }
+  .tracker-table thead th { letter-spacing: 0.02em; }
+}

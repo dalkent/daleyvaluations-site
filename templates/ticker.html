@@ -15,8 +15,6 @@
       <div class="signal-display-block">
         <p class="signal-label-small">Signal</p>
         <p><span class="signal {{ signal_class }} signal-large">{{ signal_label }}</span>{% if marker %}<span class="one-model" title="{{ marker_note }}">{{ marker }}</span>{% endif %}</p>
-        {% if marker %}<p class="one-model-note">{{ marker_note }}</p>{% endif %}
-        {% for tag, note in flags %}<p class="one-model-note"><span class="one-model" title="{{ note }}">{{ tag }}</span>{{ note }}</p>{% endfor %}
       </div>
       <div class="signal-display-block">
         <p class="signal-label-small">Daley Value Ratio</p>
@@ -31,6 +29,12 @@
         <p class="big-number">{{ target_display }}</p>
       </div>
     </div>
+    {% if marker or flags %}
+    <div class="signal-notes">
+      {% if marker %}<p class="one-model-note">{{ marker_note }}</p>{% endif %}
+      {% for tag, note in flags %}<p class="one-model-note"><span class="one-model" title="{{ note }}">{{ tag }}</span>{{ note }}</p>{% endfor %}
+    </div>
+    {% endif %}
 
     {% if signal_change_html %}
     <p class="signal-change-note">{{ signal_change_html | safe }}</p>
