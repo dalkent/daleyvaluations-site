@@ -15,25 +15,48 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES_DIR = REPO_ROOT / "templates"
 
-# Canonical JSON sources. The local data\ folder is the working copy maintained
-# by run_daily.py / eToro.bat / website.bat --revalue. The same files are also
-# mirrored to C:\Users\Neil\My Drive\eToro Sync\ on every run, so the Mac and
-# other consumers can read fresh data without a GitHub pull.
+# Canonical JSON sources. The local data folder is the working copy maintained
+# by run_daily.py / eToro.bat / website.bat --revalue. The same files are shared
+# between the PC and the Mac through Google Drive "eToro Sync" by the eToro
+# repo's scripts/run_guard.py.
 #
-# To point this builder at a different copy (e.g. on Mac, or pinned to Drive),
-# set ETORO_MASTER_JSON and ETORO_PORTFOLIO_JSON env vars.
+# Defaults are platform-aware (2026-12-12), mirroring eToro/scripts/paths.py:
+#   - an env var always wins (ETORO_DATA_DIR, ETORO_MASTER_JSON, ETORO_PORTFOLIO_JSON)
+#   - Windows: C:/Users/Neil/ClaudeCode/eToro/data (unchanged)
+#   - elsewhere (Mac): the eToro folder beside this repo, ~/ClaudeCode/eToro/data
+if sys.platform == "win32":
+    _DEFAULT_ETORO_DATA = "C:/Users/Neil/ClaudeCode/eToro/data"
+else:
+    _DEFAULT_ETORO_DATA = str(REPO_ROOT.parent / "eToro" / "data")
+ETORO_DATA_DIR = Path(os.environ.get("ETORO_DATA_DIR", _DEFAULT_ETORO_DATA))
 DEFAULT_DATA_FILE = Path(
-    os.environ.get(
-        "ETORO_MASTER_JSON",
-        "C:/Users/Neil/ClaudeCode/eToro/data/etoro_master.json",
-    )
+    os.environ.get("ETORO_MASTER_JSON", str(ETORO_DATA_DIR / "etoro_master.json"))
 )
 DEFAULT_PORTFOLIO_FILE = Path(
-    os.environ.get(
-        "ETORO_PORTFOLIO_JSON",
-        "C:/Users/Neil/ClaudeCode/eToro/data/combined_portfolio.json",
-    )
+    os.environ.get("ETORO_PORTFOLIO_JSON", str(ETORO_DATA_DIR / "combined_portfolio.json"))
 )
+
+
+def _drive_dir():
+    """Google Drive "My Drive" folder, as in eToro/scripts/paths.py.
+    DRIVE_DIR wins; Windows is ~/My Drive; on the Mac the first that exists of
+    the CloudStorage mount, ~/Google Drive/My Drive, ~/Google Drive."""
+    if os.environ.get("DRIVE_DIR"):
+        return Path(os.environ["DRIVE_DIR"])
+    home = Path.home()
+    if sys.platform == "win32":
+        return home / "My Drive"
+    candidates = [
+        home / "Library" / "CloudStorage" / "GoogleDrive-ndaley1313@gmail.com" / "My Drive",
+        home / "Google Drive" / "My Drive",
+        home / "Google Drive",
+    ]
+    for c in candidates:
+        if c.exists():
+            return c
+    return candidates[0]
+
+
 PRICE_CACHE_FILE = REPO_ROOT / ".price_cache.json"
 PRICE_CACHE_TTL_HOURS = 1
 
@@ -59,7 +82,7 @@ def get_records(data, path):
 
 
 # The signal rule lives in ONE place: eToro/scripts/signals.py (2026-10-27).
-# This repo sits beside the eToro folder (C:/Users/Neil/ClaudeCode/...); set
+# This repo sits beside the eToro folder (~/ClaudeCode/ on both machines); set
 # ETORO_SCRIPTS_DIR to point elsewhere (e.g. on the Mac). No fallback copy on
 # purpose: a silent local copy is exactly how the site drifted from the model.
 ETORO_SCRIPTS_DIR = Path(os.environ.get("ETORO_SCRIPTS_DIR", REPO_ROOT.parent / "eToro" / "scripts"))
@@ -1226,7 +1249,11 @@ def render_404(refreshed_at, cache_bust=""):
 # latest desktop and mobile files in, so the site always shows the last saved
 # version. Phones are sent to the mobile layout. Set FACTSHEET_DIR elsewhere
 # (e.g. on the Mac). If the folder is not found the existing copies are kept.
-FACTSHEET_DIR = Path(os.environ.get("FACTSHEET_DIR", "C:/Users/Neil/My Drive/Upload"))
+if sys.platform == "win32":
+    _DEFAULT_FACTSHEET_DIR = "C:/Users/Neil/My Drive/Upload"
+else:
+    _DEFAULT_FACTSHEET_DIR = str(_drive_dir() / "Upload")
+FACTSHEET_DIR = Path(os.environ.get("FACTSHEET_DIR", _DEFAULT_FACTSHEET_DIR))
 FACTSHEET_FILES = (("Dalkent13_Factsheet.html", "factsheet.html"),
                    ("Dalkent13_Factsheet_mobile.html", "factsheet-mobile.html"))
 _FACTSHEET_HEAD = {
