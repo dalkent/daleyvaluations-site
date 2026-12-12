@@ -297,7 +297,7 @@ def ticker_page_title(r, signal_label, currency):
 
 def ticker_page_description(r, signal_label, currency):
     """Search-result snippet: target, value ratio, signal, then method and author."""
-    tail = "Systematic valuation from up to three models, updated weekly by Neil Daley, PhD, CFA."
+    tail = "Systematic valuation from up to three models, updated weekly by Neil Daley, PhD."
     if signal_label == "Under offer":
         return f"{r['company']} is under a takeover offer, so the model signal is suspended. {tail}"
     target = _title_target(r, currency)
@@ -690,6 +690,51 @@ def is_financial_sector(sector):
                       "PE/Alternatives", "Capital Markets", "Financial Services")
 
 
+# ── Track record strip (2026-12-12) ─────────────────────────────────────────
+# Monthly portfolio returns from the eToro repo's factsheet/returns_history.csv
+# (eToro API gain/monthly, the same series the Factsheet uses). Only
+# percentages are shown. If the file is missing the strip is left out.
+TRACK_RECORD_CSV = Path(os.environ.get(
+    "TRACK_RECORD_CSV", str(ETORO_DATA_DIR.parent / "factsheet" / "returns_history.csv")))
+
+
+def load_track_record(path=None):
+    import csv
+    p = Path(path or TRACK_RECORD_CSV)
+    if not p.exists():
+        print(f"  WARNING: {p} not found - track record strip left out")
+        return None
+    try:
+        with open(p, encoding="utf-8", newline="") as f:
+            rows = sorted((r["month"], float(r["return_pct"])) for r in csv.DictReader(f)
+                          if r.get("month") and r.get("return_pct") not in (None, ""))
+    except Exception as e:
+        print(f"  WARNING: track record not read ({e}) - strip left out")
+        return None
+    if len(rows) < 12:
+        return None
+    growth = 1.0
+    for _, r in rows:
+        growth *= 1 + r / 100
+    n = len(rows)
+    first = datetime.strptime(rows[0][0], "%Y-%m")
+    last = datetime.strptime(rows[-1][0], "%Y-%m")
+    return {
+        "total": f"{(growth - 1) * 100:+.1f}%",
+        "cagr": f"{(growth ** (12 / n) - 1) * 100:+.1f}%",
+        "months": n,
+        "up_months": sum(1 for _, r in rows if r > 0),
+        "period": f"{first:%b %Y} to {last:%b %Y}",
+        "last_month": f"{last:%B %Y}",
+    }
+
+
+def data_as_at(records, refreshed_at):
+    """Day of the newest valuation, e.g. '11 Dec 2026' (falls back to the build date)."""
+    ts = _parse_stamp(latest_data_timestamp(records)) or _parse_stamp(refreshed_at[:16])
+    return fmt_day(ts) if ts else refreshed_at
+
+
 def render_tracker(public_records, held_tickers, refreshed_at, cache_bust="", change_label="since the last refresh"):
     rows = shape_for_tracker(public_records, held_tickers)
     rows.sort(key=lambda r: (r["sector"], r["ticker"]))
@@ -731,12 +776,15 @@ def render_tracker(public_records, held_tickers, refreshed_at, cache_bust="", ch
         upgrades=upgrades, downgrades=downgrades,
         top_cheap=top_cheap, top_expensive=top_expensive,
         cheap_sectors=cheap_sectors, expensive_sectors=expensive_sectors,
-        change_label=change_label, path_prefix="",
+        change_label=change_label, path_prefix="/",
+        data_as_at=data_as_at(public_records, refreshed_at), track=load_track_record(),
+        substack_url=SUBSTACK_URL,
     )
     return env.get_template("_layout.html").render(
         page_title="FTSE Valuation Tracker",
-        page_description=f"Three valuation models, one signal, {len(rows)} FTSE stocks, refreshed weekly.",
-        canonical_path="/", active="tracker", path_prefix="",
+        page_description="Live valuations for 100+ FTSE stocks: three models, one signal, refreshed weekly. "
+                         "Plus the live eToro portfolio run on the same models.",
+        canonical_path="/", active="tracker", path_prefix="/",
         content=body, data_refreshed_at=refreshed_at, cache_bust=cache_bust,
         substack_url=SUBSTACK_URL,
     )
@@ -1118,7 +1166,7 @@ def render_ticker(r, refreshed_at, is_held, cache_bust="", change_label="since t
         page_title=ticker_page_title(r, signal_label, currency),
         page_description=ticker_page_description(r, signal_label, currency),
         canonical_path=f"/ticker/{slug_for(r['ticker'])}",
-        active="", path_prefix="../", content=body, data_refreshed_at=refreshed_at, cache_bust=cache_bust,
+        active="", path_prefix="/", content=body, data_refreshed_at=refreshed_at, cache_bust=cache_bust,
         substack_url=SUBSTACK_URL,
     )
 
@@ -1152,9 +1200,9 @@ def render_methodology(methodology_source_path, refreshed_at, cache_bust="", pub
     body = f'<div class="prose-wrap">{inner}</div>'
     return env.get_template("_layout.html").render(
         page_title="Methodology",
-        page_description=f"How Daley Valuations values {public_count} FTSE stocks: DCF, DDM and earnings models, "
+        page_description=f"How Daley Valuations values 100+ FTSE stocks: DCF, DDM and earnings models, "
                          f"blended by business type, with every rule and number written down.",
-        canonical_path="/methodology", active="methodology", path_prefix="",
+        canonical_path="/methodology", active="methodology", path_prefix="/",
         content=body, data_refreshed_at=refreshed_at, cache_bust=cache_bust,
         substack_url=SUBSTACK_URL,
     )
@@ -1184,7 +1232,22 @@ def render_contact(refreshed_at, cache_bust=""):
     return env.get_template("_layout.html").render(
         page_title="Contact",
         page_description="Contact Neil Daley at Daley Valuations about the valuation models, the data or the site.",
-        canonical_path="/contact", active="contact", path_prefix="",
+        canonical_path="/contact", active="contact", path_prefix="/",
+        content=body, data_refreshed_at=refreshed_at, cache_bust=cache_bust,
+        substack_url=SUBSTACK_URL,
+    )
+
+
+# ── About page (2026-12-12) ──────────────────────────────────────────────────
+# Credentials use the house wording: "passed all three levels of the CFA Program".
+# Never name the employer here (Marketing Plan privacy rule).
+def render_about(refreshed_at, cache_bust=""):
+    body = env.get_template("about.html").render(track=load_track_record(), substack_url=SUBSTACK_URL)
+    return env.get_template("_layout.html").render(
+        page_title="About Neil Daley",
+        page_description="Neil Daley: PhD, passed all three levels of the CFA Program, 20 years in credit risk "
+                         "modelling. The valuation models behind Daley Valuations and the live eToro portfolio.",
+        canonical_path="/about", active="about", path_prefix="/",
         content=body, data_refreshed_at=refreshed_at, cache_bust=cache_bust,
         substack_url=SUBSTACK_URL,
     )
@@ -1261,12 +1324,24 @@ if sys.platform == "win32":
 else:
     _DEFAULT_FACTSHEET_DIR = str(_drive_dir() / "Upload")
 FACTSHEET_DIR = Path(os.environ.get("FACTSHEET_DIR", _DEFAULT_FACTSHEET_DIR))
+FACTSHEET_TITLE = "Track record and factsheet | Daley Valuations"
 FACTSHEET_FILES = (("Dalkent13_Factsheet.html", "factsheet.html"),
                    ("Dalkent13_Factsheet_mobile.html", "factsheet-mobile.html"))
+_FACTSHEET_OG = (
+    '<meta property="og:site_name" content="Daley Valuations">\n'
+    '<meta property="og:type" content="website">\n'
+    '<meta property="og:title" content="Track record: the live FTSE valuation portfolio">\n'
+    '<meta property="og:description" content="Monthly returns, risk and holdings of the live eToro portfolio run on the Daley Valuations models.">\n'
+    '<meta property="og:url" content="https://daleyvaluations.com/factsheet">\n'
+    '<meta property="og:image" content="https://daleyvaluations.com/og-image.png">\n'
+    '<meta name="twitter:card" content="summary_large_image">\n'
+    '<meta name="twitter:site" content="@Dalkent13">\n'
+    '<meta name="twitter:image" content="https://daleyvaluations.com/og-image.png">\n'
+)
 _FACTSHEET_HEAD = {
-    "factsheet.html": ('<link rel="canonical" href="https://daleyvaluations.com/factsheet">\n'
+    "factsheet.html": ('<link rel="canonical" href="https://daleyvaluations.com/factsheet">\n' + _FACTSHEET_OG +
                        '<script>if (window.innerWidth < 700) location.replace("factsheet-mobile.html");</script>\n'),
-    "factsheet-mobile.html": '<link rel="canonical" href="https://daleyvaluations.com/factsheet">\n',
+    "factsheet-mobile.html": '<link rel="canonical" href="https://daleyvaluations.com/factsheet">\n' + _FACTSHEET_OG,
 }
 
 
@@ -1278,6 +1353,8 @@ def publish_factsheet():
             continue
         html = src.read_text(encoding="utf-8")
         html = html.replace("</head>", _FACTSHEET_HEAD[out_name] + "</head>", 1)
+        # One clean browser title, whatever the hand-edited file says (2026-12-12)
+        html = re.sub(r"<title>.*?</title>", f"<title>{FACTSHEET_TITLE}</title>", html, count=1, flags=re.S)
         (REPO_ROOT / out_name).write_text(html, encoding="utf-8")
         print(f"  Wrote {out_name} (from {src.name})")
 
@@ -1290,6 +1367,7 @@ def render_sitemap(public_records):
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
         f"  <url><loc>{base}/</loc><lastmod>{today}</lastmod><priority>1.0</priority></url>",
         f"  <url><loc>{base}/methodology</loc><lastmod>{today}</lastmod><priority>0.8</priority></url>",
+        f"  <url><loc>{base}/about</loc><lastmod>{today}</lastmod><priority>0.7</priority></url>",
         f"  <url><loc>{base}/factsheet</loc><lastmod>{today}</lastmod><priority>0.7</priority></url>",
         f"  <url><loc>{base}/contact</loc><lastmod>{today}</lastmod><priority>0.5</priority></url>",
     ]
@@ -1366,6 +1444,9 @@ def main():
         with open(REPO_ROOT / "contact.html", "w", encoding="utf-8") as f:
             f.write(render_contact(refreshed_at, cache_bust))
         print(f"  Wrote contact.html")
+        with open(REPO_ROOT / "about.html", "w", encoding="utf-8") as f:
+            f.write(render_about(refreshed_at, cache_bust))
+        print(f"  Wrote about.html")
         with open(REPO_ROOT / "404.html", "w", encoding="utf-8") as f:
             f.write(render_404(refreshed_at, cache_bust))
         print(f"  Wrote 404.html")

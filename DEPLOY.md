@@ -19,7 +19,7 @@ You need three accounts, all free:
 1. Go to github.com.
 2. Top right, click the **+** icon, then **New repository**.
 3. Repository name: `daleyvaluations-site`
-4. Description: `Source for daleyvaluations.com - equity research site by Neil Daley, PhD, CFA.`
+4. Description: `Source for daleyvaluations.com - equity research site by Neil Daley, PhD.`
 5. Visibility: **Public**
 6. Initialise: **leave all checkboxes unchecked**. Don't add a README, .gitignore, or licence - we already have those files locally.
 7. Click **Create repository**.

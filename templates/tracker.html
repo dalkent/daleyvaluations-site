@@ -1,8 +1,23 @@
 <section class="hero">
   <div class="wrap-wide">
-    <p class="eyebrow">FTSE Valuation Tracker</p>
-    <h1>Three valuation models. One signal. {{ ticker_count }} FTSE stocks.</h1>
-    <p class="lede">Every stock in the coverage universe is valued with the same rules: cash flow, dividend and earnings models, weighted by type of business. The blended target is divided by the current price to give a Daley Value Ratio (DVR), and a single signal: Strong Buy, Buy, Fair Value, Sell, or Strong Sell. <a href="{{ path_prefix }}methodology.html">Read the full methodology</a>.</p>
+    <p class="eyebrow">FTSE Valuation Tracker · Data as at {{ data_as_at }}</p>
+    <h1>Three valuation models. One signal. 100+ FTSE stocks.</h1>
+    <p class="lede">Every stock in the coverage universe is valued with the same rules: cash flow, dividend and earnings models, weighted by type of business. The blended target is divided by the current price to give a Daley Value Ratio (DVR), and a single signal: Strong Buy, Buy, Fair Value, Sell, or Strong Sell. <a href="/methodology">Read the full methodology</a>.</p>
+
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://www.etoro.com/people/dalkent13" rel="noopener">View or copy the live portfolio</a>
+      <a class="btn btn-secondary" href="{{ substack_url }}/subscribe" rel="noopener">Get the Friday Tracker free</a>
+    </div>
+
+    {% if track %}
+    <a class="track-strip" href="/factsheet" aria-label="Live portfolio track record">
+      <span class="track-item"><span class="track-value">{{ track.total }}</span><span class="track-label">Total return, {{ track.period }}</span></span>
+      <span class="track-item"><span class="track-value">{{ track.cagr }}</span><span class="track-label">A year, annualised</span></span>
+      <span class="track-item"><span class="track-value">{{ track.up_months }} of {{ track.months }}</span><span class="track-label">Months with a gain</span></span>
+      <span class="track-item track-more">Full track record →</span>
+    </a>
+    <p class="track-note">Live eToro portfolio run on these models. Returns in USD, from eToro, to the end of {{ track.last_month }}. Past performance is not a reliable indicator of future results.</p>
+    {% endif %}
 
     <div class="signal-bar" aria-label="Current signal distribution">
       <div class="signal-bar-row">
@@ -29,7 +44,7 @@
         <ol class="extremes-list">
           {% for r in top_cheap %}
           <li>
-            <a href="{{ path_prefix }}ticker/{{ r.slug }}.html" class="extreme-link">
+            <a href="/ticker/{{ r.slug }}" class="extreme-link">
               <span class="extreme-ticker-cell"><span class="extreme-ticker">{{ r.ticker }}</span>{% if r.is_held %}<span class="held-dot" title="Held in live eToro portfolio"></span>{% endif %}</span>
               <span class="extreme-company">{{ r.company }}</span>
               <span class="extreme-meta">
@@ -46,7 +61,7 @@
         <ol class="extremes-list">
           {% for r in top_expensive %}
           <li>
-            <a href="{{ path_prefix }}ticker/{{ r.slug }}.html" class="extreme-link">
+            <a href="/ticker/{{ r.slug }}" class="extreme-link">
               <span class="extreme-ticker-cell"><span class="extreme-ticker">{{ r.ticker }}</span>{% if r.is_held %}<span class="held-dot" title="Held in live eToro portfolio"></span>{% endif %}</span>
               <span class="extreme-company">{{ r.company }}</span>
               <span class="extreme-meta">
@@ -111,7 +126,7 @@
         <ul class="changes-list">
           {% for c in upgrades %}
           <li>
-            <a href="{{ path_prefix }}ticker/{{ c.slug }}.html" class="change-link">
+            <a href="/ticker/{{ c.slug }}" class="change-link">
               <span class="change-ticker-cell"><span class="change-ticker">{{ c.ticker }}</span>{% if c.is_held %}<span class="held-dot" title="Held in live eToro portfolio"></span>{% endif %}</span>
               <span class="change-company">{{ c.company }}</span>
               <span class="change-move"><span class="signal {{ c.to_signal_class }}">{{ c.to_signal }}</span> <span class="change-from">from {{ c.from_signal }}</span></span>
@@ -127,7 +142,7 @@
         <ul class="changes-list">
           {% for c in downgrades %}
           <li>
-            <a href="{{ path_prefix }}ticker/{{ c.slug }}.html" class="change-link">
+            <a href="/ticker/{{ c.slug }}" class="change-link">
               <span class="change-ticker-cell"><span class="change-ticker">{{ c.ticker }}</span>{% if c.is_held %}<span class="held-dot" title="Held in live eToro portfolio"></span>{% endif %}</span>
               <span class="change-company">{{ c.company }}</span>
               <span class="change-move"><span class="signal {{ c.to_signal_class }}">{{ c.to_signal }}</span> <span class="change-from">from {{ c.from_signal }}</span></span>
@@ -194,7 +209,7 @@
         <tbody>
         {% for r in rows %}
           <tr data-ticker="{{ r.ticker }}" data-company="{{ r.company | lower }}" data-sector="{{ r.sector }}" data-signal="{{ r.signal_label }}" data-vr="{{ r.value_ratio_raw or 0 }}" data-price="{{ r.price_raw or 0 }}" data-target="{{ r.target_raw or 0 }}" data-change="{{ r.change_rank or 0 }}" data-held="{{ '1' if r.is_held else '0' }}" data-marker="{{ r.marker or '' }}">
-            <td class="ticker-cell"><a href="{{ path_prefix }}ticker/{{ r.slug }}.html">{{ r.ticker }}</a>{% if r.is_held %}<span class="held-dot" title="Held in live eToro portfolio"></span>{% endif %}</td>
+            <td class="ticker-cell"><a href="/ticker/{{ r.slug }}">{{ r.ticker }}</a>{% if r.is_held %}<span class="held-dot" title="Held in live eToro portfolio"></span>{% endif %}</td>
             <td>{{ r.company }}</td>
             <td>{{ r.sector }}</td>
             <td class="num">{{ r.price_display }}</td>
@@ -212,4 +227,4 @@
   </div>
 </section>
 
-<script src="{{ path_prefix }}tracker.js"></script>
+<script src="/tracker.js"></script>

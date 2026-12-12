@@ -14,12 +14,12 @@ Not the valuation engine. Not a way to copy the methodology. The numbers on the 
 
 ## Local development
 
-Clone the repo. Open `index.html` in any browser. That is the entire dev loop.
+Clone the repo and serve it from the repo folder, because internal links start from the site root (`/methodology`, `/ticker/inch-l`), as Cloudflare Pages serves them.
 
 ```
 git clone https://github.com/<your-username>/daleyvaluations-site.git
 cd daleyvaluations-site
-open index.html  # or just double-click in your file manager
+python3 -m http.server 8000  # then open http://localhost:8000/
 ```
 
 No `npm install`, no build tools, no Docker. The whole thing is one self-contained HTML file with embedded CSS.
@@ -36,7 +36,7 @@ To deploy a change: edit, commit, push. That is it.
 
 ## Author
 
-[Neil Daley](https://www.etoro.com/people/dalkent13). PhD, CFA. Twenty years in institutional finance. eToro Popular Investor. UK-based.
+[Neil Daley](https://www.etoro.com/people/dalkent13). PhD, passed all three levels of the CFA Program. Twenty years in finance. eToro Popular Investor. UK-based.
 
 ## Licence
 
