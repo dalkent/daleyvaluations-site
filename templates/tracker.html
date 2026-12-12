@@ -26,7 +26,8 @@
         <span class="signal fv">Fair Value</span><span class="signal-count">{{ signal_counts['Fair Value'] }}</span>
         <span class="signal s">Sell</span><span class="signal-count">{{ signal_counts['Sell'] }}</span>
         <span class="signal ss">Strong Sell</span><span class="signal-count">{{ signal_counts['Strong Sell'] }}</span>
-        <span class="held-summary"><span class="held-dot" aria-hidden="true"></span>{{ held_count }} held in live portfolio</span>
+        {% if under_offer_count %}<span class="signal-extra">{{ under_offer_count }} under offer</span>{% endif %}
+        <span class="held-summary"><span class="held-dot" aria-hidden="true"></span>{{ held_count }} of {{ ticker_count }} tracked stocks held in the live portfolio</span>
       </div>
     </div>
   </div>
