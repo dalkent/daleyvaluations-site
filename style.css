@@ -762,3 +762,124 @@ a:hover { text-decoration-thickness: 2px; color: var(--accent); }
 .subscribe-copy h2 { margin: 0 0 0.5rem; }
 .subscribe-copy p { margin: 0; }
 .subscribe-embed { flex: 0 1 480px; width: 100%; max-width: 480px; height: 150px; border: 0; background: transparent; }
+
+/* ── Professional refresh (2026-12-12) ───────────────────────────────────── */
+
+/* Copy call to action in the nav */
+.site-nav { align-items: center; flex-wrap: wrap; }
+.site-nav a.nav-cta {
+  color: var(--paper);
+  background: var(--ink);
+  padding: 0.4rem 0.85rem;
+  border-radius: 4px;
+  border-bottom: none;
+}
+.site-nav a.nav-cta:hover { background: var(--ink-2); color: var(--paper); }
+
+/* Hero buttons */
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0.5rem 0 1.75rem; }
+.btn {
+  display: inline-block;
+  font-family: "Inter Tight", -apple-system, sans-serif;
+  font-weight: 600;
+  font-size: 0.98rem;
+  padding: 0.75rem 1.3rem;
+  border-radius: 5px;
+  text-decoration: none;
+  border: 1px solid var(--ink);
+}
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-primary:hover { background: var(--ink-2); border-color: var(--ink-2); color: var(--paper); text-decoration: none; }
+.btn-secondary { background: transparent; color: var(--ink); }
+.btn-secondary:hover { background: var(--paper-card); color: var(--ink); text-decoration: none; }
+
+/* Track record strip */
+.track-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0;
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--ink);
+  max-width: 880px;
+}
+.track-strip:hover { border-color: var(--accent-2); text-decoration: none; }
+.track-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.85rem 1.25rem;
+  border-right: 1px solid var(--rule);
+  flex: 1 1 0;
+  min-width: 9rem;
+}
+.track-item:last-child { border-right: none; }
+.track-value {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.track-label {
+  font-family: "Inter Tight", -apple-system, sans-serif;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.track-more {
+  font-family: "Inter Tight", -apple-system, sans-serif;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--accent-2);
+  flex: 0 1 auto;
+}
+.track-note {
+  font-family: "Inter Tight", -apple-system, sans-serif;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: 0.5rem 0 0.5rem;
+  max-width: 880px;
+}
+
+/* About page */
+.about-page .eyebrow {
+  font-family: "Inter Tight", -apple-system, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+.about-page .lede { font-size: 1.15rem; font-style: italic; color: var(--muted); }
+.about-facts { padding-left: 1.2rem; margin: 0 0 1.5rem; }
+.about-facts li { margin: 0 0 0.4rem; }
+.about-page .hero-ctas { margin: 1.5rem 0 2rem; }
+.about-risk { font-size: 0.85rem; color: var(--muted); margin-top: 2rem; }
+
+/* Footer */
+.footer-links { font-family: "Inter Tight", -apple-system, sans-serif; font-size: 0.9rem; }
+
+/* Mobile: nav wraps instead of scrolling sideways; top 5 cards stop clipping */
+@media (max-width: 700px) {
+  .site-header .wrap-wide { gap: 1rem; }
+  .site-nav { gap: 0.4rem 1rem; overflow: visible; white-space: normal; font-size: 0.9rem; }
+  .site-nav a.nav-cta { order: -1; flex-basis: 100%; text-align: center; padding: 0.6rem 0.85rem; }
+  .hero h1 { font-size: 1.9rem; }
+  .hero-ctas .btn { flex: 1 1 100%; text-align: center; }
+  .track-item { flex: 1 1 45%; border-right: none; border-bottom: 1px solid var(--rule); padding: 0.7rem 1rem; }
+  .track-more { flex-basis: 100%; border-bottom: none; }
+  .extreme-link {
+    grid-template-columns: 1.5rem 1fr auto;
+    grid-template-areas: "num tick vr" "num name name";
+    row-gap: 0.15rem;
+  }
+  .extreme-link::before { grid-area: num; align-self: start; }
+  .extreme-ticker-cell { grid-area: tick; }
+  .extreme-company { grid-area: name; white-space: normal; }
+  .extreme-meta { grid-area: vr; flex-wrap: wrap; justify-content: flex-end; gap: 0.35rem; }
+  .extreme-meta .one-model { margin: 0; }
+}
