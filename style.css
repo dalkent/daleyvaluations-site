@@ -859,6 +859,15 @@ a:hover { text-decoration-thickness: 2px; color: var(--accent); }
 .about-facts li { margin: 0 0 0.4rem; }
 .about-page .hero-ctas { margin: 1.5rem 0 2rem; }
 .about-risk { font-size: 0.85rem; color: var(--muted); margin-top: 2rem; }
+.about-intro { display: flex; align-items: center; gap: 2rem; margin: 0 0 1rem; }
+.about-intro h1 { margin-top: 0; }
+.about-photo { flex: 0 0 160px; }
+.about-photo img { display: block; width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 1px solid var(--rule); }
+@media (max-width: 700px) {
+  .about-intro { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+  .about-photo { flex-basis: auto; }
+  .about-photo img { width: 120px; height: 120px; }
+}
 
 /* Footer */
 .footer-links { font-family: "Inter Tight", -apple-system, sans-serif; font-size: 0.9rem; }
