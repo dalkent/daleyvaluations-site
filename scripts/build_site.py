@@ -778,6 +778,7 @@ def render_tracker(public_records, held_tickers, refreshed_at, cache_bust="", ch
     body = env.get_template("tracker.html").render(
         rows=rows, sectors=sectors, signal_counts=signal_counts,
         ticker_count=len(rows), held_count=held_count,
+        under_offer_count=signal_counts.get("Under offer", 0),
         upgrades=upgrades, downgrades=downgrades,
         top_cheap=top_cheap, top_expensive=top_expensive,
         cheap_sectors=cheap_sectors, expensive_sectors=expensive_sectors,
@@ -1343,6 +1344,20 @@ else:
     _DEFAULT_FACTSHEET_DIR = str(_drive_dir() / "Upload")
 FACTSHEET_DIR = Path(os.environ.get("FACTSHEET_DIR", _DEFAULT_FACTSHEET_DIR))
 FACTSHEET_TITLE = "Track record and factsheet | Daley Valuations"
+# Inline styles: the factsheet carries its own stylesheet, not the site's.
+FACTSHEET_SITEBAR = (
+    '<nav class="dv-sitebar" aria-label="Daley Valuations" style="background:#0f2a1d;color:#f4f0e6;'
+    'font-family:\'Inter Tight\',-apple-system,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.4;'
+    'padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between">'
+    '<a href="/" style="color:#f4f0e6;text-decoration:none;font-weight:600">&larr; Daley Valuations</a>'
+    '<span style="display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center">'
+    '<a href="/" style="color:#f4f0e6;text-decoration:none">Tracker</a>'
+    '<a href="/about" style="color:#f4f0e6;text-decoration:none">About</a>'
+    '<a href="https://daleyvaluations.substack.com" rel="noopener" style="color:#f4f0e6;text-decoration:none">Substack</a>'
+    '<a href="https://www.etoro.com/people/dalkent13" rel="noopener" style="background:#c9a227;color:#0f2a1d;'
+    'text-decoration:none;font-weight:600;padding:5px 12px;border-radius:4px">Copy on eToro</a>'
+    '</span></nav>'
+)
 FACTSHEET_FILES = (("Dalkent13_Factsheet.html", "factsheet.html"),
                    ("Dalkent13_Factsheet_mobile.html", "factsheet-mobile.html"))
 _FACTSHEET_OG = (
@@ -1371,6 +1386,9 @@ def publish_factsheet():
             continue
         html = src.read_text(encoding="utf-8")
         html = html.replace("</head>", _FACTSHEET_HEAD[out_name] + "</head>", 1)
+        # Site bar at the top, so the factsheet is not a dead end (2026-12-12)
+        if "dv-sitebar" not in html:
+            html = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + FACTSHEET_SITEBAR, html, count=1)
         # One clean browser title, whatever the hand-edited file says (2026-12-12)
         html = re.sub(r"<title>.*?</title>", f"<title>{FACTSHEET_TITLE}</title>", html, count=1, flags=re.S)
         (REPO_ROOT / out_name).write_text(html, encoding="utf-8")

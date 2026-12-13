@@ -883,3 +883,90 @@ a:hover { text-decoration-thickness: 2px; color: var(--accent); }
   .extreme-meta { grid-area: vr; flex-wrap: wrap; justify-content: flex-end; gap: 0.35rem; }
   .extreme-meta .one-model { margin: 0; }
 }
+
+/* ── Review fixes (2026-12-12, second pass) ──────────────────────────────── */
+
+/* Ticker page: signal, DVR, price and target as one summary strip */
+.signal-display {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 1.5rem 0 0.5rem;
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.signal-display-block {
+  padding: 0.85rem 1rem;
+  border-right: 1px solid var(--rule);
+  min-width: 0;
+}
+.signal-display-block:last-child { border-right: none; }
+.signal-display-block p { margin: 0 0 0.3rem; }
+.signal-display-block .big-number { margin: 0; }
+.signal-display .one-model-note { font-size: 0.75rem; }
+@media (max-width: 700px) {
+  .signal-display { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .signal-display-block:nth-child(2) { border-right: none; }
+  .signal-display-block:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+}
+
+.signal-label-small {
+  font-family: "Inter Tight", -apple-system, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+.signal-display .big-number {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+/* Under offer count next to the signal counts */
+.signal-extra {
+  font-family: "Inter Tight", -apple-system, sans-serif;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-right: 1rem;
+}
+
+/* Held dot stays on the ticker's line */
+.tracker-table td.ticker-cell { white-space: nowrap; }
+
+/* Sector chips: three equal columns, so both sides line up */
+.sector-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sector-chip { min-width: 0; text-align: left; }
+
+/* Tablet: biggest gaps stack before the cards get squeezed */
+@media (max-width: 1000px) {
+  .extremes-grid, .sector-summary-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+  .tracker-table th:nth-child(3), .tracker-table td:nth-child(3) { display: none; }
+}
+
+/* Phone: the table keeps ticker, company, DVR and signal (full detail on each ticker page) */
+@media (max-width: 700px) {
+  .sector-strip { grid-template-columns: 1fr; }
+  .tracker-table { font-size: 0.85rem; }
+  .tracker-table th:nth-child(4), .tracker-table td:nth-child(4),
+  .tracker-table th:nth-child(5), .tracker-table td:nth-child(5),
+  .tracker-table th:nth-child(8), .tracker-table td:nth-child(8) { display: none; }
+  .tracker-table td, .tracker-table thead th { padding: 0.6rem 0.5rem; }
+  .tracker-table td .one-model { margin: 0.25rem 0 0; }
+}
+.signal-notes { margin: 0.75rem 0 0; }
+.signal-notes .one-model-note { margin: 0 0 0.35rem; }
+.signal-notes .one-model { margin: 0 0.5rem 0 0; }
+@media (max-width: 700px) {
+  .tracker-table .signal { font-size: 0.72rem; padding: 0.2rem 0.45rem; white-space: nowrap; }
+  .tracker-table td:first-child, .tracker-table thead th:first-child { padding-left: 0.6rem; }
+  .tracker-table td:last-child, .tracker-table thead th:last-child { padding-right: 0.6rem; }
+}
+@media (max-width: 700px) {
+  .tracker-section .wrap-wide { padding: 0 0.75rem; }
+  .tracker-table td, .tracker-table thead th { padding: 0.55rem 0.4rem; }
+  .tracker-table thead th { letter-spacing: 0.02em; }
+}
