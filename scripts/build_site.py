@@ -512,7 +512,7 @@ def _normalise_lse_to_pence(prices, yf):
         elif cur in ("USD", "EUR"):
             pair = f"GBP{cur}=X"
             if pair not in fx:
-                h = yf.Ticker(pair).history(period="5d")
+                h = yf.Ticker(pair).history(period="5d").dropna(subset=["Close"])
                 fx[pair] = float(h["Close"].iloc[-1]) if not h.empty else None
             if not fx[pair]:
                 print(f"    WARNING: {t} quoted in {cur} but no {pair} rate; price left as is")
@@ -542,7 +542,7 @@ def fetch_live_prices(records, force_refresh=False):
     import yfinance as yf
     tickers = [r["yahoo_ticker"] for r in records]
     try:
-        data = yf.download(tickers, period="2d", interval="1d", progress=False, auto_adjust=False, threads=True)
+        data = yf.download(tickers, period="5d", interval="1d", progress=False, auto_adjust=False, threads=True)
     except Exception as e:
         print(f"  ERROR: yfinance batch download failed: {e}")
         return {}
@@ -550,7 +550,9 @@ def fetch_live_prices(records, force_refresh=False):
     prices = {}
     if not data.empty and "Close" in data.columns.get_level_values(0):
         close = data["Close"]
-        latest = close.iloc[-1] if len(close) else None
+        # Weekends/holidays: Yahoo can add a blank last row; take each
+        # ticker's last real close instead.
+        latest = close.ffill().iloc[-1] if len(close) else None
         if latest is not None:
             for ticker in tickers:
                 if ticker in latest.index:
@@ -563,7 +565,9 @@ def fetch_live_prices(records, force_refresh=False):
         print(f"  Retrying {len(missing)} missed ticker(s) individually: {missing[:5]}")
         for t in missing:
             try:
-                hist = yf.Ticker(t).history(period="2d")
+                hist = yf.Ticker(t).history(period="5d")
+                if not hist.empty and "Close" in hist.columns:
+                    hist = hist.dropna(subset=["Close"])
                 if not hist.empty and "Close" in hist.columns:
                     val = hist["Close"].iloc[-1]
                     if val is not None and val == val:
