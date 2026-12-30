@@ -66,6 +66,8 @@ def _drive_dir():
 
 PRICE_CACHE_FILE = REPO_ROOT / ".price_cache.json"
 PRICE_CACHE_TTL_HOURS = 1
+DIVIDEND_CACHE_FILE = REPO_ROOT / ".dividend_cache.json"
+DIVIDEND_CACHE_TTL_DAYS = 7
 
 env = Environment(
     loader=FileSystemLoader(str(TEMPLATES_DIR)),
@@ -275,6 +277,29 @@ def _short_name(company):
     return re.sub(r"\s+(public limited company|plc)\.?$", "", (company or "").strip(), flags=re.I)
 
 
+# Everyday names where trimming the legal name is not enough (2026-12-30).
+SEARCH_NAMES = {
+    "ADM.L": "Admiral", "BAB.L": "Babcock International", "BKG.L": "Berkeley Group", "BLND.L": "British Land",
+    "BME.L": "B&M", "BRBY.L": "Burberry", "BT.A.L": "BT", "CCEP.L": "Coca-Cola Europacific Partners",
+    "DNLM.L": "Dunelm", "FCIT.L": "F&C Investment Trust", "GAW.L": "Games Workshop", "GFRD.L": "Galliford Try",
+    "HFD.L": "Halfords", "HSBA.L": "HSBC", "HWDN.L": "Howdens Joinery", "IAG.L": "IAG",
+    "IHG.L": "InterContinental Hotels", "IHP.L": "IntegraFin", "JDW.L": "Wetherspoon", "LAND.L": "Land Securities",
+    "LGEN.L": "Legal & General", "LLOY.L": "Lloyds", "LSEG.L": "London Stock Exchange Group",
+    "MKS.L": "Marks & Spencer", "MTLN.L": "Metlen", "N91.L": "Ninety One", "NWG.L": "NatWest",
+    "PAG.L": "Paragon Bank", "PCT.L": "Polar Capital Technology Trust", "PETS.L": "Pets at Home",
+    "RIO.L": "Rio Tinto", "RKT.L": "Reckitt", "RR.L": "Rolls-Royce", "SAFE.L": "Safestore", "SBRY.L": "Sainsbury's",
+    "SMT.L": "Scottish Mortgage", "UU.L": "United Utilities", "VOD.L": "Vodafone", "WEIR.L": "Weir Group",
+}
+
+
+def search_name(r):
+    """The name people type into Google: no "The", no plc / AG / Ord."""
+    if r["ticker"] in SEARCH_NAMES:
+        return SEARCH_NAMES[r["ticker"]]
+    name = re.sub(r"^The\s+", "", (r.get("company") or r["ticker"]).strip())
+    return re.sub(r",?\s+(public limited company|p\.?l\.?c\.?|limited|ltd\.?|ag|s\.a\.|ord)$", "", name, flags=re.I)
+
+
 def _title_target(r, currency):
     """Target for titles: whole pence at 100p and above, else one decimal."""
     t = fmt_target_smart(r.get("blended_target"), currency, r.get("live_price"))
@@ -285,27 +310,122 @@ def _title_target(r, currency):
 
 
 def ticker_page_title(r, signal_label, currency):
-    """Search-result title: numbers first, no dashes."""
-    name = f"{_short_name(r['company'])} ({r['ticker']})"
+    """Search-result title. Leads with the words people search for."""
+    head = f"{search_name(r)} share price and valuation"
     if signal_label == "Under offer":
-        return f"{name} valuation: under offer"
+        return f"{head}: under offer"
     target = _title_target(r, currency)
     if target == "—" or signal_label in (None, "", "N/A", "—"):
-        return f"{name} valuation and signal"
-    return f"{name} valuation: target {target}, {signal_label}"
+        return head
+    return f"{head}: target {target}, {signal_label}"
 
 
 def ticker_page_description(r, signal_label, currency):
-    """Search-result snippet: target, value ratio, signal, then method and author."""
-    tail = "Systematic valuation from up to three models, updated weekly by Neil Daley, PhD."
+    """Search-result snippet: price, target, value ratio, signal, yield."""
+    name = f"{search_name(r)} ({r['ticker']})"
+    tail = "Updated weekly by Neil Daley, PhD."
+    dy = r.get("dividend_yield")
+    dy_text = f" Dividend yield {dy:.1%}." if dy else ""
     if signal_label == "Under offer":
-        return f"{r['company']} is under a takeover offer, so the model signal is suspended. {tail}"
+        return f"{name} is under a takeover offer, so the model signal is suspended.{dy_text} {tail}"
     target = _title_target(r, currency)
     vr = fmt_vr(r.get("value_ratio"))
     if target == "—" or vr == "—" or signal_label in (None, "", "N/A", "—"):
-        return f"{r['company']} ({r['ticker']}). {tail}"
-    return (f"Target {target} against a price of {fmt_price(r.get('live_price'), currency)}, "
-            f"value ratio {vr} ({signal_label}). {tail}")
+        return f"{name} share price and valuation.{dy_text} {tail}"
+    return (f"{name} share price {fmt_price(r.get('live_price'), currency)} against a target of {target}: "
+            f"value ratio {vr}, {signal_label}.{dy_text} {tail}")
+
+
+_VERDICT = {"Strong Buy": "undervalued", "Buy": "undervalued", "Fair Value": "close to fair value",
+            "Sell": "overvalued", "Strong Sell": "overvalued"}
+
+
+def plain_verdict(r, signal_label, currency):
+    """One sentence saying what the model thinks. A model output, never advice."""
+    name = search_name(r)
+    if signal_label == "Under offer":
+        return f"{name} is under a takeover offer, so the model signal is suspended."
+    vr = r.get("value_ratio")
+    if not vr or signal_label not in _VERDICT:
+        return ""
+    source = ("Based on the analyst consensus target, not my model"
+              if str(r.get("model_method") or "").startswith("Analyst Consensus") else "On my valuation model")
+    gap = round((vr - 1) * 100)
+    where = "in line with" if gap == 0 else f"{abs(gap)}% {'above' if gap > 0 else 'below'}"
+    return (f"{source}, {name} shares look {_VERDICT[signal_label]}: the target of "
+            f"{fmt_target_smart(r.get('blended_target'), currency, r.get('live_price'))} is {where} "
+            f"the price of {fmt_price(r.get('live_price'), currency)}.")
+
+
+# Similar companies, linked from each ticker page (2026-12-30). Yahoo sectors are
+# too broad for this (Consumer Cyclical holds hotels and housebuilders), so the
+# groups are kept by hand. A ticker in no group falls back to its sector.
+PEER_GROUPS = [
+    ["LLOY.L", "BARC.L", "NWG.L", "HSBA.L", "STAN.L"],
+    ["OSB.L", "PAG.L", "LLOY.L", "NWG.L"],
+    ["PLUS.L", "TCAP.L", "AJB.L", "LSEG.L"],
+    ["AV.L", "LGEN.L", "PRU.L", "SDLF.L", "MNG.L"],
+    ["ADM.L", "HSX.L", "LRE.L", "BEZ.L", "AV.L"],
+    ["ICG.L", "MNG.L", "N91.L", "JUP.L", "SDR.L"],
+    ["STJ.L", "AJB.L", "IHP.L"],
+    ["ALW.L", "FCIT.L", "SMT.L", "PCT.L"],
+    ["BP.L", "SHEL.L", "HBR.L", "ENOG.L"],
+    ["RIO.L", "GLEN.L", "AAL.L", "ANTO.L"],
+    ["FRES.L", "EDV.L", "HOC.L"],
+    ["CRDA.L", "ELM.L", "VSVS.L", "MNDI.L"],
+    ["NG.L", "SSE.L", "CNA.L", "TEP.L", "DCC.L", "MTLN.L"],
+    ["UU.L", "SVT.L", "NG.L"],
+    ["VOD.L", "BT.A.L", "AAF.L"],
+    ["BLND.L", "LAND.L", "SGRO.L", "LMP.L", "BBOX.L"],
+    ["PHP.L", "SAFE.L", "SRE.L", "LMP.L"],
+    ["BTRW.L", "PSN.L", "BWY.L", "BKG.L", "VTY.L"],
+    ["TSCO.L", "SBRY.L", "MKS.L", "BME.L"],
+    ["NXT.L", "MKS.L", "JD.L", "BRBY.L", "GAW.L"],
+    ["KGF.L", "DNLM.L", "CURY.L", "HFD.L", "PETS.L", "BME.L"],
+    ["HWDN.L", "KGF.L", "GFTU.L", "FAN.L"],
+    ["INCH.L", "HFD.L", "CURY.L"],
+    ["CPG.L", "WTB.L", "IHG.L", "JDW.L", "DOM.L", "GRG.L"],
+    ["ENT.L", "WTB.L", "JDW.L", "IHG.L"],
+    ["IAG.L", "EZJ.L", "IHG.L"],
+    ["IMB.L", "BATS.L"],
+    ["DGE.L", "CCH.L", "CCEP.L"],
+    ["ULVR.L", "RKT.L", "HLN.L"],
+    ["ABF.L", "PFD.L", "CWK.L", "TATE.L"],
+    ["AZN.L", "GSK.L", "HIK.L", "HLN.L", "SN.L", "CTEC.L"],
+    ["BA.L", "RR.L", "BAB.L", "MRO.L"],
+    ["BBY.L", "GFRD.L", "SRP.L", "BAB.L"],
+    ["HLMA.L", "SPX.L", "IMI.L", "WEIR.L", "SMIN.L", "ROR.L"],
+    ["DPLM.L", "BNZL.L", "RS1.L", "RTO.L"],
+    ["REL.L", "EXPN.L", "LSEG.L", "INF.L", "PSON.L", "ITRK.L"],
+    ["AUTO.L", "RMV.L", "MONY.L"],
+    ["SGE.L", "SCT.L", "BYIT.L", "AUTO.L", "EXPN.L"],
+    ["CKN.L", "ITRK.L", "BNZL.L"],
+]
+PEER_COUNT = 4
+
+
+def similar_companies(r, public):
+    """Up to PEER_COUNT published peers: hand-kept groups first, then the same sector."""
+    by_ticker = {x["ticker"]: x for x in public}
+    order = []
+    for group in PEER_GROUPS:
+        if r["ticker"] in group:
+            i = group.index(r["ticker"])
+            order += group[i + 1:] + group[:i]   # rotate, so links spread across the group
+    if not any(t in by_ticker for t in order):
+        same = sorted(x["ticker"] for x in public if x["sector"] == r["sector"])
+        if r["ticker"] in same:
+            i = same.index(r["ticker"])
+            order += same[i + 1:] + same[:i]
+    peers = [by_ticker[t] for t in dict.fromkeys(order) if t in by_ticker and t != r["ticker"]]
+    out = []
+    for x in peers[:PEER_COUNT]:
+        label, css = signal_for(x["value_ratio"], x.get("model_method"), x.get("yahoo_ticker") or x["ticker"])
+        dy = x.get("dividend_yield")
+        out.append({"name": search_name(x), "ticker": x["ticker"], "slug": slug_for(x["ticker"]),
+                    "dvr": fmt_vr(x["value_ratio"]), "yield_display": f"{dy:.1%}" if dy else "—",
+                    "signal_label": label, "signal_class": css})
+    return out
 
 
 def fmt_pct(v, decimals=2):
@@ -588,6 +708,83 @@ def fetch_live_prices(records, force_refresh=False):
     return prices
 
 
+def trailing_dividends(payments, today):
+    """Dividends per share over the last year, from [(ex_date, amount), ...].
+
+    Counts back from the latest payment, not from today: ex-dates move by a week
+    or two each year, so a plain 365-day window can hold two finals or none."""
+    paid = sorted((d, a) for d, a in payments if a and a > 0 and d <= today)
+    if not paid or (today - paid[-1][0]).days > 365:
+        return 0.0
+    latest = paid[-1][0]
+    return sum(a for d, a in paid if (latest - d).days < 345 and (today - d).days <= 380)
+
+
+def fetch_dividend_yields(records, force_refresh=False):
+    """{yahoo_ticker: yield as a fraction} from dividends actually paid.
+
+    Not the Yield column in ftse_report.csv (pounds over pence, so BP reads
+    0.04%) and not Yahoo's headline rate, which was 61p for Land Securities on
+    30 Dec 2026 against 41.6p paid. Payment and price come from the same series,
+    so the lines that quote in USD or EUR need no conversion."""
+    cached = {}
+    if DIVIDEND_CACHE_FILE.exists():
+        try:
+            with open(DIVIDEND_CACHE_FILE) as f:
+                cache = json.load(f)
+            age = datetime.now() - datetime.fromisoformat(cache["cached_at"])
+            if age < timedelta(days=DIVIDEND_CACHE_TTL_DAYS):
+                cached = cache.get("yields", {})
+                if not force_refresh and age < timedelta(hours=PRICE_CACHE_TTL_HOURS):
+                    return cached
+        except Exception as e:  # noqa: BLE001
+            print(f"  Dividend cache read failed: {e}")
+
+    yields = {}
+    try:
+        import yfinance as yf
+        tickers = [r["yahoo_ticker"] for r in records]
+        now = datetime.now()
+        data = yf.download(tickers, start=(now - timedelta(days=400)).strftime("%Y-%m-%d"), interval="1d",
+                           progress=False, auto_adjust=False, actions=True, threads=True)
+        for t in tickers:
+            if ("Close", t) not in data.columns or ("Dividends", t) not in data.columns:
+                continue
+            close = data[("Close", t)].dropna()
+            if close.empty or close.iloc[-1] <= 0:
+                continue
+            div = data[("Dividends", t)].dropna()
+            paid = trailing_dividends([(d.date(), float(a)) for d, a in div[div > 0].items()], now.date())
+            yields[t] = paid / float(close.iloc[-1])
+    except Exception as e:  # noqa: BLE001
+        print(f"  WARNING: dividend download failed ({e})")
+
+    if not yields:
+        print(f"  WARNING: no dividend data; using {len(cached)} yields from the last {DIVIDEND_CACHE_TTL_DAYS} days")
+        return cached
+    try:
+        with open(DIVIDEND_CACHE_FILE, "w") as f:
+            json.dump({"cached_at": datetime.now().isoformat(), "yields": yields}, f, indent=2)
+    except Exception as e:  # noqa: BLE001
+        print(f"  Dividend cache write failed (non-fatal): {e}")
+    print(f"  Dividend yields for {sum(1 for v in yields.values() if v)}/{len(records)} stocks")
+    return yields
+
+
+MAX_PLAUSIBLE_YIELD = 0.15
+
+
+def apply_dividend_yields(records, yields):
+    """Zero and missing are both left off the page: Yahoo does not tell them apart."""
+    for r in records:
+        y = yields.get(r["yahoo_ticker"])
+        if y and y > MAX_PLAUSIBLE_YIELD:
+            print(f"  WARNING: {r['ticker']} dividend yield {y:.1%} looks wrong, left off the page")
+            y = None
+        r["dividend_yield"] = y or None
+    return records
+
+
 def apply_live_prices(records, live_prices):
     for r in records:
         live = live_prices.get(r["yahoo_ticker"])
@@ -791,9 +988,9 @@ def render_tracker(public_records, held_tickers, refreshed_at, cache_bust="", ch
         substack_url=SUBSTACK_URL,
     )
     return env.get_template("_layout.html").render(
-        page_title="FTSE Valuation Tracker",
-        page_description="Live valuations for 100+ FTSE stocks: three models, one signal, refreshed weekly. "
-                         "Plus the live eToro portfolio run on the same models.",
+        page_title="Undervalued FTSE stocks: live valuations",
+        page_description="Which FTSE stocks look undervalued? Target price, value ratio and signal for 100+ "
+                         "UK shares, from three valuation models and refreshed weekly.",
         canonical_path="/", active="tracker", path_prefix="/",
         content=body, data_refreshed_at=refreshed_at, cache_bust=cache_bust,
         substack_url=SUBSTACK_URL,
@@ -1097,7 +1294,7 @@ def fmt_day(ts):
     return f"{ts.day} {ts:%b %Y}"
 
 
-def render_ticker(r, refreshed_at, is_held, cache_bust="", change_label="since the last refresh"):
+def render_ticker(r, refreshed_at, is_held, cache_bust="", change_label="since the last refresh", public=()):
     signal_label, signal_class = signal_for(r["value_ratio"], r.get("model_method"), r.get("yahoo_ticker") or r["ticker"])
     marker, marker_note = source_marker(r.get("model_method"))
     currency = r.get("currency", "")
@@ -1169,6 +1366,9 @@ def render_ticker(r, refreshed_at, is_held, cache_bust="", change_label="since t
         signal_change_html = ""
 
     body = env.get_template("ticker.html").render(
+        search_name=search_name(r), verdict=plain_verdict(r, signal_label, currency),
+        yield_display=f"{r['dividend_yield']:.1%}" if r.get("dividend_yield") else "",
+        peers=similar_companies(r, public),
         ticker=r["ticker"], company=r["company"], short_name=_short_name(r["company"]), sector=r["sector"],
         signal_label=signal_label, signal_class=signal_class,
         marker=marker, marker_note=marker_note,
@@ -1184,7 +1384,7 @@ def render_ticker(r, refreshed_at, is_held, cache_bust="", change_label="since t
         data_refreshed_at=refreshed_at,
     )
     return env.get_template("_layout.html").render(
-        page_title=ticker_page_title(r, signal_label, currency),
+        page_title=ticker_page_title(r, signal_label, currency), plain_title=True,
         page_description=ticker_page_description(r, signal_label, currency),
         canonical_path=f"/ticker/{slug_for(r['ticker'])}",
         active="", path_prefix="/", content=body, data_refreshed_at=refreshed_at, cache_bust=cache_bust,
@@ -1454,6 +1654,7 @@ def main():
     if not args.no_prices:
         live_prices = fetch_live_prices(public, force_refresh=args.refresh_prices)
         public = apply_live_prices(public, live_prices)
+        public = apply_dividend_yields(public, fetch_dividend_yields(public, force_refresh=args.refresh_prices))
 
     warnings = sanity_check(public)
     if warnings:
@@ -1498,7 +1699,7 @@ def main():
     count = 0
     for r in public:
         is_held = r["ticker"].upper() in held_tickers or r["yahoo_ticker"].upper() in held_tickers
-        html = render_ticker(r, refreshed_at, is_held, cache_bust, change_label)
+        html = render_ticker(r, refreshed_at, is_held, cache_bust, change_label, public)
         out = ticker_dir / f"{slug_for(r['ticker'])}.html"
         with open(out, "w", encoding="utf-8") as f:
             f.write(html)
