@@ -3,7 +3,7 @@
    Every model number below is read from valuation.py / signals.py at build time.
    The stamp on the next line must equal the vault doc's version: line, or the build stops.
    When the doc changes: update the prose here, then change the stamp. #}
-<article class="methodology" data-methodology-version="3.8">
+<article class="methodology" data-methodology-version="3.9">
 
 <h1>Methodology</h1>
 <p class="lede">The rules behind every signal on this site. The same rules run on all {{ count }} FTSE stocks, and every number is written down below.</p>
@@ -64,7 +64,7 @@
 
 <h3>3. Earnings power value (EPV)</h3>
 <p>Earnings per share (forward if available, otherwise trailing) times {{ num(M.PE_MULTIPLE) }}, the long-run market average multiple.</p>
-<p><strong>The earnings check.</strong> EPV is dropped, not estimated, when trailing earnings are zero or negative, or when forward earnings are less than {{ num(M.EPS_GUARD_LOW) }}x or more than {{ num(M.EPS_GUARD_HIGH) }}x trailing. In both cases today's earnings are not a reliable guide to what the business earns in a normal year. Where the ratio sits within {{ pct(M.EPS_GUARD_BAND, 0) }} of either limit, the stock is tagged "Earnings check borderline", because a small change in forecasts could move it across the line.</p>
+<p><strong>The earnings check.</strong> EPV is dropped, not estimated, when trailing or forecast earnings are zero or negative, or when forward earnings are less than {{ num(M.EPS_GUARD_LOW) }}x or more than {{ num(M.EPS_GUARD_HIGH) }}x trailing. In both cases today's earnings are not a reliable guide to what the business earns in a normal year. Where the ratio sits within {{ pct(M.EPS_GUARD_BAND, 0) }} of either limit, the stock is tagged "Earnings check borderline", because a small change in forecasts could move it across the line.</p>
 
 <h2>How the models are blended</h2>
 <p>Each UK company is assigned to one of five business types, and each type has fixed weights:</p>
@@ -169,6 +169,7 @@
 <table class="changelog">
   <thead><tr><th>Date</th><th>Change</th></tr></thead>
   <tbody>
+    <tr><td>30 Dec 2026 (later)</td><td>Interest that companies receive on their cash is now always counted in the cash flow model. Pearson moved from Sell to Fair Value and Sage from Strong Sell to Sell. Smith &amp; Nephew added. The cost of equity shown for HSBC and Standard Chartered now includes their extra {{ em_premium }}; their targets already did. A forecast loss now drops the earnings model.</td></tr>
     <tr><td>30 Dec 2026</td><td>Currency error corrected. Since October, earnings and book values of companies that report in dollars or euros had been converted to sterling twice, which made their targets too low. Glencore and Fresnillo moved from Fair Value to Strong Buy, Shell and IAG from Buy to Strong Buy, HSBC from Fair Value to Buy, Standard Chartered, Unilever, Lancashire and Plus500 from Sell to Fair Value, and Elementis from Strong Sell to Sell. Rio Tinto's cash flow is now divided by all of the group's shares, with no change to its signal.</td></tr>
     <tr><td>30 Dec 2026</td><td>Dividends are now checked against what companies paid, and dollar and euro dividends are converted to sterling. HSBC moved from Sell to Fair Value, Land Securities from Sell to Strong Sell, and Centrica from Strong Buy to Buy.</td></tr>
     <tr><td>12 Dec 2026</td><td>Methodology page checked against the model. Ticker pages now show the "Forward view rests on one model" tag, and the page explains the stocks held back from publication. No targets or signals changed.</td></tr>
