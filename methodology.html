@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="/style.css?v=1798643251">
+<link rel="stylesheet" href="/style.css?v=1798648198">
 </head>
 <body>
 
@@ -52,7 +52,7 @@
 </header>
 
 <main>
-<div class="prose-wrap"><article class="methodology" data-methodology-version="3.7">
+<div class="prose-wrap"><article class="methodology" data-methodology-version="3.8">
 
 <h1>Methodology</h1>
 <p class="lede">The rules behind every signal on this site. The same rules run on all 134 FTSE stocks, and every number is written down below.</p>
@@ -162,7 +162,7 @@
 <p><strong>Not published.</strong> 3i and Pershing Square are left out because a flat 5% discount to net asset value misleads for both: Pershing Square has traded around 40% below its net asset value for years, and 3i usually trades near or above it. They will return when the method uses each trust's own long-run discount. A few other stocks are held back while their signal is reviewed, for example when the target rests on a stale analyst estimate or an unusual cash flow year. Today that is Greggs, Hochschild, ITV, Oxford Instruments, Rotork and Vistry.</p>
 
 <h2>Currency</h2>
-<p>Many UK-listed companies report in dollars or euros. Earnings, cash flows, book values and dividends are converted from the reporting currency to sterling before any model runs, so a dollar of Shell's earnings is never treated as a pound.</p>
+<p>Many UK-listed companies report in dollars or euros. Every input is put into sterling before any model runs, so a dollar of Shell's cash flow is never treated as a pound. Cash flows arrive from the data provider in the reporting currency and are converted. Earnings and book values for shares quoted in pence already arrive in pounds.</p>
 
 <h2>The signal</h2>
 <table>
@@ -223,6 +223,7 @@
 <table class="changelog">
   <thead><tr><th>Date</th><th>Change</th></tr></thead>
   <tbody>
+    <tr><td>30 Dec 2026</td><td>Currency error corrected. Since October, earnings and book values of companies that report in dollars or euros had been converted to sterling twice, which made their targets too low. Glencore and Fresnillo moved from Fair Value to Strong Buy, Shell and IAG from Buy to Strong Buy, HSBC from Fair Value to Buy, Standard Chartered, Unilever, Lancashire and Plus500 from Sell to Fair Value, and Elementis from Strong Sell to Sell. Rio Tinto's cash flow is now divided by all of the group's shares, with no change to its signal.</td></tr>
     <tr><td>30 Dec 2026</td><td>Dividends are now checked against what companies paid, and dollar and euro dividends are converted to sterling. HSBC moved from Sell to Fair Value, Land Securities from Sell to Strong Sell, and Centrica from Strong Buy to Buy.</td></tr>
     <tr><td>12 Dec 2026</td><td>Methodology page checked against the model. Ticker pages now show the "Forward view rests on one model" tag, and the page explains the stocks held back from publication. No targets or signals changed.</td></tr>
     <tr><td>3 Dec 2026</td><td>London lines that quote in dollars or euros (for example InterContinental Hotels) are converted to pence before the value ratio is worked out. Vistry held back after its equity raise warning left the target on a stale analyst estimate.</td></tr>
@@ -248,7 +249,7 @@
 <p>The signals on this site are a systematic starting point for research. They take no account of management quality, competitive position, regulation or any of the judgements that turn a number into an investment decision. Always do your own research before acting on any signal here.</p>
 <p>The live tracker is on the <a href="/">homepage</a>. The deep dives behind individual signals are on <a href="https://daleyvaluations.substack.com">Substack</a>. The live portfolio, with real positions, is on <a href="https://www.etoro.com/people/dalkent13">eToro</a>.</p>
 
-<p class="stamp">Matches methodology version 3.7. The methodology is updated whenever the model changes, and the change log above records each change.</p>
+<p class="stamp">Matches methodology version 3.8. The methodology is updated whenever the model changes, and the change log above records each change.</p>
 
 </article></div>
 </main>
@@ -268,7 +269,7 @@
     <p><strong>Daley Valuations</strong> is an independent equity research site by Neil Daley: PhD, passed all three levels of the CFA Program, and 20 years building and reviewing credit risk models. <a href="/about">More about me</a>.</p>
     <p>You can view or copy the live portfolio on eToro (Popular Investor <a href="https://www.etoro.com/people/dalkent13" rel="noopener">Dalkent13</a>). Questions about the models or the data? <a href="/contact">Get in touch</a>. I can't give personal investment advice.</p>
     <p class="footer-links"><a href="https://x.com/Dalkent13" rel="noopener">X @Dalkent13</a> · <a href="https://daleyvaluations.substack.com" rel="noopener">Substack</a> · <a href="https://www.etoro.com/people/dalkent13" rel="noopener">eToro</a></p>
-    <p class="stamp">Data last refreshed: 2026-12-30 15:07 (live). Site rebuilds weekly with the FTSE Valuation Tracker.</p>
+    <p class="stamp">Data last refreshed: 2026-12-30 16:29 (live). Site rebuilds weekly with the FTSE Valuation Tracker.</p>
     <p class="stamp small risk-warning">Capital is at risk. This is not investment advice. Past performance is not a reliable indicator of future results. The signals on this site are systematic valuations, not recommendations. Always do your own research. Copying a portfolio does not guarantee the same results.</p>
   </div>
 </footer>
