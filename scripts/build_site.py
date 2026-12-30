@@ -1245,6 +1245,24 @@ def caution_flags(r, site_signal):
     return out
 
 
+def possible_offer_note(ticker, today=None):
+    """[(tag, explanation)] for a possible (not firm) offer in under_offer.json, else [].
+
+    Ticker pages only. The signal stands, because nothing is agreed. Dropped after
+    the bid deadline, so a stale entry cannot stay on the live page."""
+    e = _signals.offer_for(ticker)
+    if not e or e.get("status") != "possible" or not e.get("offer_price"):
+        return []
+    text = f"{e['bidder'].replace(' (joint)', '')} proposed {e['offer_price']:,}p a share, but have not made a firm offer."
+    if e.get("pusu_deadline"):
+        d = datetime.strptime(e["pusu_deadline"], "%Y-%m-%d").date()
+        if d < (today or datetime.now().date()):
+            print(f"  WARNING: {ticker} possible offer deadline {d} has passed; update under_offer.json")
+            return []
+        text += f" They have until {d.day} {d:%B %Y} to make one or walk away."
+    return [("Possible offer", text + " The target is what the model says the business is worth and does not take the bid into account.")]
+
+
 def table_flags(flags, site_signal):
     """Tracker-table subset (9 Nov 2026): only signals that could flip on a small
     change. 'Forward view rests on one model' shows only when that forward view
@@ -1372,7 +1390,7 @@ def render_ticker(r, refreshed_at, is_held, cache_bust="", change_label="since t
         ticker=r["ticker"], company=r["company"], short_name=_short_name(r["company"]), sector=r["sector"],
         signal_label=signal_label, signal_class=signal_class,
         marker=marker, marker_note=marker_note,
-        flags=caution_flags(r, signal_label),
+        flags=possible_offer_note(r.get("yahoo_ticker") or r["ticker"]) + caution_flags(r, signal_label),
         value_ratio_display=fmt_vr(r["value_ratio"]),
         price_display=fmt_price(r["live_price"], currency),
         target_display=fmt_target_smart(r["blended_target"], currency, r["live_price"]),
