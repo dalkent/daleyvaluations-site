@@ -7,11 +7,13 @@
     </p>
 
     <p class="eyebrow">{{ sector }}</p>
-    <h1 class="ticker-h1">{{ company }}</h1>
-    <p class="ticker-sub">{{ ticker }} · last refreshed {{ data_refreshed_at }}</p>
+    <h1 class="ticker-h1">{{ search_name }} ({{ ticker }}) share valuation</h1>
+    <p class="ticker-sub">{{ company }} · last refreshed {{ data_refreshed_at }}</p>
+    {% if verdict %}<p class="ticker-verdict">{{ verdict }}</p>{% endif %}
+
     {% if is_held %}<p class="held-note"><span class="held-dot" aria-hidden="true"></span>I hold {{ short_name or company }} in my live eToro portfolio. <a href="https://www.etoro.com/people/dalkent13" rel="noopener">Copy it on eToro</a></p>{% endif %}
 
-    <div class="signal-display">
+    <div class="signal-display{% if yield_display %} has-yield{% endif %}">
       <div class="signal-display-block">
         <p class="signal-label-small">Signal</p>
         <p><span class="signal {{ signal_class }} signal-large">{{ signal_label }}</span>{% if marker %}<span class="one-model" title="{{ marker_note }}">{{ marker }}</span>{% endif %}</p>
@@ -28,6 +30,12 @@
         <p class="signal-label-small">Blended target</p>
         <p class="big-number">{{ target_display }}</p>
       </div>
+      {% if yield_display %}
+      <div class="signal-display-block">
+        <p class="signal-label-small">Yield, last 12 months</p>
+        <p class="big-number">{{ yield_display }}</p>
+      </div>
+      {% endif %}
     </div>
     {% if marker or flags %}
     <div class="signal-notes">
@@ -82,6 +90,32 @@
         {% endfor %}
       </tbody>
     </table>
+
+    {% if yield_display %}<p class="model-method-note">Dividend yield: dividends that went ex-dividend over the last year, including any specials, divided by the latest price.</p>{% endif %}
+
+    {% if peers %}
+    <h2>Similar companies</h2>
+    <table class="ticker-models ticker-peers">
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th class="num">Value ratio</th>
+          <th class="num">Dividend yield</th>
+          <th>Signal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in peers %}
+        <tr>
+          <td><a href="/ticker/{{ p.slug }}">{{ p.name }} share valuation</a></td>
+          <td class="num">{{ p.dvr }}</td>
+          <td class="num">{{ p.yield_display }}</td>
+          <td><span class="signal {{ p.signal_class }}">{{ p.signal_label }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
 
     <div class="ticker-ctas">
       <a class="cta-block cta-primary" href="https://www.etoro.com/people/dalkent13" rel="noopener">

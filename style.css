@@ -985,3 +985,16 @@ a:hover { text-decoration-thickness: 2px; color: var(--accent); }
   .tracker-table td, .tracker-table thead th { padding: 0.55rem 0.4rem; }
   .tracker-table thead th { letter-spacing: 0.02em; }
 }
+
+/* Ticker pages: plain sentence, dividend yield block, similar companies (2026-12-30) */
+.ticker-verdict { font-size: 1.1rem; line-height: 1.5; margin: 0.75rem 0 0; max-width: 44rem; }
+.ticker-peers { width: 100%; }
+.ticker-peers th { text-align: left; }
+.ticker-peers th.num, .ticker-peers td.num { text-align: right; padding-right: 1.5rem; }
+.signal-display.has-yield { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 700px) {
+  .signal-display.has-yield { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .signal-display.has-yield .signal-display-block:nth-child(4) { border-right: none; }
+  .signal-display.has-yield .signal-display-block:nth-child(-n+4) { border-bottom: 1px solid var(--rule); }
+  .ticker-peers th, .ticker-peers td { padding-left: 0.4rem; padding-right: 0.4rem; }
+}
