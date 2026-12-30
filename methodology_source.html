@@ -3,7 +3,7 @@
    Every model number below is read from valuation.py / signals.py at build time.
    The stamp on the next line must equal the vault doc's version: line, or the build stops.
    When the doc changes: update the prose here, then change the stamp. #}
-<article class="methodology" data-methodology-version="3.6">
+<article class="methodology" data-methodology-version="3.7">
 
 <h1>Methodology</h1>
 <p class="lede">The rules behind every signal on this site. The same rules run on all {{ count }} FTSE stocks, and every number is written down below.</p>
@@ -59,6 +59,7 @@
 <h3>2. Dividend discount model (DDM)</h3>
 <p>Next year's dividend divided by the gap between the discount rate and {{ pct(M.TERMINAL_GROWTH) }} long-run dividend growth. No dividend, no value.</p>
 <p>The dividend comes from the declared annual rate where available, otherwise from the dividend yield or the trailing twelve months of payments. Where two sources disagree by more than {{ pct(M.DIV_CROSSCHECK - 1, 0) }}, the lower is used.</p>
+<p>That figure is then checked against the dividends paid over the last year. Where the two agree, the exact payments are used. Special dividends are left out. Where they still disagree, the lower is used until I have checked the company's own announcements.</p>
 <p>The DDM is not used for {{ M.SKIP_DDM_SECTORS|sort|join(" or ") }}. Mining payouts follow commodity prices, and oil majors return much of their cash through buybacks, so a perpetuity on the cash dividend misstates both.</p>
 
 <h3>3. Earnings power value (EPV)</h3>
@@ -168,6 +169,7 @@
 <table class="changelog">
   <thead><tr><th>Date</th><th>Change</th></tr></thead>
   <tbody>
+    <tr><td>30 Dec 2026</td><td>Dividends are now checked against what companies paid, and dollar and euro dividends are converted to sterling. HSBC moved from Sell to Fair Value, Land Securities from Sell to Strong Sell, and Centrica from Strong Buy to Buy.</td></tr>
     <tr><td>12 Dec 2026</td><td>Methodology page checked against the model. Ticker pages now show the "Forward view rests on one model" tag, and the page explains the stocks held back from publication. No targets or signals changed.</td></tr>
     <tr><td>3 Dec 2026</td><td>London lines that quote in dollars or euros (for example InterContinental Hotels) are converted to pence before the value ratio is worked out. Vistry held back after its equity raise warning left the target on a stale analyst estimate.</td></tr>
     <tr><td>2 Dec 2026</td><td>Coverage widened with more FTSE 250 names. Five are held back until their signals are reviewed.</td></tr>
