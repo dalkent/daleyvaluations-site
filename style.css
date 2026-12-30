@@ -107,6 +107,12 @@ a:hover { text-decoration-thickness: 2px; color: var(--accent); }
   color: var(--ink);
   max-width: 880px;
 }
+.hero .hero-byline {
+  font-weight: 600;
+  max-width: 44rem;
+  margin: 0 0 1rem;
+}
+
 .hero .lede {
   font-size: 1.08rem;
   color: var(--muted);
