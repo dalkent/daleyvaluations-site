@@ -1,14 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 220 220">
-  
-  <circle cx="110" cy="110" r="80" fill="none" stroke="#f4f0e6" stroke-width="2"></circle>
-  <circle cx="110" cy="110" r="70" fill="none" stroke="#f4f0e6" stroke-width="0.6"></circle>
-  <text x="110" y="92" text-anchor="middle" font-family="&#39;Source Serif 4&#39;, Georgia, serif" font-size="22" font-weight="700" fill="#f4f0e6" letter-spacing="3">DALEY</text>
-  <text x="110" y="108" text-anchor="middle" font-family="&#39;Source Serif 4&#39;, Georgia, serif" font-size="9" fill="#f4f0e6" letter-spacing="5">VALUATIONS</text>
-  <line x1="74" y1="120" x2="146" y2="120" stroke="#f4f0e6" stroke-width="0.5"></line>
-  <g fill="none">
-    <line x1="80" y1="156" x2="144" y2="156" stroke="#f4f0e6" stroke-width="1"></line>
-    <line x1="80" y1="156" x2="80" y2="130" stroke="#f4f0e6" stroke-width="1"></line>
-    <path d="M 80 150 Q 96 150 110 138 T 144 124" stroke="#c9a227" stroke-width="2.5"></path>
-    <circle cx="110" cy="138" r="3" fill="#c9a227"></circle>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100"><title>Daley Valuations</title><rect width="100" height="100" rx="20" fill="#ffffff"/><path d="M24 22H54A28 28 0 0 1 72 38H24Z M24 43H75.5A28 28 0 0 1 75.5 57H24Z M24 62H72A28 28 0 0 1 54 78H24Z" fill="#00693e"/></svg>

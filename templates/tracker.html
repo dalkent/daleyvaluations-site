@@ -1,16 +1,28 @@
-<section class="hero">
-  <div class="wrap-wide">
-    <p class="eyebrow">FTSE Valuation Tracker · Data as at {{ data_as_at }}</p>
-    <h1>Three valuation models. One signal. 100+ FTSE stocks.</h1>
-    <p class="hero-byline">By Neil Daley, PhD. 20 years building and reviewing credit risk models. Passed all three levels of the CFA Program.</p>
-    <p class="lede">Every stock in the coverage universe is valued with the same rules: cash flow, dividend and earnings models, weighted by type of business. The blended target is divided by the current price to give a Daley Value Ratio (DVR), and a single signal: Strong Buy, Buy, Fair Value, Sell, or Strong Sell. <a href="/methodology">Read the full methodology</a>.</p>
+<section class="hero hero-home">
+  <div class="wrap-wide hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">FTSE Valuation Tracker · Data as at {{ data_as_at }}</p>
+      <h1>Three valuation models. One&nbsp;signal. 100+ FTSE stocks.</h1>
+      <p class="lede">Every stock in the coverage universe is valued with the same rules: cash flow, dividend and earnings models, weighted by type of business. The blended target is divided by the current price to give a Daley Value Ratio (DVR), and a single signal: Strong Buy, Buy, Fair Value, Sell, or Strong Sell. <a href="/methodology">Read the full methodology</a>.</p>
 
-    <div class="hero-ctas">
-      <a class="btn btn-primary" href="https://www.etoro.com/people/dalkent13" rel="noopener">View or copy the live portfolio</a>
-      <a class="btn btn-secondary" href="{{ substack_url }}" rel="noopener">Get the Friday Tracker free</a>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://www.etoro.com/people/dalkent13" rel="noopener">View or copy the live portfolio</a>
+        <a class="btn btn-secondary" href="{{ substack_url }}" rel="noopener">Get the Friday Tracker free</a>
+      </div>
     </div>
+    <div class="hero-person">
+      <picture class="hero-photo">
+        <source type="image/webp" srcset="/images/neil-daley-480.webp">
+        <img src="/images/neil-daley-480.jpg" width="480" height="480" alt="Neil Daley" decoding="async">
+      </picture>
+      <p class="hero-byline">By Neil Daley, PhD. 20 years building and reviewing credit risk models. Passed all three levels of the CFA Program.</p>
+    </div>
+  </div>
+</section>
 
-    {% if track %}
+{% if track %}
+<section class="track-band">
+  <div class="wrap-wide">
     <a class="track-strip" href="/factsheet" aria-label="Live portfolio track record">
       <span class="track-item"><span class="track-value">{{ track.total }}</span><span class="track-label">Total return, {{ track.period }}</span></span>
       <span class="track-item"><span class="track-value">{{ track.cagr }}</span><span class="track-label">A year, annualised</span></span>
@@ -18,19 +30,19 @@
       <span class="track-item track-more">Full track record →</span>
     </a>
     <p class="track-note">Live eToro portfolio run on these models. Returns in USD, from eToro, to the end of {{ track.last_month }}. Past performance is not a reliable indicator of future results.</p>
-    {% endif %}
+  </div>
+</section>
+{% endif %}
 
-    <div class="signal-bar" aria-label="Current signal distribution">
-      <div class="signal-bar-row">
-        <span class="signal sb">Strong Buy</span><span class="signal-count">{{ signal_counts['Strong Buy'] }}</span>
-        <span class="signal b">Buy</span><span class="signal-count">{{ signal_counts['Buy'] }}</span>
-        <span class="signal fv">Fair Value</span><span class="signal-count">{{ signal_counts['Fair Value'] }}</span>
-        <span class="signal s">Sell</span><span class="signal-count">{{ signal_counts['Sell'] }}</span>
-        <span class="signal ss">Strong Sell</span><span class="signal-count">{{ signal_counts['Strong Sell'] }}</span>
-        {% if under_offer_count %}<span class="signal-extra">{{ under_offer_count }} under offer</span>{% endif %}
-        <span class="held-summary"><span class="held-dot" aria-hidden="true"></span>{{ held_count }} of {{ ticker_count }} tracked stocks held in the live portfolio</span>
-      </div>
-    </div>
+<section class="signals-section">
+  <div class="wrap-wide">
+    <h2 class="signals-heading">This week's signals</h2>
+    <ul class="signal-strip" aria-label="Current signal distribution">
+      {% for name, cls in [('Strong Buy', 'sb'), ('Buy', 'b'), ('Fair Value', 'fv'), ('Sell', 's'), ('Strong Sell', 'ss')] %}
+      <li style="flex-grow: {{ signal_counts[name] }}"><span class="seg {{ cls }}">{{ signal_counts[name] }}</span>{{ name }}</li>
+      {% endfor %}
+    </ul>
+    <p class="signals-note">{% if under_offer_count %}<span class="signal-extra">{{ under_offer_count }} under offer</span>{% endif %}<span class="held-summary"><span class="held-dot" aria-hidden="true"></span>{{ held_count }} of {{ ticker_count }} tracked stocks held in the live portfolio</span></p>
   </div>
 </section>
 

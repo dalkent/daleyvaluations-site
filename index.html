@@ -22,18 +22,19 @@
 <meta name="twitter:title" content="Undervalued FTSE stocks: live valuations">
 <meta name="twitter:description" content="Which FTSE stocks look undervalued? Target price, value ratio and signal for 100+ UK shares, from three valuation models and refreshed weekly.">
 <meta name="twitter:image" content="https://daleyvaluations.com/og-image.png">
-<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png?v=2027">
+<meta name="theme-color" content="#00693e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="/style.css?v=1798650585">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Zilla+Slab:wght@600;700&display=swap">
+<link rel="stylesheet" href="/style.css?v=brand2027">
 </head>
 <body>
 
 <header class="site-header">
   <div class="wrap-wide">
     <a class="brand-row" href="/">
-      <img class="brand-mark" src="/logo.svg" alt="Daley Valuations" width="48" height="48">
+      <img class="brand-mark" src="/logo-ivory.svg?v=2027" alt="Daley Valuations" width="48" height="48">
       <span class="brand-text">
         <span class="brand-name">Daley Valuations</span>
         <span class="brand-tag">Neil Daley · Valuation Research</span>
@@ -52,18 +53,30 @@
 </header>
 
 <main>
-<section class="hero">
-  <div class="wrap-wide">
-    <p class="eyebrow">FTSE Valuation Tracker · Data as at 30 Dec 2026</p>
-    <h1>Three valuation models. One signal. 100+ FTSE stocks.</h1>
-    <p class="hero-byline">By Neil Daley, PhD. 20 years building and reviewing credit risk models. Passed all three levels of the CFA Program.</p>
-    <p class="lede">Every stock in the coverage universe is valued with the same rules: cash flow, dividend and earnings models, weighted by type of business. The blended target is divided by the current price to give a Daley Value Ratio (DVR), and a single signal: Strong Buy, Buy, Fair Value, Sell, or Strong Sell. <a href="/methodology">Read the full methodology</a>.</p>
+<section class="hero hero-home">
+  <div class="wrap-wide hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">FTSE Valuation Tracker · Data as at 30 Dec 2026</p>
+      <h1>Three valuation models. One&nbsp;signal. 100+ FTSE stocks.</h1>
+      <p class="lede">Every stock in the coverage universe is valued with the same rules: cash flow, dividend and earnings models, weighted by type of business. The blended target is divided by the current price to give a Daley Value Ratio (DVR), and a single signal: Strong Buy, Buy, Fair Value, Sell, or Strong Sell. <a href="/methodology">Read the full methodology</a>.</p>
 
-    <div class="hero-ctas">
-      <a class="btn btn-primary" href="https://www.etoro.com/people/dalkent13" rel="noopener">View or copy the live portfolio</a>
-      <a class="btn btn-secondary" href="https://daleyvaluations.substack.com" rel="noopener">Get the Friday Tracker free</a>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://www.etoro.com/people/dalkent13" rel="noopener">View or copy the live portfolio</a>
+        <a class="btn btn-secondary" href="https://daleyvaluations.substack.com" rel="noopener">Get the Friday Tracker free</a>
+      </div>
     </div>
+    <div class="hero-person">
+      <picture class="hero-photo">
+        <source type="image/webp" srcset="/images/neil-daley-480.webp">
+        <img src="/images/neil-daley-480.jpg" width="480" height="480" alt="Neil Daley" decoding="async">
+      </picture>
+      <p class="hero-byline">By Neil Daley, PhD. 20 years building and reviewing credit risk models. Passed all three levels of the CFA Program.</p>
+    </div>
+  </div>
+</section>
 
+<section class="track-band">
+  <div class="wrap-wide">
     <a class="track-strip" href="/factsheet" aria-label="Live portfolio track record">
       <span class="track-item"><span class="track-value">+143.6%</span><span class="track-label">Total return, Sep 2022 to Nov 2026</span></span>
       <span class="track-item"><span class="track-value">+23.3%</span><span class="track-label">A year, annualised</span></span>
@@ -71,19 +84,23 @@
       <span class="track-item track-more">Full track record →</span>
     </a>
     <p class="track-note">Live eToro portfolio run on these models. Returns in USD, from eToro, to the end of November 2026. Past performance is not a reliable indicator of future results.</p>
-
-    <div class="signal-bar" aria-label="Current signal distribution">
-      <div class="signal-bar-row">
-        <span class="signal sb">Strong Buy</span><span class="signal-count">17</span>
-        <span class="signal b">Buy</span><span class="signal-count">8</span>
-        <span class="signal fv">Fair Value</span><span class="signal-count">32</span>
-        <span class="signal s">Sell</span><span class="signal-count">23</span>
-        <span class="signal ss">Strong Sell</span><span class="signal-count">52</span>
-<span class="signal-extra">3 under offer</span>        <span class="held-summary"><span class="held-dot" aria-hidden="true"></span>23 of 135 tracked stocks held in the live portfolio</span>
-      </div>
-    </div>
   </div>
 </section>
+
+<section class="signals-section">
+  <div class="wrap-wide">
+    <h2 class="signals-heading">This week's signals</h2>
+    <ul class="signal-strip" aria-label="Current signal distribution">
+      <li style="flex-grow: 17"><span class="seg sb">17</span>Strong Buy</li>
+      <li style="flex-grow: 8"><span class="seg b">8</span>Buy</li>
+      <li style="flex-grow: 32"><span class="seg fv">32</span>Fair Value</li>
+      <li style="flex-grow: 23"><span class="seg s">23</span>Sell</li>
+      <li style="flex-grow: 52"><span class="seg ss">52</span>Strong Sell</li>
+    </ul>
+    <p class="signals-note"><span class="signal-extra">3 under offer</span><span class="held-summary"><span class="held-dot" aria-hidden="true"></span>23 of 135 tracked stocks held in the live portfolio</span></p>
+  </div>
+</section>
+
 
 <section class="extremes-section">
   <div class="wrap-wide">
