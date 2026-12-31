@@ -1092,6 +1092,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
   .signal-strip .seg { height: 3.5rem; font-size: 1.4rem; padding-left: 0.5rem; }
   .signal-strip li { font-size: 0.82rem; }
   .about-photo img { width: 150px; height: 160px; }
+  .prose-wrap table { display: block; overflow-x: auto; }
   /* Models table: each note drops to its own line under the figures */
   .ticker-models:not(.ticker-peers) tr { display: grid; grid-template-columns: 4rem minmax(0, 1fr) 5rem; border-bottom: 1px solid var(--rule); }
   .ticker-models:not(.ticker-peers) th, .ticker-models:not(.ticker-peers) td { border-bottom: 0; padding: 0.55rem 0.5rem; }
