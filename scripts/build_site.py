@@ -989,7 +989,7 @@ def render_tracker(public_records, held_tickers, refreshed_at, cache_bust="", ch
     )
     return env.get_template("_layout.html").render(
         page_title="Undervalued FTSE stocks: live valuations",
-        page_description="Which FTSE stocks look undervalued? Target price, value ratio and signal for 100+ "
+        page_description="Which FTSE stocks look undervalued? Target price, value ratio and signal for 135+ "
                          "UK shares, from three valuation models and refreshed weekly.",
         canonical_path="/", active="tracker", path_prefix="/",
         content=body, data_refreshed_at=refreshed_at, cache_bust=cache_bust,
@@ -1441,7 +1441,7 @@ def render_methodology(methodology_source_path, refreshed_at, cache_bust="", pub
     body = f'<div class="prose-wrap">{inner}</div>'
     return env.get_template("_layout.html").render(
         page_title="Methodology",
-        page_description=f"How Daley Valuations values 100+ FTSE stocks: DCF, DDM and earnings models, "
+        page_description=f"How Daley Valuations values 135+ FTSE stocks: DCF, DDM and earnings models, "
                          f"blended by business type, with every rule and number written down.",
         canonical_path="/methodology", active="methodology", path_prefix="/",
         content=body, data_refreshed_at=refreshed_at, cache_bust=cache_bust,
