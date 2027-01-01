@@ -1585,7 +1585,7 @@ FACTSHEET_FILES = (("Dalkent13_Factsheet.html", "factsheet.html"),
 _FACTSHEET_OG = (
     '<meta property="og:site_name" content="Daley Valuations">\n'
     '<meta property="og:type" content="website">\n'
-    '<meta property="og:title" content="Track record: the live FTSE valuation portfolio">\n'
+    '<meta property="og:title" content="Track record: the live Daley Valuations portfolio">\n'
     '<meta property="og:description" content="Monthly returns, risk and holdings of the live eToro portfolio run on the Daley Valuations models.">\n'
     '<meta property="og:url" content="https://daleyvaluations.com/factsheet">\n'
     '<meta property="og:image" content="https://daleyvaluations.com/og-image.png">\n'
