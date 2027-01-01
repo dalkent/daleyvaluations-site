@@ -946,16 +946,16 @@ a:hover { text-decoration-thickness: 2px; color: var(--accent); }
 /* Tablet: biggest gaps stack before the cards get squeezed */
 @media (max-width: 1000px) {
   .extremes-grid, .sector-summary-grid { grid-template-columns: 1fr; gap: 1.25rem; }
-  .tracker-table th:nth-child(3), .tracker-table td:nth-child(3) { display: none; }
+  .tracker-table th:nth-child(2), .tracker-table td:nth-child(2) { display: none; }
 }
 
-/* Phone: the table keeps ticker, company, DVR and signal (full detail on each ticker page) */
+/* Phone: the table keeps company, DVR and signal (full detail on each ticker page) */
 @media (max-width: 700px) {
   .sector-strip { grid-template-columns: 1fr; }
   .tracker-table { font-size: 0.85rem; }
+  .tracker-table th:nth-child(3), .tracker-table td:nth-child(3),
   .tracker-table th:nth-child(4), .tracker-table td:nth-child(4),
-  .tracker-table th:nth-child(5), .tracker-table td:nth-child(5),
-  .tracker-table th:nth-child(8), .tracker-table td:nth-child(8) { display: none; }
+  .tracker-table th:nth-child(7), .tracker-table td:nth-child(7) { display: none; }
   .tracker-table td, .tracker-table thead th { padding: 0.6rem 0.5rem; }
   .tracker-table td .one-model { margin: 0.25rem 0 0; }
 }
@@ -1046,6 +1046,22 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 
 .extremes-heading { font-size: 1.8rem; }
 .sector-chip { border-radius: 4px; }
+/* Tracker table: one line a stock */
+.tracker-table { font-size: 0.86rem; }
+.tracker-table td { padding: 0.4rem 0.5rem; white-space: nowrap; line-height: 1.5; }
+.tracker-table thead th { padding: 0.55rem 0.5rem; }
+.tracker-table .signal { padding: 0.12rem 0.5rem; font-size: 0.76rem; }
+.tracker-table .one-model { font-size: 0.72rem; margin-left: 0.3rem; padding: 0.08rem 0.35rem; }
+.tracker-table .change-cell { font-size: 0.8rem; }
+.tracker-table .company-cell a { display: inline-block; max-width: 14.5rem; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; font-weight: 600; color: var(--ink); text-decoration: none; }
+.tracker-table .company-cell a:hover { text-decoration: underline; text-decoration-color: var(--copper); }
+@media (max-width: 1180px) { .tracker-table th:nth-child(2), .tracker-table td:nth-child(2) { display: none; } }
+@media (max-width: 700px) {
+  .tracker-table td, .tracker-table thead th { padding: 0.5rem 0.4rem; }
+  .tracker-table td:not(.company-cell):not(.num) { white-space: normal; }
+  .tracker-table .company-cell a { max-width: calc(100vw - 13.6rem); }
+  .tracker-table .held-dot { margin-left: 0.3rem; }
+}
 .changes-section { background: var(--stone); border-bottom: 0; }
 .tracker-table thead th, .prose-wrap th { background: var(--stone); color: var(--ink); }
 .ticker-hero { background: var(--stone); border-bottom: 0; }
@@ -1088,7 +1104,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
   .site-nav a.nav-cta { order: 2; flex: 0 0 auto; padding: 0.5rem 0.75rem; }
   .hero-home { padding: 1.75rem 0 2rem; }
   .changes-grid { grid-template-columns: minmax(0, 1fr); }
-  .track-strip { display: grid; grid-template-columns: 1fr 1fr; }
+  .track-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .track-value { font-size: 2.1rem; }
   .signal-strip .seg { height: 3.5rem; font-size: 1.4rem; padding-left: 0.5rem; }
