@@ -22,18 +22,19 @@
 <meta name="twitter:title" content="Undervalued FTSE stocks: live valuations">
 <meta name="twitter:description" content="Which FTSE stocks look undervalued? Target price, value ratio and signal for 100+ UK shares, from three valuation models and refreshed weekly.">
 <meta name="twitter:image" content="https://daleyvaluations.com/og-image.png">
-<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png?v=2027b">
+<meta name="theme-color" content="#f5f1e7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="/style.css?v=1798715468">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="/style.css?v=brand2027v4">
 </head>
 <body>
 
 <header class="site-header">
   <div class="wrap-wide">
     <a class="brand-row" href="/">
-      <img class="brand-mark" src="/logo.svg" alt="Daley Valuations" width="48" height="48">
+      <img class="brand-mark" src="/logo.png?v=2027b" alt="Daley Valuations" width="48" height="48">
       <span class="brand-text">
         <span class="brand-name">Daley Valuations</span>
         <span class="brand-tag">Neil Daley · Valuation Research</span>
@@ -52,18 +53,30 @@
 </header>
 
 <main>
-<section class="hero">
-  <div class="wrap-wide">
-    <p class="eyebrow">FTSE Valuation Tracker · Data as at 31 Dec 2026</p>
-    <h1>Three valuation models. One signal. 100+ FTSE stocks.</h1>
-    <p class="hero-byline">By Neil Daley, PhD. 20 years building and reviewing credit risk models. Passed all three levels of the CFA Program.</p>
-    <p class="lede">Every stock in the coverage universe is valued with the same rules: cash flow, dividend and earnings models, weighted by type of business. The blended target is divided by the current price to give a Daley Value Ratio (DVR), and a single signal: Strong Buy, Buy, Fair Value, Sell, or Strong Sell. <a href="/methodology">Read the full methodology</a>.</p>
+<section class="hero hero-home">
+  <div class="wrap-wide hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">FTSE Valuation Tracker · Data as at 31 Dec 2026</p>
+      <h1>Three valuation models. One&nbsp;signal. 100+ FTSE stocks.</h1>
+      <p class="lede">Every stock in the coverage universe is valued with the same rules: cash flow, dividend and earnings models, weighted by type of business. The blended target is divided by the current price to give a Daley Value Ratio (DVR), and a single signal: Strong Buy, Buy, Fair Value, Sell, or Strong Sell. <a href="/methodology">Read the full methodology</a>.</p>
 
-    <div class="hero-ctas">
-      <a class="btn btn-primary" href="https://www.etoro.com/people/dalkent13" rel="noopener">View or copy the live portfolio</a>
-      <a class="btn btn-secondary" href="https://daleyvaluations.substack.com" rel="noopener">Get the Friday Tracker free</a>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://www.etoro.com/people/dalkent13" rel="noopener">View or copy the live portfolio</a>
+        <a class="btn btn-secondary" href="https://daleyvaluations.substack.com" rel="noopener">Get the Friday Tracker free</a>
+      </div>
     </div>
+    <div class="hero-person">
+      <picture class="hero-photo">
+        <source type="image/webp" srcset="/images/neil-daley-480.webp">
+        <img src="/images/neil-daley-480.jpg" width="480" height="480" alt="Neil Daley" decoding="async">
+      </picture>
+      <p class="hero-byline">By Neil Daley, PhD. 20 years building and reviewing credit risk models. Passed all three levels of the CFA Program.</p>
+    </div>
+  </div>
+</section>
 
+<section class="track-band">
+  <div class="wrap-wide">
     <a class="track-strip" href="/factsheet" aria-label="Live portfolio track record">
       <span class="track-item"><span class="track-value">+143.6%</span><span class="track-label">Total return, Sep 2022 to Nov 2026</span></span>
       <span class="track-item"><span class="track-value">+23.3%</span><span class="track-label">A year, annualised</span></span>
@@ -71,19 +84,23 @@
       <span class="track-item track-more">Full track record →</span>
     </a>
     <p class="track-note">Live eToro portfolio run on these models. Returns in USD, from eToro, to the end of November 2026. Past performance is not a reliable indicator of future results.</p>
-
-    <div class="signal-bar" aria-label="Current signal distribution">
-      <div class="signal-bar-row">
-        <span class="signal sb">Strong Buy</span><span class="signal-count">17</span>
-        <span class="signal b">Buy</span><span class="signal-count">8</span>
-        <span class="signal fv">Fair Value</span><span class="signal-count">33</span>
-        <span class="signal s">Sell</span><span class="signal-count">21</span>
-        <span class="signal ss">Strong Sell</span><span class="signal-count">52</span>
-<span class="signal-extra">4 under offer</span>        <span class="held-summary"><span class="held-dot" aria-hidden="true"></span>23 of 135 tracked stocks held in the live portfolio</span>
-      </div>
-    </div>
   </div>
 </section>
+
+<section class="signals-section">
+  <div class="wrap-wide">
+    <h2 class="signals-heading">This week's signals</h2>
+    <ul class="signal-strip" aria-label="Current signal distribution">
+      <li style="flex-grow: 17"><span class="seg sb">17</span>Strong Buy</li>
+      <li style="flex-grow: 8"><span class="seg b">8</span>Buy</li>
+      <li style="flex-grow: 33"><span class="seg fv">33</span>Fair Value</li>
+      <li style="flex-grow: 21"><span class="seg s">21</span>Sell</li>
+      <li style="flex-grow: 52"><span class="seg ss">52</span>Strong Sell</li>
+    </ul>
+    <p class="signals-note"><span class="signal-extra">4 under offer</span><span class="held-summary"><span class="held-dot" aria-hidden="true"></span>23 of 135 tracked stocks held in the live portfolio</span></p>
+  </div>
+</section>
+
 
 <section class="extremes-section">
   <div class="wrap-wide">
@@ -501,7 +518,6 @@
       <table id="tracker" class="tracker-table">
         <thead>
           <tr>
-            <th class="sortable" data-sort="ticker">Ticker</th>
             <th class="sortable" data-sort="company">Company</th>
             <th class="sortable" data-sort="sector">Sector</th>
             <th class="sortable num" data-sort="price">Price</th>
@@ -513,9 +529,8 @@
         </thead>
         <tbody>
           <tr data-ticker="AJB.L" data-company="aj bell plc" data-sector="Asset Management" data-signal="Strong Sell" data-vr="0.49589758487364194" data-price="612.4450073242188" data-target="3.0371" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/ajb-l">AJB.L</a></td>
-            <td>AJ Bell plc</td>
-            <td>Asset Management</td>
+            <td class="company-cell"><a href="/ticker/ajb-l" title="AJ Bell plc (AJB.L)">AJ Bell plc</a></td>
+            <td class="sector-cell">Asset Management</td>
             <td class="num">612.4p</td>
             <td class="num">303.7p</td>
             <td class="num">0.50</td>
@@ -523,9 +538,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="ICG.L" data-company="icg plc" data-sector="Asset Management" data-signal="Strong Sell" data-vr="0.6824108170310702" data-price="1738.0" data-target="11.8603" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/icg-l">ICG.L</a></td>
-            <td>ICG plc</td>
-            <td>Asset Management</td>
+            <td class="company-cell"><a href="/ticker/icg-l" title="ICG plc (ICG.L)">ICG plc</a></td>
+            <td class="sector-cell">Asset Management</td>
             <td class="num">1,738.0p</td>
             <td class="num">1,186.0p</td>
             <td class="num">0.68</td>
@@ -533,9 +547,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="IHP.L" data-company="integrafin holdings plc" data-sector="Asset Management" data-signal="Strong Sell" data-vr="0.48594871794871797" data-price="390.0" data-target="1.8952" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/ihp-l">IHP.L</a></td>
-            <td>IntegraFin Holdings plc</td>
-            <td>Asset Management</td>
+            <td class="company-cell"><a href="/ticker/ihp-l" title="IntegraFin Holdings plc (IHP.L)">IntegraFin Holdings plc</a></td>
+            <td class="sector-cell">Asset Management</td>
             <td class="num">390.0p</td>
             <td class="num">189.5p</td>
             <td class="num">0.49</td>
@@ -543,9 +556,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="JUP.L" data-company="jupiter fund management plc" data-sector="Asset Management" data-signal="Strong Sell" data-vr="0.549384718645486" data-price="185.27999877929688" data-target="1.0179" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/jup-l">JUP.L</a></td>
-            <td>Jupiter Fund Management Plc</td>
-            <td>Asset Management</td>
+            <td class="company-cell"><a href="/ticker/jup-l" title="Jupiter Fund Management Plc (JUP.L)">Jupiter Fund Management Plc</a></td>
+            <td class="sector-cell">Asset Management</td>
             <td class="num">185.3p</td>
             <td class="num">101.8p</td>
             <td class="num">0.55</td>
@@ -553,9 +565,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="MNG.L" data-company="m&amp;g plc" data-sector="Asset Management" data-signal="Sell" data-vr="0.8554140744758267" data-price="321.39990234375" data-target="2.7493" data-change="-1" data-held="0" data-marker="1 model">
-            <td class="ticker-cell"><a href="/ticker/mng-l">MNG.L</a></td>
-            <td>M&amp;G plc</td>
-            <td>Asset Management</td>
+            <td class="company-cell"><a href="/ticker/mng-l" title="M&amp;G plc (MNG.L)">M&amp;G plc</a></td>
+            <td class="sector-cell">Asset Management</td>
             <td class="num">321.4p</td>
             <td class="num">274.9p</td>
             <td class="num">0.86</td>
@@ -563,9 +574,8 @@
             <td class="change-cell"><span class="change-down">Fair Value ↓ Sell</span></td>
           </tr>
           <tr data-ticker="N91.L" data-company="ninety one group" data-sector="Asset Management" data-signal="Buy" data-vr="1.2122559555274366" data-price="161.8800048828125" data-target="1.9624" data-change="-1" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/n91-l">N91.L</a></td>
-            <td>Ninety One Group</td>
-            <td>Asset Management</td>
+            <td class="company-cell"><a href="/ticker/n91-l" title="Ninety One Group (N91.L)">Ninety One Group</a></td>
+            <td class="sector-cell">Asset Management</td>
             <td class="num">161.9p</td>
             <td class="num">196.2p</td>
             <td class="num">1.21</td>
@@ -573,9 +583,8 @@
             <td class="change-cell"><span class="change-down">Strong Buy ↓ Buy</span></td>
           </tr>
           <tr data-ticker="STJ.L" data-company="st. james&#39;s place plc" data-sector="Asset Management" data-signal="Strong Sell" data-vr="0.572233455882353" data-price="1088.0" data-target="6.2259" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/stj-l">STJ.L</a></td>
-            <td>St. James&#39;s Place plc</td>
-            <td>Asset Management</td>
+            <td class="company-cell"><a href="/ticker/stj-l" title="St. James&#39;s Place plc (STJ.L)">St. James&#39;s Place plc</a></td>
+            <td class="sector-cell">Asset Management</td>
             <td class="num">1,088.0p</td>
             <td class="num">622.6p</td>
             <td class="num">0.57</td>
@@ -583,9 +592,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="BARC.L" data-company="barclays plc" data-sector="Banks" data-signal="Strong Buy" data-vr="1.2622978554411823" data-price="408.20001220703125" data-target="5.1527" data-change="0" data-held="1" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/barc-l">BARC.L</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
-            <td>Barclays PLC</td>
-            <td>Banks</td>
+            <td class="company-cell"><a href="/ticker/barc-l" title="Barclays PLC (BARC.L)">Barclays PLC</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
+            <td class="sector-cell">Banks</td>
             <td class="num">408.2p</td>
             <td class="num">515.3p</td>
             <td class="num">1.26</td>
@@ -593,9 +601,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="HSBA.L" data-company="hsbc holdings plc" data-sector="Banks" data-signal="Buy" data-vr="1.1701088438944882" data-price="1213.9639892578125" data-target="14.2047" data-change="2" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/hsba-l">HSBA.L</a></td>
-            <td>HSBC Holdings plc</td>
-            <td>Banks</td>
+            <td class="company-cell"><a href="/ticker/hsba-l" title="HSBC Holdings plc (HSBA.L)">HSBC Holdings plc</a></td>
+            <td class="sector-cell">Banks</td>
             <td class="num">1,214.0p</td>
             <td class="num">1,420.5p</td>
             <td class="num">1.17</td>
@@ -603,9 +610,8 @@
             <td class="change-cell"><span class="change-up">Sell ↑ Buy</span></td>
           </tr>
           <tr data-ticker="LLOY.L" data-company="lloyds banking group plc" data-sector="Banks" data-signal="Fair Value" data-vr="1.0578681531415943" data-price="94.5770034790039" data-target="1.0005" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/lloy-l">LLOY.L</a></td>
-            <td>Lloyds Banking Group plc</td>
-            <td>Banks</td>
+            <td class="company-cell"><a href="/ticker/lloy-l" title="Lloyds Banking Group plc (LLOY.L)">Lloyds Banking Group plc</a></td>
+            <td class="sector-cell">Banks</td>
             <td class="num">94.6p</td>
             <td class="num">100.0p</td>
             <td class="num">1.06</td>
@@ -613,9 +619,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="NWG.L" data-company="natwest group plc" data-sector="Banks" data-signal="Strong Buy" data-vr="1.3161878251478314" data-price="598.5999755859375" data-target="7.8787" data-change="0" data-held="1" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/nwg-l">NWG.L</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
-            <td>NatWest Group plc</td>
-            <td>Banks</td>
+            <td class="company-cell"><a href="/ticker/nwg-l" title="NatWest Group plc (NWG.L)">NatWest Group plc</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
+            <td class="sector-cell">Banks</td>
             <td class="num">598.6p</td>
             <td class="num">787.9p</td>
             <td class="num">1.32</td>
@@ -623,9 +628,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="STAN.L" data-company="standard chartered plc" data-sector="Banks" data-signal="Fair Value" data-vr="1.0625684210526316" data-price="1900.0" data-target="20.1888" data-change="1" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/stan-l">STAN.L</a></td>
-            <td>Standard Chartered PLC</td>
-            <td>Banks</td>
+            <td class="company-cell"><a href="/ticker/stan-l" title="Standard Chartered PLC (STAN.L)">Standard Chartered PLC</a></td>
+            <td class="sector-cell">Banks</td>
             <td class="num">1,900.0p</td>
             <td class="num">2,018.9p</td>
             <td class="num">1.06</td>
@@ -633,9 +637,8 @@
             <td class="change-cell"><span class="change-up">Sell ↑ Fair Value</span></td>
           </tr>
           <tr data-ticker="AAL.L" data-company="anglo american plc" data-sector="Basic Materials" data-signal="Strong Sell" data-vr="0.45828691224917634" data-price="3339.0" data-target="15.3022" data-change="0" data-held="0" data-marker="1 model">
-            <td class="ticker-cell"><a href="/ticker/aal-l">AAL.L</a></td>
-            <td>Anglo American plc</td>
-            <td>Basic Materials</td>
+            <td class="company-cell"><a href="/ticker/aal-l" title="Anglo American plc (AAL.L)">Anglo American plc</a></td>
+            <td class="sector-cell">Basic Materials</td>
             <td class="num">3,339.0p</td>
             <td class="num">1,530.2p</td>
             <td class="num">0.46</td>
@@ -643,9 +646,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="ANTO.L" data-company="antofagasta plc" data-sector="Basic Materials" data-signal="Strong Sell" data-vr="0.6917852480417755" data-price="3064.0" data-target="21.1963" data-change="0" data-held="0" data-marker="1 model">
-            <td class="ticker-cell"><a href="/ticker/anto-l">ANTO.L</a></td>
-            <td>Antofagasta plc</td>
-            <td>Basic Materials</td>
+            <td class="company-cell"><a href="/ticker/anto-l" title="Antofagasta plc (ANTO.L)">Antofagasta plc</a></td>
+            <td class="sector-cell">Basic Materials</td>
             <td class="num">3,064.0p</td>
             <td class="num">2,119.6p</td>
             <td class="num">0.69</td>
@@ -653,9 +655,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="CRDA.L" data-company="croda international plc" data-sector="Basic Materials" data-signal="Strong Sell" data-vr="0.33804151404151406" data-price="4095.0" data-target="13.8428" data-change="0" data-held="0" data-marker="1 model">
-            <td class="ticker-cell"><a href="/ticker/crda-l">CRDA.L</a></td>
-            <td>Croda International Plc</td>
-            <td>Basic Materials</td>
+            <td class="company-cell"><a href="/ticker/crda-l" title="Croda International Plc (CRDA.L)">Croda International Plc</a></td>
+            <td class="sector-cell">Basic Materials</td>
             <td class="num">4,095.0p</td>
             <td class="num">1,384.3p</td>
             <td class="num">0.34</td>
@@ -663,9 +664,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="EDV.L" data-company="endeavour mining plc" data-sector="Basic Materials" data-signal="Strong Buy" data-vr="1.9064857931270585" data-price="3548.5341796875" data-target="67.6523" data-change="0" data-held="0" data-marker="1 model">
-            <td class="ticker-cell"><a href="/ticker/edv-l">EDV.L</a></td>
-            <td>Endeavour Mining plc</td>
-            <td>Basic Materials</td>
+            <td class="company-cell"><a href="/ticker/edv-l" title="Endeavour Mining plc (EDV.L)">Endeavour Mining plc</a></td>
+            <td class="sector-cell">Basic Materials</td>
             <td class="num">3,548.5p</td>
             <td class="num">6,765.2p</td>
             <td class="num">1.91</td>
@@ -673,9 +673,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="ELM.L" data-company="elementis plc" data-sector="Basic Materials" data-signal="Sell" data-vr="0.8493284856204045" data-price="193.60000610351562" data-target="1.6443" data-change="1" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/elm-l">ELM.L</a></td>
-            <td>Elementis plc</td>
-            <td>Basic Materials</td>
+            <td class="company-cell"><a href="/ticker/elm-l" title="Elementis plc (ELM.L)">Elementis plc</a></td>
+            <td class="sector-cell">Basic Materials</td>
             <td class="num">193.6p</td>
             <td class="num">164.4p</td>
             <td class="num">0.85</td>
@@ -683,9 +682,8 @@
             <td class="change-cell"><span class="change-up">Strong Sell ↑ Sell</span></td>
           </tr>
           <tr data-ticker="FRES.L" data-company="fresnillo plc" data-sector="Basic Materials" data-signal="Strong Buy" data-vr="1.2866997758978733" data-price="2275.35595703125" data-target="29.277" data-change="2" data-held="0" data-marker="1 model">
-            <td class="ticker-cell"><a href="/ticker/fres-l">FRES.L</a></td>
-            <td>Fresnillo plc</td>
-            <td>Basic Materials</td>
+            <td class="company-cell"><a href="/ticker/fres-l" title="Fresnillo plc (FRES.L)">Fresnillo plc</a></td>
+            <td class="sector-cell">Basic Materials</td>
             <td class="num">2,275.4p</td>
             <td class="num">2,927.7p</td>
             <td class="num">1.29</td>
@@ -693,9 +691,8 @@
             <td class="change-cell"><span class="change-up">Fair Value ↑ Strong Buy</span></td>
           </tr>
           <tr data-ticker="GLEN.L" data-company="glencore plc" data-sector="Basic Materials" data-signal="Strong Buy" data-vr="1.300732490127375" data-price="518.7999877929688" data-target="6.7482" data-change="1" data-held="1" data-marker="1 model">
-            <td class="ticker-cell"><a href="/ticker/glen-l">GLEN.L</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
-            <td>Glencore plc</td>
-            <td>Basic Materials</td>
+            <td class="company-cell"><a href="/ticker/glen-l" title="Glencore plc (GLEN.L)">Glencore plc</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
+            <td class="sector-cell">Basic Materials</td>
             <td class="num">518.8p</td>
             <td class="num">674.8p</td>
             <td class="num">1.30</td>
@@ -703,9 +700,8 @@
             <td class="change-cell"><span class="change-up">Buy ↑ Strong Buy</span></td>
           </tr>
           <tr data-ticker="MNDI.L" data-company="mondi plc" data-sector="Basic Materials" data-signal="Fair Value" data-vr="1.0736736146145094" data-price="742.5999755859375" data-target="7.9731" data-change="-1" data-held="0" data-marker="Consensus">
-            <td class="ticker-cell"><a href="/ticker/mndi-l">MNDI.L</a></td>
-            <td>Mondi plc</td>
-            <td>Basic Materials</td>
+            <td class="company-cell"><a href="/ticker/mndi-l" title="Mondi plc (MNDI.L)">Mondi plc</a></td>
+            <td class="sector-cell">Basic Materials</td>
             <td class="num">742.6p</td>
             <td class="num">797.3p</td>
             <td class="num">1.07</td>
@@ -713,9 +709,8 @@
             <td class="change-cell"><span class="change-down">Buy ↓ Fair Value</span></td>
           </tr>
           <tr data-ticker="RIO.L" data-company="rio tinto group" data-sector="Basic Materials" data-signal="Fair Value" data-vr="0.9734259107988891" data-price="6121.0" data-target="59.5834" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/rio-l">RIO.L</a></td>
-            <td>Rio Tinto Group</td>
-            <td>Basic Materials</td>
+            <td class="company-cell"><a href="/ticker/rio-l" title="Rio Tinto Group (RIO.L)">Rio Tinto Group</a></td>
+            <td class="sector-cell">Basic Materials</td>
             <td class="num">6,121.0p</td>
             <td class="num">5,958.3p</td>
             <td class="num">0.97</td>
@@ -723,9 +718,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="VSVS.L" data-company="vesuvius plc" data-sector="Basic Materials" data-signal="Under offer" data-vr="0.772486624674481" data-price="486.5068054199219" data-target="3.7582" data-change="0" data-held="1" data-marker="1 model">
-            <td class="ticker-cell"><a href="/ticker/vsvs-l">VSVS.L</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
-            <td>Vesuvius plc</td>
-            <td>Basic Materials</td>
+            <td class="company-cell"><a href="/ticker/vsvs-l" title="Vesuvius plc (VSVS.L)">Vesuvius plc</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
+            <td class="sector-cell">Basic Materials</td>
             <td class="num">486.5p</td>
             <td class="num">375.8p</td>
             <td class="num">0.77</td>
@@ -733,9 +727,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="LSEG.L" data-company="london stock exchange group plc" data-sector="Capital Markets" data-signal="Sell" data-vr="0.7784981949458484" data-price="11080.0" data-target="86.2576" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/lseg-l">LSEG.L</a></td>
-            <td>London Stock Exchange Group plc</td>
-            <td>Capital Markets</td>
+            <td class="company-cell"><a href="/ticker/lseg-l" title="London Stock Exchange Group plc (LSEG.L)">London Stock Exchange Group plc</a></td>
+            <td class="sector-cell">Capital Markets</td>
             <td class="num">11,080.0p</td>
             <td class="num">8,625.8p</td>
             <td class="num">0.78</td>
@@ -743,9 +736,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="ALW.L" data-company="alliance witan ord" data-sector="Closed-end vehicle" data-signal="Fair Value" data-vr="0.976822429906542" data-price="1391.0" data-target="13.5876" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/alw-l">ALW.L</a></td>
-            <td>Alliance Witan Ord</td>
-            <td>Closed-end vehicle</td>
+            <td class="company-cell"><a href="/ticker/alw-l" title="Alliance Witan Ord (ALW.L)">Alliance Witan Ord</a></td>
+            <td class="sector-cell">Closed-end vehicle</td>
             <td class="num">1,391.0p</td>
             <td class="num">1,358.8p</td>
             <td class="num">0.98</td>
@@ -753,9 +745,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="FCIT.L" data-company="f&amp;c investment trust ord" data-sector="Closed-end vehicle" data-signal="Fair Value" data-vr="0.9371627381005888" data-price="339.4927978515625" data-target="3.1816" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/fcit-l">FCIT.L</a></td>
-            <td>F&amp;C Investment Trust Ord</td>
-            <td>Closed-end vehicle</td>
+            <td class="company-cell"><a href="/ticker/fcit-l" title="F&amp;C Investment Trust Ord (FCIT.L)">F&amp;C Investment Trust Ord</a></td>
+            <td class="sector-cell">Closed-end vehicle</td>
             <td class="num">339.5p</td>
             <td class="num">318.2p</td>
             <td class="num">0.94</td>
@@ -763,9 +754,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="PCT.L" data-company="polar capital technology ord" data-sector="Closed-end vehicle" data-signal="Fair Value" data-vr="1.0898800562762507" data-price="580.9354858398438" data-target="6.3315" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/pct-l">PCT.L</a></td>
-            <td>Polar Capital Technology Ord</td>
-            <td>Closed-end vehicle</td>
+            <td class="company-cell"><a href="/ticker/pct-l" title="Polar Capital Technology Ord (PCT.L)">Polar Capital Technology Ord</a></td>
+            <td class="sector-cell">Closed-end vehicle</td>
             <td class="num">580.9p</td>
             <td class="num">633.1p</td>
             <td class="num">1.09</td>
@@ -773,9 +763,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="SMT.L" data-company="scottish mortgage ord" data-sector="Closed-end vehicle" data-signal="Sell" data-vr="0.7986481658251127" data-price="1619.1109619140625" data-target="12.931" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/smt-l">SMT.L</a></td>
-            <td>Scottish Mortgage Ord</td>
-            <td>Closed-end vehicle</td>
+            <td class="company-cell"><a href="/ticker/smt-l" title="Scottish Mortgage Ord (SMT.L)">Scottish Mortgage Ord</a></td>
+            <td class="sector-cell">Closed-end vehicle</td>
             <td class="num">1,619.1p</td>
             <td class="num">1,293.1p</td>
             <td class="num">0.80</td>
@@ -783,9 +772,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="AAF.L" data-company="airtel africa plc" data-sector="Communication Services" data-signal="Strong Sell" data-vr="0.7249835709344868" data-price="303.79998779296875" data-target="2.2025" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/aaf-l">AAF.L</a></td>
-            <td>Airtel Africa Plc</td>
-            <td>Communication Services</td>
+            <td class="company-cell"><a href="/ticker/aaf-l" title="Airtel Africa Plc (AAF.L)">Airtel Africa Plc</a></td>
+            <td class="sector-cell">Communication Services</td>
             <td class="num">303.8p</td>
             <td class="num">220.2p</td>
             <td class="num">0.72</td>
@@ -793,9 +781,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="AUTO.L" data-company="autotrader group plc" data-sector="Communication Services" data-signal="Fair Value" data-vr="0.956082684494504" data-price="575.4000244140625" data-target="5.5013" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/auto-l">AUTO.L</a></td>
-            <td>Autotrader Group plc</td>
-            <td>Communication Services</td>
+            <td class="company-cell"><a href="/ticker/auto-l" title="Autotrader Group plc (AUTO.L)">Autotrader Group plc</a></td>
+            <td class="sector-cell">Communication Services</td>
             <td class="num">575.4p</td>
             <td class="num">550.1p</td>
             <td class="num">0.96</td>
@@ -803,9 +790,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="BT.A.L" data-company="bt group plc" data-sector="Communication Services" data-signal="Strong Sell" data-vr="0.6881324940203654" data-price="217.39999389648438" data-target="1.496" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/bt-a-l">BT.A.L</a></td>
-            <td>BT Group plc</td>
-            <td>Communication Services</td>
+            <td class="company-cell"><a href="/ticker/bt-a-l" title="BT Group plc (BT.A.L)">BT Group plc</a></td>
+            <td class="sector-cell">Communication Services</td>
             <td class="num">217.4p</td>
             <td class="num">149.6p</td>
             <td class="num">0.69</td>
@@ -813,9 +799,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="INF.L" data-company="informa plc" data-sector="Communication Services" data-signal="Strong Sell" data-vr="0.6009718359205962" data-price="915.7999877929688" data-target="5.5037" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/inf-l">INF.L</a></td>
-            <td>Informa plc</td>
-            <td>Communication Services</td>
+            <td class="company-cell"><a href="/ticker/inf-l" title="Informa plc (INF.L)">Informa plc</a></td>
+            <td class="sector-cell">Communication Services</td>
             <td class="num">915.8p</td>
             <td class="num">550.4p</td>
             <td class="num">0.60</td>
@@ -823,9 +808,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="MONY.L" data-company="mony group plc" data-sector="Communication Services" data-signal="Fair Value" data-vr="1.0687447775432233" data-price="240.60000610351562" data-target="2.5714" data-change="-1" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/mony-l">MONY.L</a></td>
-            <td>MONY Group plc</td>
-            <td>Communication Services</td>
+            <td class="company-cell"><a href="/ticker/mony-l" title="MONY Group plc (MONY.L)">MONY Group plc</a></td>
+            <td class="sector-cell">Communication Services</td>
             <td class="num">240.6p</td>
             <td class="num">257.1p</td>
             <td class="num">1.07</td>
@@ -833,9 +817,8 @@
             <td class="change-cell"><span class="change-down">Buy ↓ Fair Value</span></td>
           </tr>
           <tr data-ticker="PSON.L" data-company="pearson plc" data-sector="Communication Services" data-signal="Fair Value" data-vr="0.9201733232856066" data-price="1327.0" data-target="12.2107" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/pson-l">PSON.L</a></td>
-            <td>Pearson plc</td>
-            <td>Communication Services</td>
+            <td class="company-cell"><a href="/ticker/pson-l" title="Pearson plc (PSON.L)">Pearson plc</a></td>
+            <td class="sector-cell">Communication Services</td>
             <td class="num">1,327.0p</td>
             <td class="num">1,221.1p</td>
             <td class="num">0.92</td>
@@ -843,9 +826,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="RMV.L" data-company="rightmove plc" data-sector="Communication Services" data-signal="Strong Sell" data-vr="0.7306710105057481" data-price="548.4000244140625" data-target="4.007" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/rmv-l">RMV.L</a></td>
-            <td>Rightmove plc</td>
-            <td>Communication Services</td>
+            <td class="company-cell"><a href="/ticker/rmv-l" title="Rightmove plc (RMV.L)">Rightmove plc</a></td>
+            <td class="sector-cell">Communication Services</td>
             <td class="num">548.4p</td>
             <td class="num">400.7p</td>
             <td class="num">0.73</td>
@@ -853,9 +835,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="VOD.L" data-company="vodafone group public limited company" data-sector="Communication Services" data-signal="Strong Sell" data-vr="0.5842177218568078" data-price="126.35700225830078" data-target="0.7382" data-change="0" data-held="0" data-marker="1 model">
-            <td class="ticker-cell"><a href="/ticker/vod-l">VOD.L</a></td>
-            <td>Vodafone Group Public Limited Company</td>
-            <td>Communication Services</td>
+            <td class="company-cell"><a href="/ticker/vod-l" title="Vodafone Group Public Limited Company (VOD.L)">Vodafone Group Public Limited Company</a></td>
+            <td class="sector-cell">Communication Services</td>
             <td class="num">126.4p</td>
             <td class="num">73.8p</td>
             <td class="num">0.58</td>
@@ -863,9 +844,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="BKG.L" data-company="the berkeley group holdings plc" data-sector="Consumer Cyclical" data-signal="Fair Value" data-vr="1.0623162057929045" data-price="2865.465087890625" data-target="30.4403" data-change="-1" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/bkg-l">BKG.L</a></td>
-            <td>The Berkeley Group Holdings plc</td>
-            <td>Consumer Cyclical</td>
+            <td class="company-cell"><a href="/ticker/bkg-l" title="The Berkeley Group Holdings plc (BKG.L)">The Berkeley Group Holdings plc</a></td>
+            <td class="sector-cell">Consumer Cyclical</td>
             <td class="num">2,865.5p</td>
             <td class="num">3,044.0p</td>
             <td class="num">1.06</td>
@@ -873,9 +853,8 @@
             <td class="change-cell"><span class="change-down">Buy ↓ Fair Value</span></td>
           </tr>
           <tr data-ticker="BRBY.L" data-company="burberry group plc" data-sector="Consumer Cyclical" data-signal="Strong Sell" data-vr="0.6074009159935612" data-price="968.7999877929688" data-target="5.8845" data-change="0" data-held="0" data-marker="1 model">
-            <td class="ticker-cell"><a href="/ticker/brby-l">BRBY.L</a></td>
-            <td>Burberry Group plc</td>
-            <td>Consumer Cyclical</td>
+            <td class="company-cell"><a href="/ticker/brby-l" title="Burberry Group plc (BRBY.L)">Burberry Group plc</a></td>
+            <td class="sector-cell">Consumer Cyclical</td>
             <td class="num">968.8p</td>
             <td class="num">588.5p</td>
             <td class="num">0.61</td>
@@ -883,9 +862,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="BTRW.L" data-company="barratt redrow plc" data-sector="Consumer Cyclical" data-signal="Fair Value" data-vr="1.0899355925027485" data-price="295.1000061035156" data-target="3.2164" data-change="-1" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/btrw-l">BTRW.L</a></td>
-            <td>Barratt Redrow plc</td>
-            <td>Consumer Cyclical</td>
+            <td class="company-cell"><a href="/ticker/btrw-l" title="Barratt Redrow plc (BTRW.L)">Barratt Redrow plc</a></td>
+            <td class="sector-cell">Consumer Cyclical</td>
             <td class="num">295.1p</td>
             <td class="num">321.6p</td>
             <td class="num">1.09</td>
@@ -893,9 +871,8 @@
             <td class="change-cell"><span class="change-down">Buy ↓ Fair Value</span></td>
           </tr>
           <tr data-ticker="BWY.L" data-company="bellway p.l.c." data-sector="Consumer Cyclical" data-signal="Fair Value" data-vr="1.073961284230406" data-price="2118.0" data-target="22.7465" data-change="-1" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/bwy-l">BWY.L</a></td>
-            <td>Bellway p.l.c.</td>
-            <td>Consumer Cyclical</td>
+            <td class="company-cell"><a href="/ticker/bwy-l" title="Bellway p.l.c. (BWY.L)">Bellway p.l.c.</a></td>
+            <td class="sector-cell">Consumer Cyclical</td>
             <td class="num">2,118.0p</td>
             <td class="num">2,274.7p</td>
             <td class="num">1.07</td>
@@ -903,9 +880,8 @@
             <td class="change-cell"><span class="change-down">Buy ↓ Fair Value</span></td>
           </tr>
           <tr data-ticker="CPG.L" data-company="compass group plc" data-sector="Consumer Cyclical" data-signal="Strong Sell" data-vr="0.6247626155504362" data-price="2856.653" data-target="17.8473" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/cpg-l">CPG.L</a></td>
-            <td>Compass Group PLC</td>
-            <td>Consumer Cyclical</td>
+            <td class="company-cell"><a href="/ticker/cpg-l" title="Compass Group PLC (CPG.L)">Compass Group PLC</a></td>
+            <td class="sector-cell">Consumer Cyclical</td>
             <td class="num">2,856.7p</td>
             <td class="num">1,784.7p</td>
             <td class="num">0.62</td>
@@ -913,9 +889,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="CURY.L" data-company="currys plc" data-sector="Consumer Cyclical" data-signal="Strong Buy" data-vr="1.2972244897959184" data-price="122.5" data-target="1.5891" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/cury-l">CURY.L</a></td>
-            <td>Currys plc</td>
-            <td>Consumer Cyclical</td>
+            <td class="company-cell"><a href="/ticker/cury-l" title="Currys plc (CURY.L)">Currys plc</a></td>
+            <td class="sector-cell">Consumer Cyclical</td>
             <td class="num">122.5p</td>
             <td class="num">158.9p</td>
             <td class="num">1.30</td>
@@ -923,9 +898,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="DNLM.L" data-company="dunelm group plc" data-sector="Consumer Cyclical" data-signal="Buy" data-vr="1.2444118303369593" data-price="776.2542724609375" data-target="9.6598" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/dnlm-l">DNLM.L</a></td>
-            <td>Dunelm Group plc</td>
-            <td>Consumer Cyclical</td>
+            <td class="company-cell"><a href="/ticker/dnlm-l" title="Dunelm Group plc (DNLM.L)">Dunelm Group plc</a></td>
+            <td class="sector-cell">Consumer Cyclical</td>
             <td class="num">776.3p</td>
             <td class="num">966.0p</td>
             <td class="num">1.24</td>
@@ -933,9 +907,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="DOM.L" data-company="domino&#39;s pizza group plc" data-sector="Consumer Cyclical" data-signal="Sell" data-vr="0.8244666636591216" data-price="225.94000244140625" data-target="1.8628" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/dom-l">DOM.L</a></td>
-            <td>Domino&#39;s Pizza Group plc</td>
-            <td>Consumer Cyclical</td>
+            <td class="company-cell"><a href="/ticker/dom-l" title="Domino&#39;s Pizza Group plc (DOM.L)">Domino&#39;s Pizza Group plc</a></td>
+            <td class="sector-cell">Consumer Cyclical</td>
             <td class="num">225.9p</td>
             <td class="num">186.3p</td>
             <td class="num">0.82</td>
@@ -943,9 +916,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="ENT.L" data-company="entain plc" data-sector="Consumer Cyclical" data-signal="Sell" data-vr="0.8036323251013899" data-price="492.79998779296875" data-target="3.9603" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/ent-l">ENT.L</a></td>
-            <td>Entain Plc</td>
-            <td>Consumer Cyclical</td>
+            <td class="company-cell"><a href="/ticker/ent-l" title="Entain Plc (ENT.L)">Entain Plc</a></td>
+            <td class="sector-cell">Consumer Cyclical</td>
             <td class="num">492.8p</td>
             <td class="num">396.0p</td>
             <td class="num">0.80</td>
@@ -953,9 +925,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="GAW.L" data-company="games workshop group plc" data-sector="Consumer Cyclical" data-signal="Strong Sell" data-vr="0.6211062965470548" data-price="14770.0" data-target="91.7374" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/gaw-l">GAW.L</a></td>
-            <td>Games Workshop Group PLC</td>
-            <td>Consumer Cyclical</td>
+            <td class="company-cell"><a href="/ticker/gaw-l" title="Games Workshop Group PLC (GAW.L)">Games Workshop Group PLC</a></td>
+            <td class="sector-cell">Consumer Cyclical</td>
             <td class="num">14,770.0p</td>
             <td class="num">9,173.7p</td>
             <td class="num">0.62</td>
@@ -963,9 +934,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="HFD.L" data-company="halfords group plc" data-sector="Consumer Cyclical" data-signal="Fair Value" data-vr="1.0854980079681276" data-price="251.0" data-target="2.7246" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/hfd-l">HFD.L</a></td>
-            <td>Halfords Group plc</td>
-            <td>Consumer Cyclical</td>
+            <td class="company-cell"><a href="/ticker/hfd-l" title="Halfords Group plc (HFD.L)">Halfords Group plc</a></td>
+            <td class="sector-cell">Consumer Cyclical</td>
             <td class="num">251.0p</td>
             <td class="num">272.5p</td>
             <td class="num">1.09</td>
@@ -973,9 +943,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="HWDN.L" data-company="howden joinery group plc" data-sector="Consumer Cyclical" data-signal="Sell" data-vr="0.8023329129886507" data-price="793.0" data-target="6.3625" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/hwdn-l">HWDN.L</a></td>
-            <td>Howden Joinery Group Plc</td>
-            <td>Consumer Cyclical</td>
+            <td class="company-cell"><a href="/ticker/hwdn-l" title="Howden Joinery Group Plc (HWDN.L)">Howden Joinery Group Plc</a></td>
+            <td class="sector-cell">Consumer Cyclical</td>
             <td class="num">793.0p</td>
             <td class="num">636.2p</td>
             <td class="num">0.80</td>
@@ -983,9 +952,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="IHG.L" data-company="intercontinental hotels group plc" data-sector="Consumer Cyclical" data-signal="Strong Sell" data-vr="0.45768552369972515" data-price="13457.1877" data-target="61.5916" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/ihg-l">IHG.L</a></td>
-            <td>InterContinental Hotels Group PLC</td>
-            <td>Consumer Cyclical</td>
+            <td class="company-cell"><a href="/ticker/ihg-l" title="InterContinental Hotels Group PLC (IHG.L)">InterContinental Hotels Group PLC</a></td>
+            <td class="sector-cell">Consumer Cyclical</td>
             <td class="num">13,457.2p</td>
             <td class="num">6,159.2p</td>
             <td class="num">0.46</td>
@@ -993,9 +961,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="INCH.L" data-company="inchcape plc" data-sector="Consumer Cyclical" data-signal="Strong Buy" data-vr="1.7496715583508038" data-price="715.5" data-target="12.5189" data-change="0" data-held="1" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/inch-l">INCH.L</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
-            <td>Inchcape plc</td>
-            <td>Consumer Cyclical</td>
+            <td class="company-cell"><a href="/ticker/inch-l" title="Inchcape plc (INCH.L)">Inchcape plc</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
+            <td class="sector-cell">Consumer Cyclical</td>
             <td class="num">715.5p</td>
             <td class="num">1,251.9p</td>
             <td class="num">1.75</td>
@@ -1003,9 +970,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="JD.L" data-company="jd sports fashion plc" data-sector="Consumer Cyclical" data-signal="Strong Buy" data-vr="1.463131798780788" data-price="76.76000213623047" data-target="1.1231" data-change="0" data-held="1" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/jd-l">JD.L</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
-            <td>JD Sports Fashion Plc</td>
-            <td>Consumer Cyclical</td>
+            <td class="company-cell"><a href="/ticker/jd-l" title="JD Sports Fashion Plc (JD.L)">JD Sports Fashion Plc</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
+            <td class="sector-cell">Consumer Cyclical</td>
             <td class="num">76.8p</td>
             <td class="num">112.3p</td>
             <td class="num">1.46</td>
@@ -1013,9 +979,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="JDW.L" data-company="j d wetherspoon plc" data-sector="Consumer Cyclical" data-signal="Strong Sell" data-vr="0.6965900383141762" data-price="1044.0" data-target="7.2724" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/jdw-l">JDW.L</a></td>
-            <td>J D Wetherspoon plc</td>
-            <td>Consumer Cyclical</td>
+            <td class="company-cell"><a href="/ticker/jdw-l" title="J D Wetherspoon plc (JDW.L)">J D Wetherspoon plc</a></td>
+            <td class="sector-cell">Consumer Cyclical</td>
             <td class="num">1,044.0p</td>
             <td class="num">727.2p</td>
             <td class="num">0.70</td>
@@ -1023,9 +988,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="KGF.L" data-company="kingfisher plc" data-sector="Consumer Cyclical" data-signal="Buy" data-vr="1.10617965204496" data-price="346.29998779296875" data-target="3.8307" data-change="1" data-held="1" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/kgf-l">KGF.L</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
-            <td>Kingfisher plc</td>
-            <td>Consumer Cyclical</td>
+            <td class="company-cell"><a href="/ticker/kgf-l" title="Kingfisher plc (KGF.L)">Kingfisher plc</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
+            <td class="sector-cell">Consumer Cyclical</td>
             <td class="num">346.3p</td>
             <td class="num">383.1p</td>
             <td class="num">1.11</td>
@@ -1033,9 +997,8 @@
             <td class="change-cell"><span class="change-up">Fair Value ↑ Buy</span></td>
           </tr>
           <tr data-ticker="MKS.L" data-company="marks and spencer group plc" data-sector="Consumer Cyclical" data-signal="Fair Value" data-vr="0.9096692405175403" data-price="416.5799865722656" data-target="3.7895" data-change="0" data-held="1" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/mks-l">MKS.L</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
-            <td>Marks and Spencer Group plc</td>
-            <td>Consumer Cyclical</td>
+            <td class="company-cell"><a href="/ticker/mks-l" title="Marks and Spencer Group plc (MKS.L)">Marks and Spencer Group plc</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
+            <td class="sector-cell">Consumer Cyclical</td>
             <td class="num">416.6p</td>
             <td class="num">378.9p</td>
             <td class="num">0.91</td>
@@ -1043,9 +1006,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="NXT.L" data-company="next plc" data-sector="Consumer Cyclical" data-signal="Strong Sell" data-vr="0.7046181941156578" data-price="14785.0" data-target="104.1778" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/nxt-l">NXT.L</a></td>
-            <td>NEXT plc</td>
-            <td>Consumer Cyclical</td>
+            <td class="company-cell"><a href="/ticker/nxt-l" title="NEXT plc (NXT.L)">NEXT plc</a></td>
+            <td class="sector-cell">Consumer Cyclical</td>
             <td class="num">14,785.0p</td>
             <td class="num">10,417.8p</td>
             <td class="num">0.70</td>
@@ -1053,9 +1015,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="PETS.L" data-company="pets at home group plc" data-sector="Consumer Cyclical" data-signal="Sell" data-vr="0.7581920577144275" data-price="283.20001220703125" data-target="2.1472" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/pets-l">PETS.L</a></td>
-            <td>Pets at Home Group Plc</td>
-            <td>Consumer Cyclical</td>
+            <td class="company-cell"><a href="/ticker/pets-l" title="Pets at Home Group Plc (PETS.L)">Pets at Home Group Plc</a></td>
+            <td class="sector-cell">Consumer Cyclical</td>
             <td class="num">283.2p</td>
             <td class="num">214.7p</td>
             <td class="num">0.76</td>
@@ -1063,9 +1024,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="PSN.L" data-company="persimmon plc" data-sector="Consumer Cyclical" data-signal="Buy" data-vr="1.1038067471886714" data-price="1200.5" data-target="13.2512" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/psn-l">PSN.L</a></td>
-            <td>Persimmon Plc</td>
-            <td>Consumer Cyclical</td>
+            <td class="company-cell"><a href="/ticker/psn-l" title="Persimmon Plc (PSN.L)">Persimmon Plc</a></td>
+            <td class="sector-cell">Consumer Cyclical</td>
             <td class="num">1,200.5p</td>
             <td class="num">1,325.1p</td>
             <td class="num">1.10</td>
@@ -1073,9 +1033,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="WTB.L" data-company="whitbread plc" data-sector="Consumer Cyclical" data-signal="Strong Sell" data-vr="0.30739204491093886" data-price="2745.7119140625" data-target="8.4401" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/wtb-l">WTB.L</a></td>
-            <td>Whitbread plc</td>
-            <td>Consumer Cyclical</td>
+            <td class="company-cell"><a href="/ticker/wtb-l" title="Whitbread plc (WTB.L)">Whitbread plc</a></td>
+            <td class="sector-cell">Consumer Cyclical</td>
             <td class="num">2,745.7p</td>
             <td class="num">844.0p</td>
             <td class="num">0.31</td>
@@ -1083,9 +1042,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="ABF.L" data-company="associated british foods plc" data-sector="Consumer Defensive" data-signal="Fair Value" data-vr="1.043614273073232" data-price="1802.2080078125" data-target="18.8081" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/abf-l">ABF.L</a></td>
-            <td>Associated British Foods plc</td>
-            <td>Consumer Defensive</td>
+            <td class="company-cell"><a href="/ticker/abf-l" title="Associated British Foods plc (ABF.L)">Associated British Foods plc</a></td>
+            <td class="sector-cell">Consumer Defensive</td>
             <td class="num">1,802.2p</td>
             <td class="num">1,880.8p</td>
             <td class="num">1.04</td>
@@ -1093,9 +1051,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="BATS.L" data-company="british american tobacco p.l.c." data-sector="Consumer Defensive" data-signal="Strong Buy" data-vr="1.3134059405940595" data-price="4545.0" data-target="59.6943" data-change="0" data-held="1" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/bats-l">BATS.L</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
-            <td>British American Tobacco p.l.c.</td>
-            <td>Consumer Defensive</td>
+            <td class="company-cell"><a href="/ticker/bats-l" title="British American Tobacco p.l.c. (BATS.L)">British American Tobacco p.l.c.</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
+            <td class="sector-cell">Consumer Defensive</td>
             <td class="num">4,545.0p</td>
             <td class="num">5,969.4p</td>
             <td class="num">1.31</td>
@@ -1103,9 +1060,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="BME.L" data-company="b&amp;m european value retail plc" data-sector="Consumer Defensive" data-signal="Fair Value" data-vr="0.8993975746142078" data-price="348.6000061035156" data-target="3.1353" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/bme-l">BME.L</a></td>
-            <td>B&amp;M European Value Retail plc</td>
-            <td>Consumer Defensive</td>
+            <td class="company-cell"><a href="/ticker/bme-l" title="B&amp;M European Value Retail plc (BME.L)">B&amp;M European Value Retail plc</a></td>
+            <td class="sector-cell">Consumer Defensive</td>
             <td class="num">348.6p</td>
             <td class="num">313.5p</td>
             <td class="num">0.90</td>
@@ -1113,9 +1069,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="CCEP.L" data-company="coca-cola europacific partners plc" data-sector="Consumer Defensive" data-signal="Strong Sell" data-vr="0.6664559471365639" data-price="9080.0" data-target="60.5142" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/ccep-l">CCEP.L</a></td>
-            <td>Coca-Cola Europacific Partners PLC</td>
-            <td>Consumer Defensive</td>
+            <td class="company-cell"><a href="/ticker/ccep-l" title="Coca-Cola Europacific Partners PLC (CCEP.L)">Coca-Cola Europacific Partners PLC</a></td>
+            <td class="sector-cell">Consumer Defensive</td>
             <td class="num">9,080.0p</td>
             <td class="num">6,051.4p</td>
             <td class="num">0.67</td>
@@ -1123,9 +1078,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="CCH.L" data-company="coca-cola hbc ag" data-sector="Consumer Defensive" data-signal="Strong Sell" data-vr="0.6900854793661135" data-price="4532.80078125" data-target="31.2802" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/cch-l">CCH.L</a></td>
-            <td>Coca-Cola HBC AG</td>
-            <td>Consumer Defensive</td>
+            <td class="company-cell"><a href="/ticker/cch-l" title="Coca-Cola HBC AG (CCH.L)">Coca-Cola HBC AG</a></td>
+            <td class="sector-cell">Consumer Defensive</td>
             <td class="num">4,532.8p</td>
             <td class="num">3,128.0p</td>
             <td class="num">0.69</td>
@@ -1133,9 +1087,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="CWK.L" data-company="cranswick plc" data-sector="Consumer Defensive" data-signal="Strong Sell" data-vr="0.6611996007984032" data-price="5010.0" data-target="33.1261" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/cwk-l">CWK.L</a></td>
-            <td>Cranswick plc</td>
-            <td>Consumer Defensive</td>
+            <td class="company-cell"><a href="/ticker/cwk-l" title="Cranswick plc (CWK.L)">Cranswick plc</a></td>
+            <td class="sector-cell">Consumer Defensive</td>
             <td class="num">5,010.0p</td>
             <td class="num">3,312.6p</td>
             <td class="num">0.66</td>
@@ -1143,9 +1096,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="DGE.L" data-company="diageo plc" data-sector="Consumer Defensive" data-signal="Fair Value" data-vr="0.9356360227721017" data-price="1888.7900390625" data-target="17.6722" data-change="0" data-held="1" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/dge-l">DGE.L</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
-            <td>Diageo plc</td>
-            <td>Consumer Defensive</td>
+            <td class="company-cell"><a href="/ticker/dge-l" title="Diageo plc (DGE.L)">Diageo plc</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
+            <td class="sector-cell">Consumer Defensive</td>
             <td class="num">1,888.8p</td>
             <td class="num">1,767.2p</td>
             <td class="num">0.94</td>
@@ -1153,9 +1105,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="IMB.L" data-company="imperial brands plc" data-sector="Consumer Defensive" data-signal="Strong Buy" data-vr="1.2698214754528747" data-price="3809.0" data-target="48.3675" data-change="0" data-held="1" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/imb-l">IMB.L</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
-            <td>Imperial Brands PLC</td>
-            <td>Consumer Defensive</td>
+            <td class="company-cell"><a href="/ticker/imb-l" title="Imperial Brands PLC (IMB.L)">Imperial Brands PLC</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
+            <td class="sector-cell">Consumer Defensive</td>
             <td class="num">3,809.0p</td>
             <td class="num">4,836.8p</td>
             <td class="num">1.27</td>
@@ -1163,9 +1114,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="PFD.L" data-company="premier foods plc" data-sector="Consumer Defensive" data-signal="Fair Value" data-vr="1.0891261501861889" data-price="201.39999389648438" data-target="2.1935" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/pfd-l">PFD.L</a></td>
-            <td>Premier Foods plc</td>
-            <td>Consumer Defensive</td>
+            <td class="company-cell"><a href="/ticker/pfd-l" title="Premier Foods plc (PFD.L)">Premier Foods plc</a></td>
+            <td class="sector-cell">Consumer Defensive</td>
             <td class="num">201.4p</td>
             <td class="num">219.3p</td>
             <td class="num">1.09</td>
@@ -1173,9 +1123,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="RKT.L" data-company="reckitt benckiser group plc" data-sector="Consumer Defensive" data-signal="Buy" data-vr="1.1061057131752818" data-price="5146.0" data-target="56.9202" data-change="1" data-held="1" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/rkt-l">RKT.L</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
-            <td>Reckitt Benckiser Group plc</td>
-            <td>Consumer Defensive</td>
+            <td class="company-cell"><a href="/ticker/rkt-l" title="Reckitt Benckiser Group plc (RKT.L)">Reckitt Benckiser Group plc</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
+            <td class="sector-cell">Consumer Defensive</td>
             <td class="num">5,146.0p</td>
             <td class="num">5,692.0p</td>
             <td class="num">1.11</td>
@@ -1183,9 +1132,8 @@
             <td class="change-cell"><span class="change-up">Fair Value ↑ Buy</span></td>
           </tr>
           <tr data-ticker="SBRY.L" data-company="j sainsbury plc" data-sector="Consumer Defensive" data-signal="Fair Value" data-vr="1.059481878224629" data-price="301.1000061035156" data-target="3.1901" data-change="0" data-held="1" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/sbry-l">SBRY.L</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
-            <td>J Sainsbury plc</td>
-            <td>Consumer Defensive</td>
+            <td class="company-cell"><a href="/ticker/sbry-l" title="J Sainsbury plc (SBRY.L)">J Sainsbury plc</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
+            <td class="sector-cell">Consumer Defensive</td>
             <td class="num">301.1p</td>
             <td class="num">319.0p</td>
             <td class="num">1.06</td>
@@ -1193,9 +1141,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="TATE.L" data-company="tate &amp; lyle plc" data-sector="Consumer Defensive" data-signal="Under offer" data-vr="0.6976190476190476" data-price="567.0" data-target="3.9555" data-change="0" data-held="1" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/tate-l">TATE.L</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
-            <td>Tate &amp; Lyle plc</td>
-            <td>Consumer Defensive</td>
+            <td class="company-cell"><a href="/ticker/tate-l" title="Tate &amp; Lyle plc (TATE.L)">Tate &amp; Lyle plc</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
+            <td class="sector-cell">Consumer Defensive</td>
             <td class="num">567.0p</td>
             <td class="num">395.5p</td>
             <td class="num">0.70</td>
@@ -1203,9 +1150,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="TSCO.L" data-company="tesco plc" data-sector="Consumer Defensive" data-signal="Sell" data-vr="0.8927735849056604" data-price="530.0" data-target="4.7317" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/tsco-l">TSCO.L</a></td>
-            <td>Tesco PLC</td>
-            <td>Consumer Defensive</td>
+            <td class="company-cell"><a href="/ticker/tsco-l" title="Tesco PLC (TSCO.L)">Tesco PLC</a></td>
+            <td class="sector-cell">Consumer Defensive</td>
             <td class="num">530.0p</td>
             <td class="num">473.2p</td>
             <td class="num">0.89</td>
@@ -1213,9 +1159,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="ULVR.L" data-company="unilever plc" data-sector="Consumer Defensive" data-signal="Fair Value" data-vr="0.918193624557261" data-price="5082.0" data-target="46.6626" data-change="1" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/ulvr-l">ULVR.L</a></td>
-            <td>Unilever PLC</td>
-            <td>Consumer Defensive</td>
+            <td class="company-cell"><a href="/ticker/ulvr-l" title="Unilever PLC (ULVR.L)">Unilever PLC</a></td>
+            <td class="sector-cell">Consumer Defensive</td>
             <td class="num">5,082.0p</td>
             <td class="num">4,666.3p</td>
             <td class="num">0.92</td>
@@ -1223,9 +1168,8 @@
             <td class="change-cell"><span class="change-up">Sell ↑ Fair Value</span></td>
           </tr>
           <tr data-ticker="BP.L" data-company="bp p.l.c." data-sector="Energy" data-signal="Strong Buy" data-vr="1.4830418070926996" data-price="583.2000122070312" data-target="8.6491" data-change="0" data-held="1" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/bp-l">BP.L</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
-            <td>BP p.l.c.</td>
-            <td>Energy</td>
+            <td class="company-cell"><a href="/ticker/bp-l" title="BP p.l.c. (BP.L)">BP p.l.c.</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
+            <td class="sector-cell">Energy</td>
             <td class="num">583.2p</td>
             <td class="num">864.9p</td>
             <td class="num">1.48</td>
@@ -1233,9 +1177,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="DCC.L" data-company="dcc energy plc" data-sector="Energy" data-signal="Under offer" data-vr="1.028770061728395" data-price="6480.0" data-target="66.6643" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/dcc-l">DCC.L</a></td>
-            <td>DCC Energy plc</td>
-            <td>Energy</td>
+            <td class="company-cell"><a href="/ticker/dcc-l" title="DCC Energy plc (DCC.L)">DCC Energy plc</a></td>
+            <td class="sector-cell">Energy</td>
             <td class="num">6,480.0p</td>
             <td class="num">6,666.4p</td>
             <td class="num">1.03</td>
@@ -1243,9 +1186,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="ENOG.L" data-company="energean plc" data-sector="Energy" data-signal="Strong Buy" data-vr="1.3005021520803444" data-price="697.0" data-target="9.0645" data-change="0" data-held="1" data-marker="Consensus">
-            <td class="ticker-cell"><a href="/ticker/enog-l">ENOG.L</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
-            <td>Energean plc</td>
-            <td>Energy</td>
+            <td class="company-cell"><a href="/ticker/enog-l" title="Energean plc (ENOG.L)">Energean plc</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
+            <td class="sector-cell">Energy</td>
             <td class="num">697.0p</td>
             <td class="num">906.5p</td>
             <td class="num">1.30</td>
@@ -1253,9 +1195,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="HBR.L" data-company="harbour energy plc" data-sector="Energy" data-signal="Strong Buy" data-vr="1.911970802919708" data-price="274.0" data-target="5.2388" data-change="0" data-held="1" data-marker="1 model">
-            <td class="ticker-cell"><a href="/ticker/hbr-l">HBR.L</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
-            <td>Harbour Energy plc</td>
-            <td>Energy</td>
+            <td class="company-cell"><a href="/ticker/hbr-l" title="Harbour Energy plc (HBR.L)">Harbour Energy plc</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
+            <td class="sector-cell">Energy</td>
             <td class="num">274.0p</td>
             <td class="num">523.9p</td>
             <td class="num">1.91</td>
@@ -1263,9 +1204,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="SHEL.L" data-company="shell plc" data-sector="Energy" data-signal="Strong Buy" data-vr="1.3243687834736038" data-price="3921.0" data-target="51.9285" data-change="0" data-held="1" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/shel-l">SHEL.L</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
-            <td>Shell plc</td>
-            <td>Energy</td>
+            <td class="company-cell"><a href="/ticker/shel-l" title="Shell plc (SHEL.L)">Shell plc</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
+            <td class="sector-cell">Energy</td>
             <td class="num">3,921.0p</td>
             <td class="num">5,192.9p</td>
             <td class="num">1.32</td>
@@ -1273,9 +1213,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="OSB.L" data-company="osb group plc" data-sector="Financial Services" data-signal="Strong Buy" data-vr="1.2639285714285713" data-price="504.0" data-target="6.3702" data-change="0" data-held="1" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/osb-l">OSB.L</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
-            <td>OSB Group Plc</td>
-            <td>Financial Services</td>
+            <td class="company-cell"><a href="/ticker/osb-l" title="OSB Group Plc (OSB.L)">OSB Group Plc</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
+            <td class="sector-cell">Financial Services</td>
             <td class="num">504.0p</td>
             <td class="num">637.0p</td>
             <td class="num">1.26</td>
@@ -1283,9 +1222,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="PAG.L" data-company="paragon banking group plc" data-sector="Financial Services" data-signal="Strong Buy" data-vr="1.2478296146044625" data-price="739.5" data-target="9.2277" data-change="0" data-held="1" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/pag-l">PAG.L</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
-            <td>Paragon Banking Group PLC</td>
-            <td>Financial Services</td>
+            <td class="company-cell"><a href="/ticker/pag-l" title="Paragon Banking Group PLC (PAG.L)">Paragon Banking Group PLC</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
+            <td class="sector-cell">Financial Services</td>
             <td class="num">739.5p</td>
             <td class="num">922.8p</td>
             <td class="num">1.25</td>
@@ -1293,9 +1231,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="PLUS.L" data-company="plus500 ltd." data-sector="Financial Services" data-signal="Fair Value" data-vr="0.9710496613995485" data-price="3544.0" data-target="34.414" data-change="1" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/plus-l">PLUS.L</a></td>
-            <td>Plus500 Ltd.</td>
-            <td>Financial Services</td>
+            <td class="company-cell"><a href="/ticker/plus-l" title="Plus500 Ltd. (PLUS.L)">Plus500 Ltd.</a></td>
+            <td class="sector-cell">Financial Services</td>
             <td class="num">3,544.0p</td>
             <td class="num">3,441.4p</td>
             <td class="num">0.97</td>
@@ -1303,9 +1240,8 @@
             <td class="change-cell"><span class="change-up">Sell ↑ Fair Value</span></td>
           </tr>
           <tr data-ticker="TCAP.L" data-company="tp icap group plc" data-sector="Financial Services" data-signal="Fair Value" data-vr="1.0000297274566334" data-price="336.79998779296875" data-target="3.3681" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/tcap-l">TCAP.L</a></td>
-            <td>TP ICAP Group PLC</td>
-            <td>Financial Services</td>
+            <td class="company-cell"><a href="/ticker/tcap-l" title="TP ICAP Group PLC (TCAP.L)">TP ICAP Group PLC</a></td>
+            <td class="sector-cell">Financial Services</td>
             <td class="num">336.8p</td>
             <td class="num">336.8p</td>
             <td class="num">1.00</td>
@@ -1313,9 +1249,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="ADM.L" data-company="admiral group plc" data-sector="General Insurance" data-signal="Strong Sell" data-vr="0.7316459627329193" data-price="4186.0" data-target="30.6267" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/adm-l">ADM.L</a></td>
-            <td>Admiral Group plc</td>
-            <td>General Insurance</td>
+            <td class="company-cell"><a href="/ticker/adm-l" title="Admiral Group plc (ADM.L)">Admiral Group plc</a></td>
+            <td class="sector-cell">General Insurance</td>
             <td class="num">4,186.0p</td>
             <td class="num">3,062.7p</td>
             <td class="num">0.73</td>
@@ -1323,9 +1258,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="AV.L" data-company="aviva plc" data-sector="General Insurance" data-signal="Sell" data-vr="0.8907730065754972" data-price="768.4000244140625" data-target="6.8447" data-change="-1" data-held="0" data-marker="1 model">
-            <td class="ticker-cell"><a href="/ticker/av-l">AV.L</a></td>
-            <td>Aviva plc</td>
-            <td>General Insurance</td>
+            <td class="company-cell"><a href="/ticker/av-l" title="Aviva plc (AV.L)">Aviva plc</a></td>
+            <td class="sector-cell">General Insurance</td>
             <td class="num">768.4p</td>
             <td class="num">684.5p</td>
             <td class="num">0.89</td>
@@ -1333,9 +1267,8 @@
             <td class="change-cell"><span class="change-down">Fair Value ↓ Sell</span></td>
           </tr>
           <tr data-ticker="HSX.L" data-company="hiscox ltd" data-sector="General Insurance" data-signal="Strong Sell" data-vr="0.6432997118155619" data-price="2082.0" data-target="13.3935" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/hsx-l">HSX.L</a></td>
-            <td>Hiscox Ltd</td>
-            <td>General Insurance</td>
+            <td class="company-cell"><a href="/ticker/hsx-l" title="Hiscox Ltd (HSX.L)">Hiscox Ltd</a></td>
+            <td class="sector-cell">General Insurance</td>
             <td class="num">2,082.0p</td>
             <td class="num">1,339.3p</td>
             <td class="num">0.64</td>
@@ -1343,9 +1276,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="LRE.L" data-company="lancashire holdings limited" data-sector="General Insurance" data-signal="Fair Value" data-vr="0.963603209336251" data-price="685.5" data-target="6.6055" data-change="1" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/lre-l">LRE.L</a></td>
-            <td>Lancashire Holdings Limited</td>
-            <td>General Insurance</td>
+            <td class="company-cell"><a href="/ticker/lre-l" title="Lancashire Holdings Limited (LRE.L)">Lancashire Holdings Limited</a></td>
+            <td class="sector-cell">General Insurance</td>
             <td class="num">685.5p</td>
             <td class="num">660.6p</td>
             <td class="num">0.96</td>
@@ -1353,9 +1285,8 @@
             <td class="change-cell"><span class="change-up">Sell ↑ Fair Value</span></td>
           </tr>
           <tr data-ticker="PRU.L" data-company="prudential plc" data-sector="General Insurance" data-signal="Strong Sell" data-vr="0.7152096989997646" data-price="958.5999755859375" data-target="6.856" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/pru-l">PRU.L</a></td>
-            <td>Prudential plc</td>
-            <td>General Insurance</td>
+            <td class="company-cell"><a href="/ticker/pru-l" title="Prudential plc (PRU.L)">Prudential plc</a></td>
+            <td class="sector-cell">General Insurance</td>
             <td class="num">958.6p</td>
             <td class="num">685.6p</td>
             <td class="num">0.72</td>
@@ -1363,9 +1294,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="AZN.L" data-company="astrazeneca plc" data-sector="Healthcare" data-signal="Strong Sell" data-vr="0.628056961110308" data-price="13834.0" data-target="86.8854" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/azn-l">AZN.L</a></td>
-            <td>AstraZeneca PLC</td>
-            <td>Healthcare</td>
+            <td class="company-cell"><a href="/ticker/azn-l" title="AstraZeneca PLC (AZN.L)">AstraZeneca PLC</a></td>
+            <td class="sector-cell">Healthcare</td>
             <td class="num">13,834.0p</td>
             <td class="num">8,688.5p</td>
             <td class="num">0.63</td>
@@ -1373,9 +1303,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="CTEC.L" data-company="convatec group plc" data-sector="Healthcare" data-signal="Strong Sell" data-vr="0.5510839880518311" data-price="295.20001220703125" data-target="1.6268" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/ctec-l">CTEC.L</a></td>
-            <td>Convatec Group PLC</td>
-            <td>Healthcare</td>
+            <td class="company-cell"><a href="/ticker/ctec-l" title="Convatec Group PLC (CTEC.L)">Convatec Group PLC</a></td>
+            <td class="sector-cell">Healthcare</td>
             <td class="num">295.2p</td>
             <td class="num">162.7p</td>
             <td class="num">0.55</td>
@@ -1383,9 +1312,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="GSK.L" data-company="gsk plc" data-sector="Healthcare" data-signal="Fair Value" data-vr="1.0631639301537659" data-price="1918.5" data-target="20.3968" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/gsk-l">GSK.L</a></td>
-            <td>GSK plc</td>
-            <td>Healthcare</td>
+            <td class="company-cell"><a href="/ticker/gsk-l" title="GSK plc (GSK.L)">GSK plc</a></td>
+            <td class="sector-cell">Healthcare</td>
             <td class="num">1,918.5p</td>
             <td class="num">2,039.7p</td>
             <td class="num">1.06</td>
@@ -1393,9 +1321,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="HIK.L" data-company="hikma pharmaceuticals plc" data-sector="Healthcare" data-signal="Fair Value" data-vr="1.0103064944986608" data-price="1728.22802734375" data-target="17.4604" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/hik-l">HIK.L</a></td>
-            <td>Hikma Pharmaceuticals PLC</td>
-            <td>Healthcare</td>
+            <td class="company-cell"><a href="/ticker/hik-l" title="Hikma Pharmaceuticals PLC (HIK.L)">Hikma Pharmaceuticals PLC</a></td>
+            <td class="sector-cell">Healthcare</td>
             <td class="num">1,728.2p</td>
             <td class="num">1,746.0p</td>
             <td class="num">1.01</td>
@@ -1403,9 +1330,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="HLN.L" data-company="haleon plc" data-sector="Healthcare" data-signal="Fair Value" data-vr="0.8962185766801403" data-price="361.8760070800781" data-target="3.2432" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/hln-l">HLN.L</a></td>
-            <td>Haleon plc</td>
-            <td>Healthcare</td>
+            <td class="company-cell"><a href="/ticker/hln-l" title="Haleon plc (HLN.L)">Haleon plc</a></td>
+            <td class="sector-cell">Healthcare</td>
             <td class="num">361.9p</td>
             <td class="num">324.3p</td>
             <td class="num">0.90</td>
@@ -1413,9 +1339,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="SN.L" data-company="smith &amp; nephew plc" data-sector="Healthcare" data-signal="Strong Sell" data-vr="0.7378267842822774" data-price="1247.0" data-target="9.2007" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/sn-l">SN.L</a></td>
-            <td>Smith &amp; Nephew plc</td>
-            <td>Healthcare</td>
+            <td class="company-cell"><a href="/ticker/sn-l" title="Smith &amp; Nephew plc (SN.L)">Smith &amp; Nephew plc</a></td>
+            <td class="sector-cell">Healthcare</td>
             <td class="num">1,247.0p</td>
             <td class="num">920.1p</td>
             <td class="num">0.74</td>
@@ -1423,9 +1348,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="BA.L" data-company="bae systems plc" data-sector="Industrials" data-signal="Strong Sell" data-vr="0.5981154734411085" data-price="2165.0" data-target="12.9492" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/ba-l">BA.L</a></td>
-            <td>BAE Systems plc</td>
-            <td>Industrials</td>
+            <td class="company-cell"><a href="/ticker/ba-l" title="BAE Systems plc (BA.L)">BAE Systems plc</a></td>
+            <td class="sector-cell">Industrials</td>
             <td class="num">2,165.0p</td>
             <td class="num">1,294.9p</td>
             <td class="num">0.60</td>
@@ -1433,9 +1357,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="BAB.L" data-company="babcock international group plc" data-sector="Industrials" data-signal="Strong Sell" data-vr="0.614480545527477" data-price="1246.5" data-target="7.6595" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/bab-l">BAB.L</a></td>
-            <td>Babcock International Group PLC</td>
-            <td>Industrials</td>
+            <td class="company-cell"><a href="/ticker/bab-l" title="Babcock International Group PLC (BAB.L)">Babcock International Group PLC</a></td>
+            <td class="sector-cell">Industrials</td>
             <td class="num">1,246.5p</td>
             <td class="num">766.0p</td>
             <td class="num">0.61</td>
@@ -1443,9 +1366,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="BBY.L" data-company="balfour beatty plc" data-sector="Industrials" data-signal="Sell" data-vr="0.8450128402670776" data-price="973.5" data-target="8.2262" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/bby-l">BBY.L</a></td>
-            <td>Balfour Beatty plc</td>
-            <td>Industrials</td>
+            <td class="company-cell"><a href="/ticker/bby-l" title="Balfour Beatty plc (BBY.L)">Balfour Beatty plc</a></td>
+            <td class="sector-cell">Industrials</td>
             <td class="num">973.5p</td>
             <td class="num">822.6p</td>
             <td class="num">0.85</td>
@@ -1453,9 +1375,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="BNZL.L" data-company="bunzl plc" data-sector="Industrials" data-signal="Fair Value" data-vr="0.9592832880434783" data-price="2944.0" data-target="28.2413" data-change="0" data-held="1" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/bnzl-l">BNZL.L</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
-            <td>Bunzl plc</td>
-            <td>Industrials</td>
+            <td class="company-cell"><a href="/ticker/bnzl-l" title="Bunzl plc (BNZL.L)">Bunzl plc</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
+            <td class="sector-cell">Industrials</td>
             <td class="num">2,944.0p</td>
             <td class="num">2,824.1p</td>
             <td class="num">0.96</td>
@@ -1463,9 +1384,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="CKN.L" data-company="clarkson plc" data-sector="Industrials" data-signal="Sell" data-vr="0.8818961994278709" data-price="4894.0" data-target="43.16" data-change="-1" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/ckn-l">CKN.L</a></td>
-            <td>Clarkson PLC</td>
-            <td>Industrials</td>
+            <td class="company-cell"><a href="/ticker/ckn-l" title="Clarkson PLC (CKN.L)">Clarkson PLC</a></td>
+            <td class="sector-cell">Industrials</td>
             <td class="num">4,894.0p</td>
             <td class="num">4,316.0p</td>
             <td class="num">0.88</td>
@@ -1473,9 +1393,8 @@
             <td class="change-cell"><span class="change-down">Fair Value ↓ Sell</span></td>
           </tr>
           <tr data-ticker="DPLM.L" data-company="diploma plc" data-sector="Industrials" data-signal="Strong Sell" data-vr="0.3404083557951482" data-price="7420.0" data-target="25.2583" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/dplm-l">DPLM.L</a></td>
-            <td>Diploma PLC</td>
-            <td>Industrials</td>
+            <td class="company-cell"><a href="/ticker/dplm-l" title="Diploma PLC (DPLM.L)">Diploma PLC</a></td>
+            <td class="sector-cell">Industrials</td>
             <td class="num">7,420.0p</td>
             <td class="num">2,525.8p</td>
             <td class="num">0.34</td>
@@ -1483,9 +1402,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="EXPN.L" data-company="experian plc" data-sector="Industrials" data-signal="Strong Sell" data-vr="0.6320793306476604" data-price="3227.0" data-target="20.3972" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/expn-l">EXPN.L</a></td>
-            <td>Experian plc</td>
-            <td>Industrials</td>
+            <td class="company-cell"><a href="/ticker/expn-l" title="Experian plc (EXPN.L)">Experian plc</a></td>
+            <td class="sector-cell">Industrials</td>
             <td class="num">3,227.0p</td>
             <td class="num">2,039.7p</td>
             <td class="num">0.63</td>
@@ -1493,9 +1411,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="EZJ.L" data-company="easyjet plc" data-sector="Industrials" data-signal="Strong Sell" data-vr="0.6855539568345324" data-price="695.0" data-target="4.7646" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/ezj-l">EZJ.L</a></td>
-            <td>easyJet plc</td>
-            <td>Industrials</td>
+            <td class="company-cell"><a href="/ticker/ezj-l" title="easyJet plc (EZJ.L)">easyJet plc</a></td>
+            <td class="sector-cell">Industrials</td>
             <td class="num">695.0p</td>
             <td class="num">476.5p</td>
             <td class="num">0.69</td>
@@ -1503,9 +1420,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="FAN.L" data-company="volution group plc" data-sector="Industrials" data-signal="Strong Sell" data-vr="0.6997314375987361" data-price="633.0" data-target="4.4293" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/fan-l">FAN.L</a></td>
-            <td>Volution Group plc</td>
-            <td>Industrials</td>
+            <td class="company-cell"><a href="/ticker/fan-l" title="Volution Group plc (FAN.L)">Volution Group plc</a></td>
+            <td class="sector-cell">Industrials</td>
             <td class="num">633.0p</td>
             <td class="num">442.9p</td>
             <td class="num">0.70</td>
@@ -1513,9 +1429,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="GFRD.L" data-company="galliford try holdings plc" data-sector="Industrials" data-signal="Fair Value" data-vr="1.0140514905149052" data-price="738.0" data-target="7.4837" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/gfrd-l">GFRD.L</a></td>
-            <td>Galliford Try Holdings plc</td>
-            <td>Industrials</td>
+            <td class="company-cell"><a href="/ticker/gfrd-l" title="Galliford Try Holdings plc (GFRD.L)">Galliford Try Holdings plc</a></td>
+            <td class="sector-cell">Industrials</td>
             <td class="num">738.0p</td>
             <td class="num">748.4p</td>
             <td class="num">1.01</td>
@@ -1523,9 +1438,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="GFTU.L" data-company="grafton group plc" data-sector="Industrials" data-signal="Fair Value" data-vr="1.0864905851000894" data-price="995.5999755859375" data-target="10.8171" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/gftu-l">GFTU.L</a></td>
-            <td>Grafton Group plc</td>
-            <td>Industrials</td>
+            <td class="company-cell"><a href="/ticker/gftu-l" title="Grafton Group plc (GFTU.L)">Grafton Group plc</a></td>
+            <td class="sector-cell">Industrials</td>
             <td class="num">995.6p</td>
             <td class="num">1,081.7p</td>
             <td class="num">1.09</td>
@@ -1533,9 +1447,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="HLMA.L" data-company="halma plc" data-sector="Industrials" data-signal="Strong Sell" data-vr="0.3895759909173503" data-price="3616.9580078125" data-target="14.0908" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/hlma-l">HLMA.L</a></td>
-            <td>Halma plc</td>
-            <td>Industrials</td>
+            <td class="company-cell"><a href="/ticker/hlma-l" title="Halma plc (HLMA.L)">Halma plc</a></td>
+            <td class="sector-cell">Industrials</td>
             <td class="num">3,617.0p</td>
             <td class="num">1,409.1p</td>
             <td class="num">0.39</td>
@@ -1543,9 +1456,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="IAG.L" data-company="international consolidated airlines group s.a." data-sector="Industrials" data-signal="Strong Buy" data-vr="1.3253112209850573" data-price="457.8999938964844" data-target="6.0686" data-change="1" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/iag-l">IAG.L</a></td>
-            <td>International Consolidated Airlines Group S.A.</td>
-            <td>Industrials</td>
+            <td class="company-cell"><a href="/ticker/iag-l" title="International Consolidated Airlines Group S.A. (IAG.L)">International Consolidated Airlines Group S.A.</a></td>
+            <td class="sector-cell">Industrials</td>
             <td class="num">457.9p</td>
             <td class="num">606.9p</td>
             <td class="num">1.33</td>
@@ -1553,9 +1465,8 @@
             <td class="change-cell"><span class="change-up">Buy ↑ Strong Buy</span></td>
           </tr>
           <tr data-ticker="IMI.L" data-company="imi plc" data-sector="Industrials" data-signal="Strong Sell" data-vr="0.5740167095115681" data-price="3112.0" data-target="17.8634" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/imi-l">IMI.L</a></td>
-            <td>IMI plc</td>
-            <td>Industrials</td>
+            <td class="company-cell"><a href="/ticker/imi-l" title="IMI plc (IMI.L)">IMI plc</a></td>
+            <td class="sector-cell">Industrials</td>
             <td class="num">3,112.0p</td>
             <td class="num">1,786.3p</td>
             <td class="num">0.57</td>
@@ -1563,9 +1474,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="ITRK.L" data-company="intertek group plc" data-sector="Industrials" data-signal="Under offer" data-vr="0.6015699831365936" data-price="5930.0" data-target="35.6731" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/itrk-l">ITRK.L</a></td>
-            <td>Intertek Group plc</td>
-            <td>Industrials</td>
+            <td class="company-cell"><a href="/ticker/itrk-l" title="Intertek Group plc (ITRK.L)">Intertek Group plc</a></td>
+            <td class="sector-cell">Industrials</td>
             <td class="num">5,930.0p</td>
             <td class="num">3,567.3p</td>
             <td class="num">0.60</td>
@@ -1573,9 +1483,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="MRO.L" data-company="melrose industries plc" data-sector="Industrials" data-signal="Strong Sell" data-vr="0.21026423136861502" data-price="688.7999877929688" data-target="1.4483" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/mro-l">MRO.L</a></td>
-            <td>Melrose Industries PLC</td>
-            <td>Industrials</td>
+            <td class="company-cell"><a href="/ticker/mro-l" title="Melrose Industries PLC (MRO.L)">Melrose Industries PLC</a></td>
+            <td class="sector-cell">Industrials</td>
             <td class="num">688.8p</td>
             <td class="num">144.8p</td>
             <td class="num">0.21</td>
@@ -1583,9 +1492,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="REL.L" data-company="relx plc" data-sector="Industrials" data-signal="Strong Sell" data-vr="0.6490202697926242" data-price="3367.260009765625" data-target="21.8542" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/rel-l">REL.L</a></td>
-            <td>RELX PLC</td>
-            <td>Industrials</td>
+            <td class="company-cell"><a href="/ticker/rel-l" title="RELX PLC (REL.L)">RELX PLC</a></td>
+            <td class="sector-cell">Industrials</td>
             <td class="num">3,367.3p</td>
             <td class="num">2,185.4p</td>
             <td class="num">0.65</td>
@@ -1593,9 +1501,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="RR.L" data-company="rolls-royce holdings plc" data-sector="Industrials" data-signal="Strong Sell" data-vr="0.2792823290453622" data-price="1477.0" data-target="4.125" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/rr-l">RR.L</a></td>
-            <td>Rolls-Royce Holdings plc</td>
-            <td>Industrials</td>
+            <td class="company-cell"><a href="/ticker/rr-l" title="Rolls-Royce Holdings plc (RR.L)">Rolls-Royce Holdings plc</a></td>
+            <td class="sector-cell">Industrials</td>
             <td class="num">1,477.0p</td>
             <td class="num">412.5p</td>
             <td class="num">0.28</td>
@@ -1603,9 +1510,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="RS1.L" data-company="rs group plc" data-sector="Industrials" data-signal="Sell" data-vr="0.7657819905213271" data-price="738.5" data-target="5.6553" data-change="1" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/rs1-l">RS1.L</a></td>
-            <td>RS Group plc</td>
-            <td>Industrials</td>
+            <td class="company-cell"><a href="/ticker/rs1-l" title="RS Group plc (RS1.L)">RS Group plc</a></td>
+            <td class="sector-cell">Industrials</td>
             <td class="num">738.5p</td>
             <td class="num">565.5p</td>
             <td class="num">0.77</td>
@@ -1613,9 +1519,8 @@
             <td class="change-cell"><span class="change-up">Strong Sell ↑ Sell</span></td>
           </tr>
           <tr data-ticker="RTO.L" data-company="rentokil initial plc" data-sector="Industrials" data-signal="Sell" data-vr="0.7561335770331441" data-price="384.6278076171875" data-target="2.9083" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/rto-l">RTO.L</a></td>
-            <td>Rentokil Initial plc</td>
-            <td>Industrials</td>
+            <td class="company-cell"><a href="/ticker/rto-l" title="Rentokil Initial plc (RTO.L)">Rentokil Initial plc</a></td>
+            <td class="sector-cell">Industrials</td>
             <td class="num">384.6p</td>
             <td class="num">290.8p</td>
             <td class="num">0.76</td>
@@ -1623,9 +1528,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="SMIN.L" data-company="smiths group plc" data-sector="Industrials" data-signal="Strong Sell" data-vr="0.43554157931516424" data-price="2862.0" data-target="12.4652" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/smin-l">SMIN.L</a></td>
-            <td>Smiths Group plc</td>
-            <td>Industrials</td>
+            <td class="company-cell"><a href="/ticker/smin-l" title="Smiths Group plc (SMIN.L)">Smiths Group plc</a></td>
+            <td class="sector-cell">Industrials</td>
             <td class="num">2,862.0p</td>
             <td class="num">1,246.5p</td>
             <td class="num">0.44</td>
@@ -1633,9 +1537,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="SPX.L" data-company="spirax group plc" data-sector="Industrials" data-signal="Strong Sell" data-vr="0.5396858044164038" data-price="7925.0" data-target="42.7701" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/spx-l">SPX.L</a></td>
-            <td>Spirax Group plc</td>
-            <td>Industrials</td>
+            <td class="company-cell"><a href="/ticker/spx-l" title="Spirax Group plc (SPX.L)">Spirax Group plc</a></td>
+            <td class="sector-cell">Industrials</td>
             <td class="num">7,925.0p</td>
             <td class="num">4,277.0p</td>
             <td class="num">0.54</td>
@@ -1643,9 +1546,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="SRP.L" data-company="serco group plc" data-sector="Industrials" data-signal="Fair Value" data-vr="0.948611932468036" data-price="298.5203857421875" data-target="2.8318" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/srp-l">SRP.L</a></td>
-            <td>Serco Group plc</td>
-            <td>Industrials</td>
+            <td class="company-cell"><a href="/ticker/srp-l" title="Serco Group plc (SRP.L)">Serco Group plc</a></td>
+            <td class="sector-cell">Industrials</td>
             <td class="num">298.5p</td>
             <td class="num">283.2p</td>
             <td class="num">0.95</td>
@@ -1653,9 +1555,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="WEIR.L" data-company="weir plc" data-sector="Industrials" data-signal="Strong Sell" data-vr="0.6870997485331098" data-price="2386.0" data-target="16.3942" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/weir-l">WEIR.L</a></td>
-            <td>Weir PLC</td>
-            <td>Industrials</td>
+            <td class="company-cell"><a href="/ticker/weir-l" title="Weir PLC (WEIR.L)">Weir PLC</a></td>
+            <td class="sector-cell">Industrials</td>
             <td class="num">2,386.0p</td>
             <td class="num">1,639.4p</td>
             <td class="num">0.69</td>
@@ -1663,9 +1564,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="LGEN.L" data-company="legal &amp; general group plc" data-sector="Life Insurance" data-signal="Fair Value" data-vr="1.067815003395181" data-price="304.79998779296875" data-target="3.2547" data-change="-1" data-held="0" data-marker="1 model">
-            <td class="ticker-cell"><a href="/ticker/lgen-l">LGEN.L</a></td>
-            <td>Legal &amp; General Group Plc</td>
-            <td>Life Insurance</td>
+            <td class="company-cell"><a href="/ticker/lgen-l" title="Legal &amp; General Group Plc (LGEN.L)">Legal &amp; General Group Plc</a></td>
+            <td class="sector-cell">Life Insurance</td>
             <td class="num">304.8p</td>
             <td class="num">325.5p</td>
             <td class="num">1.07</td>
@@ -1673,9 +1573,8 @@
             <td class="change-cell"><span class="change-down">Buy ↓ Fair Value</span></td>
           </tr>
           <tr data-ticker="SDLF.L" data-company="standard life plc" data-sector="Life Insurance" data-signal="Sell" data-vr="0.8662528735632185" data-price="870.0" data-target="7.5364" data-change="0" data-held="0" data-marker="1 model">
-            <td class="ticker-cell"><a href="/ticker/sdlf-l">SDLF.L</a></td>
-            <td>Standard Life plc</td>
-            <td>Life Insurance</td>
+            <td class="company-cell"><a href="/ticker/sdlf-l" title="Standard Life plc (SDLF.L)">Standard Life plc</a></td>
+            <td class="sector-cell">Life Insurance</td>
             <td class="num">870.0p</td>
             <td class="num">753.6p</td>
             <td class="num">0.87</td>
@@ -1683,9 +1582,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="BBOX.L" data-company="tritax big box ord" data-sector="Real Estate" data-signal="Strong Sell" data-vr="0.7402054794520547" data-price="146.0" data-target="1.0807" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/bbox-l">BBOX.L</a></td>
-            <td>Tritax Big Box Ord</td>
-            <td>Real Estate</td>
+            <td class="company-cell"><a href="/ticker/bbox-l" title="Tritax Big Box Ord (BBOX.L)">Tritax Big Box Ord</a></td>
+            <td class="sector-cell">Real Estate</td>
             <td class="num">146.0p</td>
             <td class="num">108.1p</td>
             <td class="num">0.74</td>
@@ -1693,9 +1591,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="BLND.L" data-company="british land company plc" data-sector="Real Estate" data-signal="Strong Sell" data-vr="0.6685550458715597" data-price="436.0" data-target="2.9149" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/blnd-l">BLND.L</a></td>
-            <td>British Land Company PLC</td>
-            <td>Real Estate</td>
+            <td class="company-cell"><a href="/ticker/blnd-l" title="British Land Company PLC (BLND.L)">British Land Company PLC</a></td>
+            <td class="sector-cell">Real Estate</td>
             <td class="num">436.0p</td>
             <td class="num">291.5p</td>
             <td class="num">0.67</td>
@@ -1703,9 +1600,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="LAND.L" data-company="land securities group plc" data-sector="Real Estate" data-signal="Strong Sell" data-vr="0.6912072575017445" data-price="716.5" data-target="4.9525" data-change="-1" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/land-l">LAND.L</a></td>
-            <td>Land Securities Group Plc</td>
-            <td>Real Estate</td>
+            <td class="company-cell"><a href="/ticker/land-l" title="Land Securities Group Plc (LAND.L)">Land Securities Group Plc</a></td>
+            <td class="sector-cell">Real Estate</td>
             <td class="num">716.5p</td>
             <td class="num">495.2p</td>
             <td class="num">0.69</td>
@@ -1713,9 +1609,8 @@
             <td class="change-cell"><span class="change-down">Sell ↓ Strong Sell</span></td>
           </tr>
           <tr data-ticker="LMP.L" data-company="londonmetric property plc" data-sector="Real Estate" data-signal="Sell" data-vr="0.8410966057441253" data-price="191.5" data-target="1.6107" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/lmp-l">LMP.L</a></td>
-            <td>LondonMetric Property Plc</td>
-            <td>Real Estate</td>
+            <td class="company-cell"><a href="/ticker/lmp-l" title="LondonMetric Property Plc (LMP.L)">LondonMetric Property Plc</a></td>
+            <td class="sector-cell">Real Estate</td>
             <td class="num">191.5p</td>
             <td class="num">161.1p</td>
             <td class="num">0.84</td>
@@ -1723,9 +1618,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="PHP.L" data-company="primary health properties plc" data-sector="Real Estate" data-signal="Fair Value" data-vr="0.999700866890878" data-price="100.30000305175781" data-target="1.0027" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/php-l">PHP.L</a></td>
-            <td>Primary Health Properties Plc</td>
-            <td>Real Estate</td>
+            <td class="company-cell"><a href="/ticker/php-l" title="Primary Health Properties Plc (PHP.L)">Primary Health Properties Plc</a></td>
+            <td class="sector-cell">Real Estate</td>
             <td class="num">100.3p</td>
             <td class="num">100.3p</td>
             <td class="num">1.00</td>
@@ -1733,9 +1627,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="SAFE.L" data-company="safestore holdings plc" data-sector="Real Estate" data-signal="Sell" data-vr="0.84915135608049" data-price="571.5" data-target="4.8529" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/safe-l">SAFE.L</a></td>
-            <td>Safestore Holdings Plc</td>
-            <td>Real Estate</td>
+            <td class="company-cell"><a href="/ticker/safe-l" title="Safestore Holdings Plc (SAFE.L)">Safestore Holdings Plc</a></td>
+            <td class="sector-cell">Real Estate</td>
             <td class="num">571.5p</td>
             <td class="num">485.3p</td>
             <td class="num">0.85</td>
@@ -1743,9 +1636,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="SGRO.L" data-company="segro plc" data-sector="Real Estate" data-signal="Strong Sell" data-vr="0.4411016177436704" data-price="958.5999755859375" data-target="4.2284" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/sgro-l">SGRO.L</a></td>
-            <td>SEGRO Plc</td>
-            <td>Real Estate</td>
+            <td class="company-cell"><a href="/ticker/sgro-l" title="SEGRO Plc (SGRO.L)">SEGRO Plc</a></td>
+            <td class="sector-cell">Real Estate</td>
             <td class="num">958.6p</td>
             <td class="num">422.8p</td>
             <td class="num">0.44</td>
@@ -1753,9 +1645,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="SRE.L" data-company="sirius real estate limited" data-sector="Real Estate" data-signal="Strong Sell" data-vr="0.7402907345878708" data-price="96.30000305175781" data-target="0.7129" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/sre-l">SRE.L</a></td>
-            <td>Sirius Real Estate Limited</td>
-            <td>Real Estate</td>
+            <td class="company-cell"><a href="/ticker/sre-l" title="Sirius Real Estate Limited (SRE.L)">Sirius Real Estate Limited</a></td>
+            <td class="sector-cell">Real Estate</td>
             <td class="num">96.3p</td>
             <td class="num">71.3p</td>
             <td class="num">0.74</td>
@@ -1763,9 +1654,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="BYIT.L" data-company="bytes technology group plc" data-sector="Technology" data-signal="Sell" data-vr="0.7568755159386006" data-price="475.6000061035156" data-target="3.5997" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/byit-l">BYIT.L</a></td>
-            <td>Bytes Technology Group plc</td>
-            <td>Technology</td>
+            <td class="company-cell"><a href="/ticker/byit-l" title="Bytes Technology Group plc (BYIT.L)">Bytes Technology Group plc</a></td>
+            <td class="sector-cell">Technology</td>
             <td class="num">475.6p</td>
             <td class="num">360.0p</td>
             <td class="num">0.76</td>
@@ -1773,9 +1663,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="SCT.L" data-company="softcat plc" data-sector="Technology" data-signal="Strong Sell" data-vr="0.5472708153380769" data-price="2100.897705078125" data-target="11.4976" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/sct-l">SCT.L</a></td>
-            <td>Softcat plc</td>
-            <td>Technology</td>
+            <td class="company-cell"><a href="/ticker/sct-l" title="Softcat plc (SCT.L)">Softcat plc</a></td>
+            <td class="sector-cell">Technology</td>
             <td class="num">2,100.9p</td>
             <td class="num">1,149.8p</td>
             <td class="num">0.55</td>
@@ -1783,9 +1672,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="SGE.L" data-company="the sage group plc" data-sector="Technology" data-signal="Sell" data-vr="0.7513169073916737" data-price="1177.0" data-target="8.843" data-change="1" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/sge-l">SGE.L</a></td>
-            <td>The Sage Group plc</td>
-            <td>Technology</td>
+            <td class="company-cell"><a href="/ticker/sge-l" title="The Sage Group plc (SGE.L)">The Sage Group plc</a></td>
+            <td class="sector-cell">Technology</td>
             <td class="num">1,177.0p</td>
             <td class="num">884.3p</td>
             <td class="num">0.75</td>
@@ -1793,9 +1681,8 @@
             <td class="change-cell"><span class="change-up">Strong Sell ↑ Sell</span></td>
           </tr>
           <tr data-ticker="CNA.L" data-company="centrica plc" data-sector="Utilities" data-signal="Buy" data-vr="1.244172486353993" data-price="162.58999633789062" data-target="2.0229" data-change="-1" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/cna-l">CNA.L</a></td>
-            <td>Centrica plc</td>
-            <td>Utilities</td>
+            <td class="company-cell"><a href="/ticker/cna-l" title="Centrica plc (CNA.L)">Centrica plc</a></td>
+            <td class="sector-cell">Utilities</td>
             <td class="num">162.6p</td>
             <td class="num">202.3p</td>
             <td class="num">1.24</td>
@@ -1803,9 +1690,8 @@
             <td class="change-cell"><span class="change-down">Strong Buy ↓ Buy</span></td>
           </tr>
           <tr data-ticker="MTLN.L" data-company="metlen energy &amp; metals plc" data-sector="Utilities" data-signal="Strong Sell" data-vr="0.47218395842008587" data-price="3433.6194" data-target="16.213" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/mtln-l">MTLN.L</a></td>
-            <td>Metlen Energy &amp; Metals PLC</td>
-            <td>Utilities</td>
+            <td class="company-cell"><a href="/ticker/mtln-l" title="Metlen Energy &amp; Metals PLC (MTLN.L)">Metlen Energy &amp; Metals PLC</a></td>
+            <td class="sector-cell">Utilities</td>
             <td class="num">3,433.6p</td>
             <td class="num">1,621.3p</td>
             <td class="num">0.47</td>
@@ -1813,9 +1699,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="NG.L" data-company="national grid plc" data-sector="Utilities" data-signal="Sell" data-vr="0.8949443561208267" data-price="1258.0" data-target="11.2584" data-change="-1" data-held="1" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/ng-l">NG.L</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
-            <td>National Grid plc</td>
-            <td>Utilities</td>
+            <td class="company-cell"><a href="/ticker/ng-l" title="National Grid plc (NG.L)">National Grid plc</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
+            <td class="sector-cell">Utilities</td>
             <td class="num">1,258.0p</td>
             <td class="num">1,125.8p</td>
             <td class="num">0.89</td>
@@ -1823,9 +1708,8 @@
             <td class="change-cell"><span class="change-down">Fair Value ↓ Sell</span></td>
           </tr>
           <tr data-ticker="SSE.L" data-company="sse plc" data-sector="Utilities" data-signal="Strong Sell" data-vr="0.7234669636228657" data-price="2694.0" data-target="19.4902" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/sse-l">SSE.L</a></td>
-            <td>SSE plc</td>
-            <td>Utilities</td>
+            <td class="company-cell"><a href="/ticker/sse-l" title="SSE plc (SSE.L)">SSE plc</a></td>
+            <td class="sector-cell">Utilities</td>
             <td class="num">2,694.0p</td>
             <td class="num">1,949.0p</td>
             <td class="num">0.72</td>
@@ -1833,9 +1717,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="SVT.L" data-company="severn trent plc" data-sector="Utilities" data-signal="Strong Sell" data-vr="0.6943347507676678" data-price="3170.27197265625" data-target="22.0123" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/svt-l">SVT.L</a></td>
-            <td>Severn Trent PLC</td>
-            <td>Utilities</td>
+            <td class="company-cell"><a href="/ticker/svt-l" title="Severn Trent PLC (SVT.L)">Severn Trent PLC</a></td>
+            <td class="sector-cell">Utilities</td>
             <td class="num">3,170.3p</td>
             <td class="num">2,201.2p</td>
             <td class="num">0.69</td>
@@ -1843,9 +1726,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="TEP.L" data-company="telecom plus plc" data-sector="Utilities" data-signal="Buy" data-vr="1.1208628856525067" data-price="812.4990234375" data-target="9.107" data-change="0" data-held="0" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/tep-l">TEP.L</a></td>
-            <td>Telecom Plus Plc</td>
-            <td>Utilities</td>
+            <td class="company-cell"><a href="/ticker/tep-l" title="Telecom Plus Plc (TEP.L)">Telecom Plus Plc</a></td>
+            <td class="sector-cell">Utilities</td>
             <td class="num">812.5p</td>
             <td class="num">910.7p</td>
             <td class="num">1.12</td>
@@ -1853,9 +1735,8 @@
             <td class="change-cell"><span class="change-flat">—</span></td>
           </tr>
           <tr data-ticker="UU.L" data-company="united utilities group plc" data-sector="Utilities" data-signal="Sell" data-vr="0.8866422872340426" data-price="1504.0" data-target="13.3351" data-change="0" data-held="1" data-marker="">
-            <td class="ticker-cell"><a href="/ticker/uu-l">UU.L</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
-            <td>United Utilities Group PLC</td>
-            <td>Utilities</td>
+            <td class="company-cell"><a href="/ticker/uu-l" title="United Utilities Group PLC (UU.L)">United Utilities Group PLC</a><span class="held-dot" title="Held in live eToro portfolio"></span></td>
+            <td class="sector-cell">Utilities</td>
             <td class="num">1,504.0p</td>
             <td class="num">1,333.5p</td>
             <td class="num">0.89</td>
@@ -1866,7 +1747,7 @@
       </table>
     </div>
 
-    <p class="table-note">DVR = Daley Value Ratio (blended target divided by current price). The gold dot marks stocks held in my live eToro portfolio. "1 model" means the target rests on a single valuation method and "Consensus" means it uses the analyst consensus instead of my model. "Caution" means the signal could flip on a small change: the earnings check is borderline, the forward view disagrees, or a Strong Buy rests on one model. Hover for the reason, and see the ticker page for every check. Treat all three with more caution. Click a column header to sort. Click a ticker to see the full per-stock breakdown.</p>
+    <p class="table-note">DVR = Daley Value Ratio (blended target divided by current price). The copper dot marks stocks held in my live eToro portfolio. "1 model" means the target rests on a single valuation method and "Consensus" means it uses the analyst consensus instead of my model. "Caution" means the signal could flip on a small change: the earnings check is borderline, the forward view disagrees, or a Strong Buy rests on one model. Hover for the reason, and see the ticker page for every check. Treat all three with more caution. Click a column header to sort. Click a company to see the full per-stock breakdown.</p>
   </div>
 </section>
 
