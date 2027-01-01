@@ -1576,7 +1576,7 @@ FACTSHEET_SITEBAR = (
     '<a href="/" style="color:#1a1d23;text-decoration:none">Tracker</a>'
     '<a href="/about" style="color:#1a1d23;text-decoration:none">About</a>'
     '<a href="https://daleyvaluations.substack.com" rel="noopener" style="color:#1a1d23;text-decoration:none">Substack</a>'
-    '<a href="https://www.etoro.com/people/dalkent13" rel="noopener" style="background:#b85d19;color:#ffffff;'
+    '<a href="https://www.etoro.com/people/dalkent13" rel="noopener" style="background:#1a1d23;color:#ffffff;'
     'text-decoration:none;font-weight:600;padding:5px 12px;border-radius:4px">Copy on eToro</a>'
     '</span></nav>'
 )

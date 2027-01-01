@@ -5,7 +5,7 @@
   --graphite: #1a1d23;
   --ivory: #f5f1e7;
   --stone: #e7e6d6;
-  --copper: #b85d19;      /* buttons, lines, highlights. Not for small text: 4.0 to 1 on ivory */
+  --copper: #b85d19;      /* lines, bars, highlights. Not for small text: 4.0 to 1 on ivory */
   --copper-dark: #97490f;
   --ink: #1a1d23;
   --ink-soft: #5a6270;
@@ -740,7 +740,7 @@ a:hover { text-decoration-thickness: 2px; color: var(--accent); }
   font-size: 1.05rem;
   font-weight: 600;
 }
-.cta-primary { background: var(--copper); border-color: var(--copper); color: #fff; }
+.cta-primary { background: var(--graphite); border-color: var(--graphite); color: #fff; }
 .cta-primary .cta-eyebrow { color: #fff; }
 .cta-primary:hover { background: var(--copper-dark); border-color: var(--copper-dark); color: var(--paper); }
 
@@ -1003,7 +1003,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .site-nav a { color: var(--ink); }
 .site-nav a:hover { border-bottom-color: var(--rule); }
 .site-nav a.active { border-bottom-color: var(--graphite); }
-.site-nav a.nav-cta, .btn-primary { background: var(--copper); color: #fff; border-color: var(--copper); font-weight: 600; }
+.site-nav a.nav-cta, .btn-primary { background: var(--graphite); color: #fff; border-color: var(--graphite); font-weight: 600; }
 .site-nav a.nav-cta:hover, .btn-primary:hover { background: var(--copper-dark); border-color: var(--copper-dark); color: #fff; }
 .site-nav a.nav-cta { padding: 0.5rem 1rem; border-radius: 8px; }
 .btn { border-width: 2px; border-radius: 8px; }
