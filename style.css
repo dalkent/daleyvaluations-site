@@ -329,6 +329,9 @@ a:hover { text-decoration-thickness: 2px; color: var(--accent); }
 .prose-wrap blockquote p { margin: 0; }
 .prose-wrap ul { margin: 0 0 1.1rem; padding-left: 1.5rem; }
 .prose-wrap li { margin-bottom: 0.5rem; }
+/* Methodology page only: room for the tables, text lines kept readable (2027-01-02) */
+.prose-wide { max-width: 960px; }
+.prose-wide :is(h1, h2, h3, p, ul, ol, blockquote) { max-width: 45rem; }
 
 /* Site footer */
 .site-footer {

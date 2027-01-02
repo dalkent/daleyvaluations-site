@@ -1438,7 +1438,7 @@ def render_methodology(methodology_source_path, refreshed_at, cache_bust="", pub
         src = f.read()
     version = check_methodology_version(src)
     inner = env.from_string(src).render(**methodology_context(public_count), version=version)
-    body = f'<div class="prose-wrap">{inner}</div>'
+    body = f'<div class="prose-wrap prose-wide">{inner}</div>'
     return env.get_template("_layout.html").render(
         page_title="Methodology",
         page_description=f"How Daley Valuations values 135+ FTSE stocks: DCF, DDM and earnings models, "
